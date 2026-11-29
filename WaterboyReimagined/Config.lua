@@ -20,8 +20,8 @@ local GetIcon = (C_Item and C_Item.GetItemIconByID) or GetItemIcon
 local SLOT_SIZE = 37
 local MAX_PLAYERS = 5
 
-local PAGES = { "general", "trades", "loadouts" }
-local PAGE_NAMES = { general = "General", trades = "Trades", loadouts = "Loadouts" }
+local PAGES = { "general", "trades", "loadouts", "profiles" } -- Profiles only with the Profiles beta on
+local PAGE_NAMES = { general = "General", trades = "Trades", loadouts = "Loadouts", profiles = "Profiles" }
 
 local frame
 -- playerOffset: how far the Players list is scrolled (rows hidden above the first visible one)
@@ -656,6 +656,172 @@ local function RefreshLoadoutsPage()
     end
 end
 
+---------------------------------------------------------------------------------------------------
+-- Profiles tab (Profiles beta, /wbr profiles on): for the profile picked top left, what it builds on, Copy
+-- from, New profile, Reset and Delete. Hidden while the beta is off.
+---------------------------------------------------------------------------------------------------
+
+-- Ask first with a Blizzard confirm box (or just do it where the client has none).
+local function Confirm(which, text, onAccept)
+    if not (StaticPopupDialogs and StaticPopup_Show) then onAccept(); return end
+    StaticPopupDialogs[which] = {
+        text = text:gsub("%%", "%%%%"), button1 = YES or "Yes", button2 = NO or "No", timeout = 0,
+        whileDead = true, hideOnEscape = true, preferredIndex = 3, OnAccept = function() onAccept() end,
+    }
+    StaticPopup_Show(which)
+end
+
+-- What Copy from offers for `target`: the two starting sets, the other named profiles and the other mages.
+local function SourceChoices(target)
+    local list = {
+        { value = "starting:levelling", text = "Levelling's starting set",
+            tip = "One stack per class in trades; 2 water, 1 food and your top gem for yourself." },
+        { value = "starting:max", text = "Max level's starting set",
+            tip = "The trades and loadouts the addon starts with, made for level " .. ns.MaxLevel() .. "." },
+    }
+    for _, key in ipairs(ns.NamedProfiles()) do
+        if key ~= target then list[#list + 1] = { value = key, text = ns.ProfileName(key), tip = "This profile as it is now." } end
+    end
+    for _, key in ipairs(ns.KnownMages()) do
+        if key ~= target then
+            list[#list + 1] = { value = key, text = ProfileLabel(key),
+                tip = "What this character uses now: " .. ns.UsesText(key) .. ", plus its own changes." }
+        end
+    end
+    return list
+end
+
+local function BuildProfilesPage()
+    local page = CreateFrame("Frame", nil, frame)
+    page:SetPoint("TOPLEFT", 6, -26)
+    page:SetPoint("BOTTOMRIGHT", -6, 6)
+    page:Hide()
+    frame.profiles = page
+
+    Label(page, "Profiles (beta)", "GameFontNormalLarge"):SetPoint("TOPLEFT", 200, -10)
+    local sub = Label(page, "Each mage builds on a profile, and its own changes (marked * on the other tabs) go on top.",
+        "GameFontHighlightSmall")
+    sub:SetPoint("TOPLEFT", 200, -30)
+    sub:SetWidth(320)
+    sub:SetJustifyH("LEFT")
+    page.about = Label(page, "", "GameFontHighlight")
+    page.about:SetPoint("TOPLEFT", 14, -66)
+    page.about:SetWidth(500)
+    page.about:SetJustifyH("LEFT")
+
+    -- what a mage builds on (only when a mage is picked top left)
+    page.usesLabel = Label(page, "Builds on", "GameFontHighlight")
+    page.usesLabel:SetPoint("TOPLEFT", 14, -110)
+    page.uses = ChoiceDropDown("WaterboyReimaginedUsesDropDown", page, 150, function()
+        local list = { { value = "auto", text = "Automatic",
+            tip = "Levelling below level " .. ns.MaxLevel() .. ", Max level at it." } }
+        for _, key in ipairs(ns.NamedProfiles()) do
+            list[#list + 1] = { value = ns.ProfileName(key), text = ns.ProfileName(key) }
+        end
+        return list
+    end, function() return ns.UsesChoice(state.profile) or "auto" end,
+    function(v) ns.SetUses(state.profile, v ~= "auto" and v or nil) end)
+    page.uses:SetPoint("LEFT", page.usesLabel, "RIGHT", -6, -2)
+
+    -- copy another profile's settings into this one (asks first)
+    local copyLabel = Label(page, "Copy from", "GameFontHighlight")
+    copyLabel:SetPoint("TOPLEFT", 14, -150)
+    page.copy = ChoiceDropDown("WaterboyReimaginedCopyDropDown", page, 190, function()
+        return SourceChoices(state.profile)
+    end, function() return nil end, function(v)
+        local target, from = state.profile, v
+        for _, c in ipairs(SourceChoices(target)) do if c.value == v then from = c.text end end
+        Confirm("WATERBOYREIMAGINED_COPY", string.format("Copy %s into %s?\n\nThis replaces its trades, loadouts "
+            .. "and gem order. Player settings stay.", from, ProfileLabel(target)), function()
+            ns.CopyProfile(target, v)
+            ns.Print(string.format("Copied %s into %s.", from, ProfileLabel(target)))
+            Refresh()
+        end)
+    end)
+    page.copy:SetPoint("LEFT", copyLabel, "RIGHT", -6, -2)
+
+    -- a new named profile, a copy of the one picked top left
+    local newLabel = Label(page, "New profile", "GameFontHighlight")
+    newLabel:SetPoint("TOPLEFT", 14, -190)
+    local box = CreateFrame("EditBox", nil, page, "InputBoxTemplate")
+    box:SetSize(150, 20)
+    box:SetPoint("LEFT", newLabel, "RIGHT", 16, 0)
+    box:SetAutoFocus(false)
+    box:SetMaxLetters(24)
+    local create = CreateFrame("Button", nil, page, "UIPanelButtonTemplate")
+    create:SetSize(70, 22)
+    create:SetPoint("LEFT", box, "RIGHT", 6, 0)
+    create:SetText("Create")
+    local function Create()
+        local key, why = ns.NewProfile(box:GetText(), state.profile)
+        if not key then ns.Print(why); return end
+        box:SetText("")
+        box:ClearFocus()
+        ns.Print("Made the profile " .. ns.ProfileName(key) .. ", a copy of " .. ProfileLabel(state.profile)
+            .. ". Pick it under Builds on to use it on a mage.")
+        state.profile = key
+        Refresh()
+    end
+    create:SetScript("OnClick", Create)
+    box:SetScript("OnEnterPressed", Create)
+    box:SetScript("OnEscapePressed", box.ClearFocus)
+    page.newBox, page.create = box, create
+
+    -- back to the start (asks first); delete one of yours
+    local reset = CreateFrame("Button", nil, page, "UIPanelButtonTemplate")
+    reset:SetSize(150, 22)
+    reset:SetPoint("TOPLEFT", 14, -228)
+    reset:SetScript("OnClick", function()
+        local target = state.profile
+        local text = ns.IsBaseKey(target)
+            and string.format("Reset %s to its starting set?\n\nPlayer settings stay.", ProfileLabel(target))
+            or string.format("Drop all of %s's own changes?\n\nIt then uses what it builds on. Player settings stay.",
+                ProfileLabel(target))
+        Confirm("WATERBOYREIMAGINED_RESET", text, function() ns.ResetProfile(target); Refresh() end)
+    end)
+    page.reset = reset
+    local delete = CreateFrame("Button", nil, page, "UIPanelButtonTemplate")
+    delete:SetSize(110, 22)
+    delete:SetPoint("LEFT", reset, "RIGHT", 8, 0)
+    delete:SetText("Delete")
+    delete:SetScript("OnClick", function()
+        local target = state.profile
+        Confirm("WATERBOYREIMAGINED_DELETE", string.format("Delete the profile %s?\n\nMages that build on it go "
+            .. "back to Automatic.", ProfileLabel(target)), function()
+            if ns.DeleteProfile(target) then state.profile = ns.BaseKey(); Refresh() end
+        end)
+    end)
+    page.delete = delete
+
+    local help = Label(page, "Copy from replaces the trades, loadouts and gem order of the profile picked top left; "
+        .. "player settings are never copied over. New profile makes a copy of it, players included. /wbr profile "
+        .. "<name> picks one in chat. /wbr profiles off turns the beta off: every mage uses Default (Max level) again, "
+        .. "and your profiles stay for next time.", "GameFontDisableSmall")
+    help:SetPoint("TOPLEFT", 14, -272)
+    help:SetWidth(500)
+    help:SetJustifyH("LEFT")
+end
+
+local function RefreshProfilesPage()
+    local page, key = frame.profiles, state.profile
+    local isChar = not ns.IsBaseKey(key)
+    if isChar then
+        page.about:SetText(ProfileLabel(key) .. " builds on " .. ns.UsesText(key) .. ".")
+    else
+        local users = {}
+        for _, k in ipairs(ns.UsersOf(key)) do users[#users + 1] = ProfileLabel(k) end
+        page.about:SetText(string.format("%s starts from the %s starting set. Used by: %s.", ns.ProfileName(key),
+            ns.ProfileKind(key) == "levelling" and "Levelling" or "Max level",
+            #users > 0 and table.concat(users, ", ") or "no mage yet"))
+    end
+    page.usesLabel:SetShown(isChar)
+    page.uses:SetShown(isChar)
+    if isChar then UIDropDownMenu_SetText(page.uses, ns.UsesChoice(key) or "Automatic") end
+    UIDropDownMenu_SetText(page.copy, "Pick one")
+    page.reset:SetText(isChar and "Drop its changes" or "Reset to its start")
+    page.delete:SetEnabled(not isChar and key ~= "default" and key ~= "@Levelling")
+end
+
 local function Build()
     frame = ns.CreateWindow("WaterboyReimaginedConfig", 540, 470, "Waterboy Reimagined")
     frame:SetPoint("CENTER")
@@ -687,7 +853,18 @@ local function Build()
             info.func = function(_, v) state.profile = v; CloseDropDownMenus(); Refresh() end
             UIDropDownMenu_AddButton(info, level)
         end
-        add("Default", "default")
+        if ns.ProfilesOn() then -- named profiles, then the mages
+            local function title(text)
+                local info = UIDropDownMenu_CreateInfo()
+                info.text, info.isTitle, info.notCheckable = text, true, true
+                UIDropDownMenu_AddButton(info, level)
+            end
+            title("Profiles")
+            for _, key in ipairs(ns.NamedProfiles()) do add(ns.ProfileName(key), key) end
+            title("Characters")
+        else
+            add("Default", "default")
+        end
         for _, key in ipairs(ns.KnownMages()) do add(CharLabel(key), key) end
     end)
     frame.profileDD = dd
@@ -939,6 +1116,7 @@ local function Build()
 
     BuildGeneralPage()
     BuildLoadoutsPage()
+    BuildProfilesPage()
 
     -- tabs hanging off the bottom edge, like the character window's. Falls back to plain buttons if this
     -- client lacks the tab template.
@@ -975,6 +1153,7 @@ end
 
 local function RefreshTabs()
     for _, tab in ipairs(frame.tabs) do
+        tab:SetShown(tab.page ~= "profiles" or ns.ProfilesOn())
         local selected = tab.page == state.page
         if tab.plain then
             tab:SetEnabled(not selected)
@@ -1091,6 +1270,13 @@ end
 
 function Refresh()
     if not frame or not frame:IsShown() then return end
+    -- the Profiles beta went off, or the profile picked top left was deleted
+    if not ns.ProfilesOn() then
+        if state.page == "profiles" then state.page = "general" end
+        if state.profile ~= "default" and ns.IsBaseKey(state.profile) then state.profile = "default" end
+    elseif ns.IsBaseKey(state.profile) and not ns.Profile(state.profile) then
+        state.profile = ns.BaseKey()
+    end
     local hasProfile = state.page ~= "general"
     frame.profileLabel:SetShown(hasProfile)
     frame.profileDD:SetShown(hasProfile)
@@ -1098,9 +1284,11 @@ function Refresh()
     frame.general:SetShown(state.page == "general")
     frame.trades:SetShown(state.page == "trades")
     frame.loadouts:SetShown(state.page == "loadouts")
+    frame.profiles:SetShown(state.page == "profiles")
     RefreshTabs()
     if state.page == "general" then RefreshGeneralPage()
     elseif state.page == "trades" then RefreshTradesPage()
+    elseif state.page == "profiles" then RefreshProfilesPage()
     else RefreshLoadoutsPage() end
 end
 
@@ -1115,6 +1303,15 @@ end
 function ns.OpenConfig(field, key)
     if not frame then Build() end
     state.page, state.field, state.key = "trades", field, key
+    frame:Show()
+    Refresh()
+end
+
+-- Open the Profiles tab (Profiles beta) on profile `key` (nil = this character).
+function ns.OpenProfiles(key)
+    if not ns.ProfilesOn() then return end
+    if not frame then Build() end
+    state.page, state.profile = "profiles", key or ns.CharKey()
     frame:Show()
     Refresh()
 end
