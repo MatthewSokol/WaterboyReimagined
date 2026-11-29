@@ -318,7 +318,7 @@ local function BuildGeneralPage()
         "On a mage, when someone opens a trade, put in their stacks right away. When off, a panel next to "
             .. "the trade window shows what they'd get, with Add to trade.",
         function() return ns.DB().enabled end, function(v) ns.DB().enabled = v end)
-    -- chat logging: Off, Basic, plus Verbose on dev builds (same as /wbr log)
+    -- chat logging: Off, Basic, plus Verbose on dev builds or once chosen (same as /wbr log)
     local LOG_TIPS = {
         off = "Only what you need: warnings, a short trade, a finished loadout and replies to your commands.",
         basic = "Also what each trade got and what the macro casts and makes (Casting, Next, Conjured).",
@@ -336,8 +336,8 @@ local function BuildGeneralPage()
         return list
     end, function() return ns.ChatLevel() end, function(v) ns.DB().chatLog = v end)
     page.chatLog:SetPoint("LEFT", logLabel, "RIGHT", -8, -2)
-    local logHelp = Label(page, "Warnings and replies to your commands always show. Default: Off on a release, "
-        .. "Basic on a test build (/wbr log).", "GameFontDisableSmall")
+    local logHelp = Label(page, "Warnings and replies to your commands always show. Default: Off. Updates keep "
+        .. "your choice (/wbr log).", "GameFontDisableSmall")
     logHelp:SetPoint("TOPLEFT", 42, -122)
     logHelp:SetWidth(470)
     logHelp:SetJustifyH("LEFT")

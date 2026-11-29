@@ -94,25 +94,30 @@ end
 -- Next, Conjured); Dbg is the verbose level. Mechanic's console gets every line whatever the level.
 local LOG_LEVELS = { off = 0, basic = 1, verbose = 2 }
 local GetMetaFn = (C_AddOns and C_AddOns.GetAddOnMetadata) or rawget(_G, "GetAddOnMetadata")
--- A dev build: the version came from git describe (v1.0.0-3-gabc1234, -dirty, a bare hash before the first tag,
--- candidate/v1.1.0 at a candidate tag), is "dev" or still unfilled, or the TOC has an X-Dev-Build line.
+-- A dev build, decided the safe way round: only a clean release tag (1.1.0 or v1.1.0) is a release. Anything else
+-- is a test build: git describe output (v1.0.0-3-gabc1234, -dirty), a bare hash before the first tag,
+-- candidate/v1.1.0, "dev", "" or the unfilled version. So is a TOC with an X-Dev-Build line.
 local function IsDevBuild(v)
     if v == nil then
         if GetMetaFn and GetMetaFn(ADDON_NAME, "X-Dev-Build") then return true end
         v = GetMetaFn and GetMetaFn(ADDON_NAME, "Version") or ""
     end
-    return v == "" or v == "dev"
-        or v:find("@project-version@", 1, true) ~= nil -- plain find: no % escapes
-        or v:find("%-g%x+") ~= nil
-        or v:find("^%x+$") ~= nil
-        or v:find("candidate/", 1, true) ~= nil
-        or v:find("dirty", 1, true) ~= nil
+    return not tostring(v):match("^v?%d+%.%d+%.%d+$")
 end
--- The level in effect: the player's own choice (the only one saved), else off on a release, basic on a dev build.
+-- The level in effect: the player's own choice (the only one saved), else Off, on every build.
 local function ChatLevel()
     local saved = db and db.chatLog
-    if LOG_LEVELS[saved] then return saved end
-    return IsDevBuild() and "basic" or "off"
+    return LOG_LEVELS[saved] and saved or "off"
+end
+-- At load. The old debug switch is Verbose now (the brief Chat messages switch never shipped). Then, once per
+-- install: test builds used to show Basic without saving it, so an older install on a test build with no saved
+-- choice gets Basic saved, what it was showing. A fresh install starts at Off, and a saved choice never changes.
+local function UpgradeChatLevel(t, fresh, dev)
+    if t.debug and t.chatLog == nil then t.chatLog = "verbose" end
+    t.debug, t.chat = nil, nil
+    if t.chatLogMigrated then return end
+    if t.chatLog == nil and dev and not fresh then t.chatLog = "basic" end
+    t.chatLogMigrated = true
 end
 local function Log(level, msg)
     if LOG_LEVELS[ChatLevel()] >= LOG_LEVELS[level] then Print(msg)
@@ -126,12 +131,24 @@ local function Dbg(fmt, ...)
     if show then print("|cff69ccf0Waterboy debug|r: " .. msg) end
     if ns.LogSink then ns.LogSink("debug", msg) end
 end
--- Set the level (nil = back to the build's default), and say what it is now.
+-- Save the level the player picked, and say what it is now.
 local function SetChatLevel(level)
     db.chatLog = level
-    Print("Chat logging: " .. ChatLevel() .. (level == nil and " (this build's default)" or ""))
+    Print("Chat logging: " .. ChatLevel())
+end
+-- /wbr debug: Verbose on, then back to the level it had before (Basic when that isn't known).
+local function ToggleVerbose()
+    if ChatLevel() ~= "verbose" then
+        db.chatLogBefore = ChatLevel()
+        SetChatLevel("verbose")
+    else
+        local back = db.chatLogBefore
+        db.chatLogBefore = nil
+        SetChatLevel((back == "off" or back == "basic") and back or "basic")
+    end
 end
 ns.LOG_LEVELS, ns.IsDevBuild, ns.ChatLevel, ns.Log, ns.SetChatLevel = LOG_LEVELS, IsDevBuild, ChatLevel, Log, SetChatLevel
+ns.UpgradeChatLevel = UpgradeChatLevel
 
 -- The addon's logo (the glowing drop, also its AddOns-list icon).
 ns.ICON = "Interface\\AddOns\\WaterboyReimagined\\Icon"
@@ -212,9 +229,7 @@ local function InitDB()
     WaterboyReimaginedDB = WaterboyReimaginedDB or {}
     db = WaterboyReimaginedDB
     if db.enabled == nil then db.enabled = true end
-    -- the old debug switch is verbose logging now; the brief Chat messages switch never shipped
-    if db.debug and db.chatLog == nil then db.chatLog = "verbose" end
-    db.debug, db.chat = nil, nil
+    UpgradeChatLevel(db, fresh, IsDevBuild())
     db.profiles = db.profiles or {}
     local def = db.profiles.default or {}
     db.profiles.default = def
@@ -649,8 +664,8 @@ local function Slash(input)
         if not want then Print("Chat logging: " .. ChatLevel() .. ". /wbr log off | basic | verbose")
         elseif LOG_LEVELS[want] then SetChatLevel(want)
         else Print("Chat logging levels: off, basic, verbose.") end
-    elseif cmd == "debug" then -- verbose on, or back to the build's default
-        SetChatLevel(ChatLevel() ~= "verbose" and "verbose" or nil)
+    elseif cmd == "debug" then -- Verbose on, then back to the level before
+        ToggleVerbose()
     else
         for _, line in ipairs(HELP) do
             Print(line:format(line:find("/wbr log", 1, true) and ChatLevel() or (db.enabled and "on" or "off")))
