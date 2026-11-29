@@ -75,7 +75,7 @@ local TESTS = {
             local parts = {
                 ["WaterboyReimagined.lua"] = ns.DB ~= nil, ["Conjure.lua"] = ns.MakeMacro ~= nil,
                 ["Config.lua"] = ns.ToggleConfig ~= nil, ["TradePopup.lua"] = ns.ShowTradePopup ~= nil,
-                ["Journal.lua"] = ns.Journal ~= nil,
+                ["Journal.lua"] = ns.Journal ~= nil, ["Profiles.lua"] = ns.ProfilesSlash ~= nil,
             }
             for file, ok in pairs(parts) do Detail(d, file, ok and "loaded" or "didn't finish loading", ok and "pass" or "fail") end
             local slash = SlashCmdList.WATERBOYREIMAGINED ~= nil and SLASH_WATERBOYREIMAGINED1 == "/wbr"
@@ -222,6 +222,37 @@ local TESTS = {
                 end
             end
             return Summary(d, "Macro OK")
+        end,
+    },
+    {
+        id = "profiles", name = "Profiles (beta)", category = "Settings",
+        description = "With the Profiles beta on, every named profile has all its trades and loadouts, and every mage "
+            .. "builds on a profile that exists. Off, there's nothing to check.",
+        run = function(d)
+            if not ns.ProfilesOn() then
+                Detail(d, "Beta", "off (/wbr profiles on to try it)", "pass")
+                return Summary(d, "Profiles beta off")
+            end
+            local keys = ns.NamedProfiles()
+            for _, key in ipairs(keys) do
+                local p, missing = ns.Profile(key), {}
+                for _, c in ipairs(ns.CLASSES) do
+                    local e = p.classes[c]
+                    if type(e) ~= "table" or type(e.slots) ~= "table" or #e.slots > ns.TRADE_SLOTS then
+                        missing[#missing + 1] = c:lower()
+                    end
+                end
+                for _, g in ipairs(ns.LOADOUT_GROUPS) do
+                    if not (p.loadouts and p.loadouts[g]) then missing[#missing + 1] = g end
+                end
+                Detail(d, ns.ProfileName(key), #missing == 0 and ("complete, starts from " .. ns.ProfileKind(key))
+                    or ("missing or bad: " .. table.concat(missing, ", ")), #missing == 0 and "pass" or "fail")
+            end
+            local lost = 0
+            for _, k in ipairs(ns.KnownMages()) do if not ns.Profile(ns.BaseKey(k)) then lost = lost + 1 end end
+            Detail(d, "Mages on a profile that exists", lost == 0 and "all" or (lost .. " not"), lost == 0 and "pass" or "fail")
+            Detail(d, "This character builds on", ns.UsesText(), "pass")
+            return Summary(d, #keys .. " profiles OK")
         end,
     },
     {

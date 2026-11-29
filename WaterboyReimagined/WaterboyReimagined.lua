@@ -263,6 +263,7 @@ local function InitDB()
         end
     end
     if ns.InitLoadouts then ns.InitLoadouts(db) end
+    if ns.InitProfiles then ns.InitProfiles() end -- Profiles beta (Profiles.lua)
     if fresh then ns.Journal("install-clean", true, "no saved settings")
     else ns.Journal("install-upgrade", true, "saved settings v" .. oldVersion .. ", now v" .. db.version) end
 end
@@ -661,7 +662,16 @@ local HELP = {
     "/wbr minimap - show or hide the minimap button",
     "/wbr log off | basic | verbose - chat logging: what trades get, what the macro casts and makes (now: %s)",
     "/wbr debug - verbose chat logging on or off",
+    "/wbr profiles on | off - Profiles (beta): Max level, Levelling and your own named profiles (now: %s)",
+    "/wbr profile <name> | auto - the profile this character builds on (Profiles beta)",
 }
+
+-- The value a help line shows in its "(now: %s)".
+local function HelpNow(line)
+    if line:find("/wbr log", 1, true) then return ChatLevel() end
+    if line:find("/wbr profiles", 1, true) then return ProfilesOn() and "on" or "off" end
+    return db.enabled and "on" or "off"
+end
 
 local OPEN = { [""] = true, config = true, settings = true, options = true, show = true }
 
@@ -720,10 +730,10 @@ local function Slash(input)
         else Print("Chat logging levels: off, basic, verbose.") end
     elseif cmd == "debug" then -- Verbose on, then back to the level before
         ToggleVerbose()
+    elseif (cmd == "profiles" or cmd == "profile") and ns.ProfilesSlash then
+        ns.ProfilesSlash(cmd, args)
     else
-        for _, line in ipairs(HELP) do
-            Print(line:format(line:find("/wbr log", 1, true) and ChatLevel() or (db.enabled and "on" or "off")))
-        end
+        for _, line in ipairs(HELP) do Print(line:format(HelpNow(line))) end
     end
 end
 
