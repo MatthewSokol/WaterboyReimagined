@@ -1,4 +1,5 @@
-# For the BigWigs packager, if CurseForge or Wago ever build from tags (today the zip is uploaded by hand: RELEASING.md).
+# For the BigWigs packager, if Wago or CurseForge's own packager ever build from tags. Not used today: the Release
+# workflow (.github/workflows/release.yml) uploads release.ps1's zip. Don't turn on both, or a tag uploads twice.
 package-as: WaterboyReimagined
 
 move-folders:

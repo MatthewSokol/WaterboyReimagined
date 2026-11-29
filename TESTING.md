@@ -342,7 +342,8 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
       self-tests pass `[auto validated · journal: selftest]`
 - [ ] 3.3 `wow-env restore` `[auto executed · when the game exits after the zip test]`
 - [ ] 3.4 Record a 5–15 second GIF of a trade filling itself (open a trade, the stacks go in), every name hidden
-- [ ] 3.5 Upload to CurseForge (RELEASING.md)
+- [ ] 3.5 Push the tag: the Release workflow uploads to CurseForge (RELEASING.md)
+      `[auto validated · the Release workflow's run]`
 - [ ] 3.6 Update the CurseForge listing from `docs/listing.md`: name, summary, description (paste the README), the
       screenshots' titles, and the GIF
 - [ ] 3.7 The GitHub repo's description and topics match `docs/listing.md`

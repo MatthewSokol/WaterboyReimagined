@@ -97,12 +97,24 @@ Claude fills this in for each release:
 
 ### CurseForge (project 1799428)
 
-1. Tag and push, after your go-ahead: `pipeline.js released x.y.z` (or `git tag vx.y.z`), then `git push origin vx.y.z`. Use a lightweight tag: an annotated one
-   (`git tag -a`, or `mech release`) records the real time.
+**Pushing the tag publishes.** `.github/workflows/release.yml` runs on a pushed `vX.Y.Z` tag on main: the tests,
+`release.ps1`, `tools/check-zip.js`, then `tools/cf-upload.js` uploads the zip as a Release with the changelog.
+(`.github/workflows/checks.yml` runs the tests on every push.)
+
+One-time setup, done by you (Claude never handles the token):
+- CurseForge, account, **API tokens**: make one, then `gh secret set CF_API_KEY` and paste it at the prompt.
+- `gh workflow run release.yml`: a dry run that builds and checks the zip and checks the token, uploading nothing.
+  Its log lists CurseForge's game versions; set the WoW Forever one with `gh variable set CF_GAME_VERSION --body
+  "<name>"`, then run the dry run again until it says "token and game version OK".
+
+1. Tag, after your go-ahead: `pipeline.js released x.y.z` (or `git tag vx.y.z`). Use a lightweight tag: an
+   annotated one (`git tag -a`, or `mech release`) records the real time. Don't push it yet.
 2. Build: `powershell -ExecutionPolicy Bypass -File ./release.ps1`. It writes `dist\WaterboyReimagined-x.y.z.zip`
    and `dist\WaterboyReimagined-x.y.z-changelog.md`, which holds every candidate's entry since the last release.
 3. Install from the zip once (see Lessons) and log in.
-4. CurseForge, project, **Files**, **Upload file**:
+4. Push the tag: `git push origin vx.y.z`, then `gh run watch` until the Release workflow is done. It builds the
+   same zip from the tag (the file dates are the day it runs). If it fails, upload by hand: CurseForge, project,
+   **Files**, **Upload file**:
    - File: the zip.
    - Display name: `Waterboy Reimagined x.y.z`.
    - Release type: **Release**.
