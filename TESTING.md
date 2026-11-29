@@ -5,7 +5,7 @@ happens: each change gets its own group under 2.2 when the work starts, so you c
 release when it gets too long. Claude keeps it on the Waterboy Release Checklist page, where you tick rows and
 note problems. Every in-game action here is a click or key press of yours: nothing is automated.
 
-**Waiting since 1.0.0:** 14 changes, 44 rows (the page counts them for you).
+**Waiting since 1.0.0:** 15 changes, 53 rows (the page counts them for you).
 
 **Build under test:** `<commit>` (`<git describe>`), stamped `<date>`. A fix restamps it: untick stage 1, the
 smoke rows and every row the fix touches, and start again from stage 1.
@@ -96,7 +96,7 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 <details open>
 <summary><b>2.2.1 Optional Mechanic support (#9)</b> · merged</summary>
 
-- [ ] 2.2.1.1 `/mech`, **Tests**, **Run all** shows 8 passing (a warning such as "no macro yet" is fine)
+- [ ] 2.2.1.1 `/mech`, **Tests**, **Run all** shows 9 passing (a warning such as "no macro yet" is fine)
 - [ ] 2.2.1.2 **Console** tab shows the addon's chat messages and debug lines from this session
 
 </details>
@@ -230,6 +230,28 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 - [ ] 2.2.14.1 Trades tab: select a class, click **Test**: chat says what it gets, from which setting, and
       whether your bags have it; with a player selected, their own setting
 - [ ] 2.2.14.2 `/wbr test priest` says the same, bag check included
+
+</details>
+
+<details open>
+<summary><b>2.2.15 Profiles (beta) (#29, #30, #31)</b> · open PR</summary>
+
+- [ ] 2.2.15.1 Beta off (as installed): Trades and Loadouts say Default, there's no Profiles tab, and
+      `/wbr profiles` says it's off; trades and the macro work as before
+- [ ] 2.2.15.2 `/wbr profiles on`: a **Profiles** tab appears; the Profile dropdown lists Profiles (Max level,
+      Levelling), then Characters; Max level has your old Default settings `[auto validated · journal: profiles]`
+- [ ] 2.2.15.3 On a mage below 60, the Profiles tab says it builds on Levelling (automatic); Loadouts shows 2 water,
+      1 food, Gem 1 and Gem -1 at 0; a priest's trade gets 1 water
+- [ ] 2.2.15.4 **Builds on:** pick Max level (a priest gets 4 water again), then Automatic; `/wbr profile max`
+      and `/wbr profile auto` do the same
+- [ ] 2.2.15.5 **Copy from** another mage or a starting set: it asks first; then the trades and loadouts match, and
+      your player settings are unchanged
+- [ ] 2.2.15.6 **New profile:** make one; it's in the Profile dropdown and under Builds on; **Reset** and **Delete**
+      ask first; deleting puts its mages back on Automatic
+- [ ] 2.2.15.7 Pick Levelling top left and change a class on the Trades tab: every mage on Levelling gets it, and a
+      mage's own change (marked *) still wins
+- [ ] 2.2.15.8 `/wbr profiles off`: every mage is on Default again; `/wbr profiles on`: your profiles and picks are back
+- [ ] 2.2.15.9 Self-test **Profiles (beta)** passes with the beta on and off `[auto validated · selftest: profiles]`
 
 </details>
 

@@ -6,6 +6,11 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ### Added
 
+- **Profiles (beta, off until `/wbr profiles on`):** named profiles like Bartender's. **Max level** is your
+  Default profile, **Levelling** gives one stack per class and keeps 2 water, 1 food and your top gem for
+  yourself, and you can make your own. Each mage builds on one (Automatic: Levelling below 60), with its own
+  changes on top. A new **Profiles** tab picks it, copies settings from a starting set, a profile or another
+  mage, and makes, resets and deletes profiles. Turning it off changes nothing back and loses nothing.
 - **Test a trade:** a **Test** button on the Trades tab says what a trade with the selected class or player gets,
   and whether your bags have it right now; `/wbr test` says the same.
 - **Trade panel:** Shift-click a slot or click its **x** to leave it out of the trade (right-click still works).
@@ -16,7 +21,7 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 - **Conjure next keybinding:** Key Bindings > AddOns > Waterboy Reimagined > Conjure next does what a macro
   press does, so you can conjure without the macro.
 - **Optional Mechanic support:** with the Mechanic developer addon installed, Waterboy Reimagined logs to its
-  console and adds 8 self-tests to its Tests tab. Nothing changes without it.
+  console and adds 9 self-tests to its Tests tab. Nothing changes without it.
 - **Conjure order:** each loadout row's Order dropdown picks what the macro conjures next. **By ratio** (the new default) keeps
   your bags at the loadout's mix, counting what's in them, so 2 water to 1 food stays 2:1 at any level. **By
   category** is the old order: all the water, then the food. **By character** (party and raid, with + group's
