@@ -78,6 +78,11 @@ local DEFAULT_CLASSES = { -- stacks of water, food
     WARRIOR = { 0, 2 }, ROGUE = { 0, 2 }, HUNTER = { 2, 2 }, WARLOCK = { 2, 1 },
     PALADIN = { 3, 1 }, SHAMAN = { 3, 1 }, DRUID = { 3, 1 }, PRIEST = { 4, 0 }, MAGE = { 0, 0 },
 }
+-- The Levelling profile's starting trades (Profiles beta): one stack of what each class drinks or eats.
+local LEVELLING_CLASSES = {
+    WARRIOR = { 0, 1 }, ROGUE = { 0, 1 }, HUNTER = { 1, 1 }, WARLOCK = { 1, 1 },
+    PALADIN = { 1, 1 }, SHAMAN = { 1, 1 }, DRUID = { 1, 1 }, PRIEST = { 1, 0 }, MAGE = { 0, 0 },
+}
 
 local db, charKey
 local isMage = false
@@ -206,8 +211,9 @@ end
 -- Profiles
 ---------------------------------------------------------------------------------------------------
 
-local function DefaultClassEntry(class)
-    local d = DEFAULT_CLASSES[class] or { 0, 0 }
+-- A class's starting setting for a profile kind: "max" (Max level, the default profile) or "levelling".
+local function DefaultClassEntry(class, kind)
+    local d = (kind == "levelling" and LEVELLING_CLASSES or DEFAULT_CLASSES)[class] or { 0, 0 }
     return MakeEntry(d[1], d[2])
 end
 
@@ -352,9 +358,11 @@ local function KnownMages()
     return list
 end
 
--- which: "default", "me" (this character) or a character key "Name-Realm". Created on first write.
+-- which: "default", "me" (this character), a character key "Name-Realm" (created on first write), or a named
+-- profile "@Levelling" (Profiles beta; those are made by Profiles.lua, never here).
 local function Profile(which, create)
     if which == "default" then return db.profiles.default end
+    if type(which) == "string" and which:sub(1, 1) == "@" then return db.named and db.named[which:sub(2)] end
     local key = which == "me" and charKey or which
     local p = db.profiles[key]
     if not p and create then
@@ -362,6 +370,49 @@ local function Profile(which, create)
         db.profiles[key] = p
     end
     return p
+end
+
+-- Profiles (beta, /wbr profiles on): besides "default" (shown as Max level) there are named profiles in db.named
+-- ("@Levelling", or ones you make). Each character builds on one of them, its base, and its own changes go on
+-- top. A character's base is its choice (db.uses[key]) or, by default, Levelling below max level and Max level
+-- at it. With the beta off, every character builds on "default", exactly as before.
+local function ProfilesOn() return (db and db.beta and db.beta.profiles) and true or false end
+local function IsBaseKey(key) return key == "default" or (type(key) == "string" and key:sub(1, 1) == "@") end
+local function MaxLevel() return (GetMaxPlayerLevel and GetMaxPlayerLevel()) or MAX_PLAYER_LEVEL or 60 end
+
+-- A character's level: live for this one, else as last recorded (nil if unknown).
+local function CharLevel(key)
+    if key == charKey then return UnitLevel("player") end
+    local m = db.mages[key]
+    return m and m.level
+end
+
+-- The profile name a character builds on when it hasn't picked one: Levelling below max level, else Max level.
+local function AutoBase(key)
+    local level = CharLevel(key)
+    if level and level < MaxLevel() and db.named and db.named.Levelling then return "Levelling" end
+    return "Max level"
+end
+
+-- The base profile key ("default" or "@Name") character `key` builds on (nil or "me" = this character).
+local function BaseKey(key)
+    if not ProfilesOn() then return "default" end
+    key = (key == nil or key == "me") and charKey or key
+    local name = db.uses and db.uses[key]
+    if name ~= "Max level" and not (name and db.named and db.named[name]) then name = AutoBase(key) end
+    return name == "Max level" and "default" or ("@" .. name)
+end
+
+-- What a base profile is called: Default (Max level with the beta on), or its name. nil for a character key.
+local function ProfileName(key)
+    if key == "default" then return ProfilesOn() and "Max level" or "Default" end
+    if IsBaseKey(key) then return key:sub(2) end
+end
+
+-- Which starting settings a base profile resets to: "max" or "levelling".
+local function ProfileKind(key)
+    local p = key ~= "default" and IsBaseKey(key) and Profile(key)
+    return p and p.kind or "max"
 end
 
 local function PlayerKey(name)
@@ -389,7 +440,7 @@ local function FindPlayerKey(name)
     local full = PlayerKey(name)
     local first = full:match("^(%S+) ")
     if first then
-        local me, def = Profile("me"), Profile("default")
+        local me, def = Profile("me"), Profile(BaseKey())
         local function has(k) return (me and me.players[k]) or def.players[k] end
         if not has(full) and has(first) then return first end
     end
@@ -399,8 +450,9 @@ end
 local function Lookup(field, key)
     local me = Profile("me")
     if me and me[field][key] then return me[field][key], "this character" end
-    local d = Profile("default")[field][key]
-    if d then return d, "default" end
+    local base = BaseKey()
+    local d = Profile(base)[field][key]
+    if d then return d, ProfilesOn() and ProfileName(base) or "default" end
 end
 
 -- What does this player get? Returns entry, description of where it came from
@@ -575,6 +627,8 @@ function ns.DB() return db end
 function ns.CharKey() return charKey end
 function ns.IsMage() return isMage end
 ns.KnownMages, ns.CharInfo = KnownMages, CharInfo
+ns.ProfilesOn, ns.IsBaseKey, ns.BaseKey, ns.ProfileName, ns.ProfileKind = ProfilesOn, IsBaseKey, BaseKey, ProfileName, ProfileKind
+ns.MaxLevel, ns.CharLevel, ns.AutoBase, ns.MakeEntry = MaxLevel, CharLevel, AutoBase, MakeEntry
 
 ---------------------------------------------------------------------------------------------------
 -- Slash commands
@@ -582,7 +636,7 @@ ns.KnownMages, ns.CharInfo = KnownMages, CharInfo
 
 local function ListProfile(which)
     local p = Profile(which)
-    local label = which == "default" and "Default profile" or ("This character (" .. FullName() .. ")")
+    local label = IsBaseKey(which) and (ProfileName(which) .. " profile") or ("This character (" .. FullName() .. ")")
     if not p or (not next(p.classes) and not next(p.players)) then
         Print(label .. ": no overrides")
         return
@@ -615,7 +669,7 @@ local function Slash(input)
     local args = {}
     for w in (input or ""):gmatch("%S+") do args[#args + 1] = w end
     local cmd = (args[1] or ""):lower()
-    local which = "default"
+    local which = BaseKey() -- set / clear without "me" change the profile this character builds on
     if (cmd == "set" or cmd == "clear") and args[2] and args[2]:lower() == "me" then
         which = "me"
         table.remove(args, 2)
@@ -628,7 +682,7 @@ local function Slash(input)
     elseif cmd == "loadout" then
         ns.PrintLoadout()
     elseif cmd == "list" then
-        ListProfile("default")
+        ListProfile(BaseKey())
         ListProfile("me")
         if not isMage then Print("(not a mage: settings are saved but trades aren't filled here)") end
     elseif cmd == "set" and args[2] and tonumber(args[3]) and tonumber(args[4]) then
@@ -636,7 +690,7 @@ local function Slash(input)
         local p = Profile(which, true)
         local class = ClassToken(args[2])
         if class then p.classes[class] = entry else p.players[PlayerKey(args[2])] = entry end
-        Print(string.format("%s %s: %s", which == "me" and "This character," or "Default,",
+        Print(string.format("%s %s: %s", which == "me" and "This character," or (ProfileName(which) .. ","),
             class and class:lower() or ("player " .. PlayerKey(args[2])), Describe(entry)))
         if ns.RefreshConfig then ns.RefreshConfig() end
     elseif cmd == "clear" and args[2] then
@@ -645,8 +699,8 @@ local function Slash(input)
         if p then
             if class then p.classes[class] = nil else p.players[PlayerKey(args[2])] = nil end
         end
-        if class and which == "default" then p.classes[class] = DefaultClassEntry(class) end
-        Print("Cleared " .. args[2] .. (which == "me" and " (this character)" or " (default)"))
+        if class and IsBaseKey(which) then p.classes[class] = DefaultClassEntry(class, ProfileKind(which)) end
+        Print("Cleared " .. args[2] .. (which == "me" and " (this character)" or (" (" .. ProfileName(which):lower() .. ")")))
         if ns.RefreshConfig then ns.RefreshConfig() end
     elseif cmd == "test" and args[2] then
         TestTrade(args[2])
