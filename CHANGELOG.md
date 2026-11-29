@@ -31,6 +31,8 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ### Changed
 
+- **Help:** `/wbr help` (or `/wbr ?`) lists the commands. A mistyped command says so in one line instead of
+  printing the whole list, and a command missing its details shows just its own usage line.
 - **Chat logging levels:** **Off** (the default), **Basic** (what each trade got, and the macro's Casting, Next
   and Conjured lines) or **Verbose** (debugging detail), on the General tab or with `/wbr log`. Warnings, a short
   trade, a finished loadout and replies to your commands always show. `/wbr debug` now switches Verbose on and off.

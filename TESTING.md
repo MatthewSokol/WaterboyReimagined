@@ -5,7 +5,7 @@ happens: each change gets its own group under 2.2 when the work starts, so you c
 release when it gets too long. Claude keeps it on the Waterboy Release Checklist page, where you tick rows and
 note problems. Every in-game action here is a click or key press of yours: nothing is automated.
 
-**Waiting since 1.0.0:** 15 changes, 53 rows (the page counts them for you).
+**Waiting since 1.0.0:** 16 changes, 55 rows (the page counts them for you).
 
 **Build under test:** `<commit>` (`<git describe>`), stamped `<date>`. A fix restamps it: untick stage 1, the
 smoke rows and every row the fix touches, and start again from stage 1.
@@ -87,7 +87,9 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
       the release zip the General tab's dropdown says Off and lists Off and Basic only; a macro press and a trade
       put only warnings in chat; `/wbr log basic` brings the Casting / Conjured lines back; `/wbr log off` again
       `[auto validated · selftest: chatlog]`
-- [ ] 2.1.9 `wow-env restore` `[auto executed · when you say the smoke pass is done]`
+- [ ] 2.1.9 **Bare command and help:** `/wbr` alone opens the config window; `/wbr help` lists the commands;
+      `/wbr nonsense` says in one line that `/wbr help` lists them
+- [ ] 2.1.10 `wow-env restore` `[auto executed · when you say the smoke pass is done]`
 
 </details>
 
@@ -253,6 +255,14 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
       mage's own change (marked *) still wins
 - [ ] 2.2.15.8 `/wbr profiles off`: every mage is on Default again; `/wbr profiles on`: your profiles and picks are back
 - [ ] 2.2.15.9 Self-test **Profiles (beta)** passes with the beta on and off `[auto validated · selftest: profiles]`
+
+</details>
+
+<details open>
+<summary><b>2.2.16 Help command (#33)</b> · open PR</summary>
+
+- [ ] 2.2.16.1 `/wbr help` and `/wbr ?` list every command, one line each, the last one being help itself
+- [ ] 2.2.16.2 `/wbr nonsense` prints one line, not the whole list; `/wbr test` alone prints only its own usage line
 
 </details>
 

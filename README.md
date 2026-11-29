@@ -188,6 +188,7 @@ character and the mages on this account), **Trades** (below) and **Loadouts** (s
 | `/wbr minimap` | show or hide the minimap button |
 | `/wbr log off\|basic\|verbose` | chat logging: **off** shows only warnings and replies to your commands; **basic** adds what each trade got and what the macro casts and makes; **verbose** adds debugging detail. `/wbr log` says the current level |
 | `/wbr debug` | verbose chat logging on or off |
+| `/wbr help` (or `?`) | lists the commands |
 | `/wbr profiles on` / `off` | Profiles (beta), below: named profiles such as Levelling and Max level |
 | `/wbr profile <name>` / `auto` | with Profiles on: the profile this character builds on |
 
