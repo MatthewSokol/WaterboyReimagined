@@ -24,6 +24,7 @@
 WaterboyReimagined.lua
 Journal.lua
 Conjure.lua
+Profiles.lua
 Config.lua
 TradePopup.lua
 Mechanic.lua
