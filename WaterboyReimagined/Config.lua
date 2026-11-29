@@ -36,7 +36,7 @@ end
 
 -- Short: "Aldren Brightwater", plus "(you)" for the current character.
 local function ProfileLabel(key)
-    if key == "default" then return "Default" end
+    if ns.IsBaseKey(key) then return ns.ProfileName(key) end
     local label = ns.CharInfo(key)
     if key == ns.CharKey() then label = label .. " (you)" end
     return label
@@ -44,7 +44,7 @@ end
 
 -- Long, for lists: "Aldren Brightwater, level 60 - PvP Horde (you)".
 local function CharLabel(key)
-    if key == "default" then return "Default" end
+    if ns.IsBaseKey(key) then return ns.ProfileName(key) end
     local name, where, level = ns.CharInfo(key)
     local label = name
     if level then label = label .. ", level " .. level end
@@ -63,13 +63,14 @@ end
 -- Model
 ---------------------------------------------------------------------------------------------------
 
--- Returns the entry shown for the current selection and whether it is inherited from the default profile.
+-- Returns the entry shown for the current selection and whether it is inherited from the base profile the
+-- character being edited builds on (Default, or with Profiles beta on, Max level, Levelling or your own).
 local function CurrentEntry()
     local p = ns.Profile(state.profile)
     local e = p and p[state.field][state.key]
     if e then return e, false end
-    if state.profile ~= "default" then
-        local d = ns.Profile("default")[state.field][state.key]
+    if not ns.IsBaseKey(state.profile) then
+        local d = ns.Profile(ns.BaseKey(state.profile))[state.field][state.key]
         if d then return d, true end
     end
     return nil, false
@@ -122,8 +123,8 @@ end
 local function Reset()
     local p = ns.Profile(state.profile)
     if p then p[state.field][state.key] = nil end
-    if state.profile == "default" and state.field == "classes" then
-        p.classes[state.key] = ns.DefaultClassEntry(state.key)
+    if ns.IsBaseKey(state.profile) and state.field == "classes" then
+        p.classes[state.key] = ns.DefaultClassEntry(state.key, ns.ProfileKind(state.profile))
     end
     if state.field == "players" and not CurrentEntry() then
         state.field, state.key = "classes", "WARRIOR"
@@ -136,7 +137,7 @@ local function Select(field, key)
     Refresh()
 end
 
--- Players shown in the list: this profile's, plus the default's when editing this character.
+-- Players shown in the list: this profile's, plus its base profile's when editing a character.
 local function PlayerList()
     local seen, list = {}, {}
     local function add(p)
@@ -146,7 +147,7 @@ local function PlayerList()
         end
     end
     add(ns.Profile(state.profile))
-    if state.profile ~= "default" then add(ns.Profile("default")) end
+    if not ns.IsBaseKey(state.profile) then add(ns.Profile(ns.BaseKey(state.profile))) end
     table.sort(list)
     return list
 end
@@ -155,9 +156,9 @@ end
 -- Dragging
 ---------------------------------------------------------------------------------------------------
 
--- The mage whose ranks relative slots resolve against: the selected mage, or this character for Default.
+-- The mage whose ranks relative slots resolve against: the selected mage, or this character for a base profile.
 local function ViewMage()
-    return state.profile ~= "default" and state.profile or nil
+    return not ns.IsBaseKey(state.profile) and state.profile or nil
 end
 
 -- Icon for a slot, as mage `key` would hand it out (nil key: this character). Shared with TradePopup.lua.
@@ -529,7 +530,8 @@ local function BuildLoadoutsPage()
         reset:SetPoint("TOPLEFT", 446, y + 1)
         reset:SetScript("OnClick", function()
             local p = ns.Profile(state.profile)
-            if state.profile == "default" then p.loadouts[group] = ns.DefaultLoadout(group)
+            if ns.IsBaseKey(state.profile) then
+                p.loadouts[group] = ns.DefaultLoadout(group, ns.ProfileKind(state.profile))
             elseif p and p.loadouts then p.loadouts[group] = nil end
             Refresh()
         end)
@@ -638,7 +640,7 @@ local function RefreshLoadoutsPage()
             if not box:HasFocus() then box:SetText(tostring(lo.counts[slot] or 0)) end
             box:SetAlpha(alpha)
         end
-        if state.profile == "default" then
+        if ns.IsBaseKey(state.profile) then
             row.reset:SetText("Reset")
             row.reset:SetEnabled(true)
         else
@@ -726,7 +728,8 @@ local function Build()
         local first = full:match("^(%S+) ")
         local own = ns.Profile(state.profile)
         local function has(k)
-            return (own and own.players[k]) or (state.profile ~= "default" and ns.Profile("default").players[k])
+            return (own and own.players[k])
+                or (not ns.IsBaseKey(state.profile) and ns.Profile(ns.BaseKey(state.profile)).players[k])
         end
         if has(full) then return full end
         if first and has(first) then return first end
@@ -986,7 +989,8 @@ end
 ---------------------------------------------------------------------------------------------------
 
 local function RefreshTradesPage()
-    local isChar = state.profile ~= "default"
+    local isChar = not ns.IsBaseKey(state.profile)
+    local base = isChar and ns.BaseKey(state.profile) or state.profile
     for class, b in pairs(classButtons) do
         b.sel:SetShown(state.field == "classes" and state.key == class)
         local own = ns.Profile(state.profile)
@@ -1035,9 +1039,12 @@ local function RefreshTradesPage()
         frame.heading:SetText(ns.PlayerName(state.key))
         frame.heading:SetTextColor(1, 0.82, 0)
     end
-    local where = isChar and (ProfileLabel(state.profile) .. "'s profile") or "default profile"
+    local beta = ns.ProfilesOn()
+    local where = isChar and (ProfileLabel(state.profile) .. "'s profile")
+        or (beta and (ns.ProfileName(state.profile) .. " profile") or "default profile")
     if inherited then
-        frame.source:SetText("from the default profile - change a slot to override")
+        frame.source:SetText("from " .. (beta and ns.ProfileName(base) or "the default profile")
+            .. " - change a slot to override")
     elseif entry then
         frame.source:SetText(where)
     else
@@ -1058,7 +1065,7 @@ local function RefreshTradesPage()
 
     local p = ns.Profile(state.profile)
     local hasOwn = p and p[state.field][state.key]
-    if isChar and state.field == "players" and not ns.Profile("default").players[state.key] then
+    if isChar and state.field == "players" and not ns.Profile(base).players[state.key] then
         -- a player only this character has: removing it deletes the player, there's no default to fall back on
         frame.reset:SetText("Delete player")
         frame.reset:SetEnabled(hasOwn ~= nil)
@@ -1112,10 +1119,11 @@ function ns.OpenConfig(field, key)
     Refresh()
 end
 
--- Open the Loadouts tab on profile `key` (a character key, or "default").
+-- Open the Loadouts tab on profile `key` (a character key or a base profile; nil = the one this character
+-- builds on).
 function ns.OpenLoadouts(key)
     if not frame then Build() end
-    state.page, state.profile = "loadouts", key or "default"
+    state.page, state.profile = "loadouts", key or ns.BaseKey()
     frame:Show()
     Refresh()
 end
@@ -1206,7 +1214,7 @@ local function CreateMinimapButton()
         icon:SetSize(17, 17); icon:SetPoint("TOPLEFT", 7, -6)
     end
     b:SetScript("OnClick", function(_, button)
-        if button == "RightButton" then ns.OpenLoadouts(ns.IsMage() and ns.CharKey() or "default")
+        if button == "RightButton" then ns.OpenLoadouts(ns.IsMage() and ns.CharKey() or nil)
         else ns.ToggleConfig() end
     end)
     b:SetScript("OnDragStart", function(self)

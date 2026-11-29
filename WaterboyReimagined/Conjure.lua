@@ -30,6 +30,12 @@ local DEFAULT_LOADOUTS = {
     party = { makeup = true,  order = "ratio", counts = { water1 = 3, food1 = 1, gem1 = 1, gem2 = 1 } },
     raid  = { makeup = true,  order = "ratio", counts = { water1 = 4, food1 = 2, gem1 = 1, gem2 = 1 } },
 }
+-- The Levelling profile's starting loadouts (Profiles beta): 2 water and 1 food for yourself, your top gem only.
+local LEVELLING_LOADOUTS = {
+    solo  = { makeup = false, order = "ratio", counts = { water1 = 2, food1 = 1, gem1 = 1, gem2 = 0 } },
+    party = { makeup = true,  order = "ratio", counts = { water1 = 2, food1 = 1, gem1 = 1, gem2 = 0 } },
+    raid  = { makeup = true,  order = "ratio", counts = { water1 = 2, food1 = 1, gem1 = 1, gem2 = 0 } },
+}
 -- Where mana gems go in the macro's order (per profile, default "first"). They stay out of the ratio: you can
 -- only hold one of each, so there's no mix to keep, and each is a single cast.
 --   first - before any water or food: one or two quick casts, and a gem in your bags can refill your mana
@@ -39,14 +45,13 @@ local GEM_ORDERS = { "first", "last" }
 local GEM_ORDER_NAMES = { first = "Before water and food", last = "After water and food" }
 ns.GEM_ORDERS, ns.GEM_ORDER_NAMES = GEM_ORDERS, GEM_ORDER_NAMES
 
--- The gem order for profile `key` ("default", a character key, or nil = this character), and whether it's
--- inherited from the default profile.
+-- The gem order for profile `key` (a base profile, a character key, or nil = this character), and whether it's
+-- inherited from the base profile that character builds on.
 function ns.GemOrder(key)
-    if key ~= "default" then
-        local p = ns.Profile(key or "me")
-        if p and p.gemOrder then return p.gemOrder, false end
-    end
-    return ns.Profile("default").gemOrder or "first", key ~= "default"
+    if ns.IsBaseKey(key) then return ns.Profile(key).gemOrder or "first", false end
+    local p = ns.Profile(key or "me")
+    if p and p.gemOrder then return p.gemOrder, false end
+    return ns.Profile(ns.BaseKey(key)).gemOrder or "first", true
 end
 -- Orders each loadout row offers, the first being the default.
 local ORDERS = {
@@ -114,7 +119,10 @@ local function CopyLoadout(lo)
 end
 ns.CopyLoadout = CopyLoadout
 
-function ns.DefaultLoadout(group) return CopyLoadout(DEFAULT_LOADOUTS[group]) end
+-- A group's starting loadout for a profile kind: "max" (Max level, the default profile) or "levelling".
+function ns.DefaultLoadout(group, kind)
+    return CopyLoadout((kind == "levelling" and LEVELLING_LOADOUTS or DEFAULT_LOADOUTS)[group])
+end
 
 -- called from InitDB
 function ns.InitLoadouts(db)
@@ -133,15 +141,13 @@ function ns.InitLoadouts(db)
     end
 end
 
--- Loadout for `group` on profile `key` ("default", a character key, or nil = this character).
--- Returns loadout, inherited (true when it comes from the default profile).
+-- Loadout for `group` on profile `key` (a base profile, a character key, or nil = this character).
+-- Returns loadout, inherited (true when it comes from the base profile that character builds on).
 function ns.Loadout(group, key)
-    if key ~= "default" then
-        local p = ns.Profile(key or "me")
-        if p and p.loadouts and p.loadouts[group] then return p.loadouts[group], false end
-        return ns.Profile("default").loadouts[group], true
-    end
-    return ns.Profile("default").loadouts[group], false
+    if ns.IsBaseKey(key) then return ns.Profile(key).loadouts[group], false end
+    local p = ns.Profile(key or "me")
+    if p and p.loadouts and p.loadouts[group] then return p.loadouts[group], false end
+    return ns.Profile(ns.BaseKey(key)).loadouts[group], true
 end
 
 local function GroupType()
