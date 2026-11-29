@@ -83,9 +83,10 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 - [ ] 2.1.6 **Upgrade:** Claude runs `wow-env restore`, then `wow-env profile upgrade --addon WaterboyReimagined
       --from v<previous>`; log in: settings, loadouts and the macro icon are kept `[auto validated · journal: install-upgrade]`
 - [ ] 2.1.7 `/reload` a few times: no errors
-- [ ] 2.1.8 **Chat logging** (on the release zip): the General tab's dropdown says Off and lists Off and Basic only;
-      a macro press and a trade put only warnings in chat; `/wbr log basic` brings the Casting / Conjured lines
-      back; `/wbr log off` again `[auto validated · selftest: chatlog]`
+- [ ] 2.1.8 **Chat logging:** a fresh install starts at Off; your saved Basic or Verbose stays after updates. On
+      the release zip the General tab's dropdown says Off and lists Off and Basic only; a macro press and a trade
+      put only warnings in chat; `/wbr log basic` brings the Casting / Conjured lines back; `/wbr log off` again
+      `[auto validated · selftest: chatlog]`
 - [ ] 2.1.9 `wow-env restore` `[auto executed · when you say the smoke pass is done]`
 
 </details>
@@ -179,10 +180,11 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 <details open>
 <summary><b>2.2.9 Chat logging levels (#22, #28)</b> · open PR</summary>
 
-- [ ] 2.2.9.1 On this test build the General tab's **Chat logging** says Basic: a macro press says Casting /
-      Conjured, a trade says what it got; warnings and "Loadout complete" show at every level
-- [ ] 2.2.9.2 Set **Off** (dropdown or `/wbr log off`): only warnings and command replies; **Verbose** (or
-      `/wbr debug`) adds the debug lines; `/wbr debug` again goes back to Basic
+- [ ] 2.2.9.1 After updating, your own game's General tab still says **Chat logging** Basic (saved once for an
+      install that never chose a level; a fresh install starts at Off): a macro press says Casting / Conjured, a
+      trade says what it got; warnings and "Loadout complete" show at every level
+- [ ] 2.2.9.2 Set **Off** (dropdown or `/wbr log off`): only warnings and command replies. Back to **Basic**, then
+      `/wbr debug` (Verbose) adds the debug lines, and `/wbr debug` again goes back to Basic
 - [ ] 2.2.9.3 `/wbr log` says the level; the self-test "Chat logging" passes `[auto validated · selftest: chatlog]`
 
 </details>
