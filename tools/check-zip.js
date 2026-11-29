@@ -13,9 +13,10 @@ if (!zip || !fs.existsSync(zip)) { console.log("usage: node tools/check-zip.js <
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "wbr-zip-"));
 const problems = [];
 try {
-  // Windows' own tar.exe (bsdtar) reads zip files; Git Bash's GNU tar, earlier on the PATH, doesn't.
-  const tar = process.platform === "win32" ? path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe") : "tar";
-  execFileSync(tar, ["-xf", path.resolve(zip), "-C", dir]);
+  // Windows' own tar.exe (bsdtar) reads zip files; GNU tar (Git Bash, Linux CI) doesn't, so elsewhere use unzip.
+  if (process.platform === "win32") {
+    execFileSync(path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe"), ["-xf", path.resolve(zip), "-C", dir]);
+  } else execFileSync("unzip", ["-q", path.resolve(zip), "-d", dir]);
   const top = fs.readdirSync(dir);
   if (top.length !== 1 || top[0] !== "WaterboyReimagined") problems.push("top level is [" + top.join(", ") + "], not just WaterboyReimagined/");
   const addon = path.join(dir, "WaterboyReimagined");
