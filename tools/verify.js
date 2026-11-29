@@ -50,6 +50,7 @@ if (!fs.existsSync(path.join(__dirname, "node_modules", "fengari"))) {
     ["mana gems", "", "smoke-gems.lua"],
     ["conjure race", "", "smoke-race.lua"],
     ["profiles", "", "smoke-profiles.lua"],
+    ["profiles with Mechanic", path.join("tools", "stub-mechanic.lua"), "smoke-profiles.lua"],
   ];
   for (const [name, pre, script] of runs) {
     const r = node([path.join("tools", "harness.js"), "WaterboyReimagined", pre, path.join("tools", script)]);

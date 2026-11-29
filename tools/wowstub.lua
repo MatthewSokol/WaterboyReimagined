@@ -64,7 +64,7 @@ C_Container = { GetContainerNumFreeSlots = function(bag) return bag == 0 and (ST
 C_Timer = { After = function(t, f) if t == 0 then f() else STUB_TIMERS = STUB_TIMERS or {}; STUB_TIMERS[#STUB_TIMERS + 1] = f end end } -- next-frame callbacks run right away; later ones wait in STUB_TIMERS
 UnitName = function(u) if u == "player" then return "Aldren", "Brightwater" end if u == "NPC" or u == "target" then return "Grimbold", "Stonebrook" end end
 UnitClass = function(u) if u == "NPC" then return "Priest", "PRIEST" end return "Mage", "MAGE" end
-UnitLevel = function() return 60 end
+UnitLevel = function() return STUB_LEVEL or 60 end
 UnitExists = function() return true end
 UnitIsPlayer = function() return true end
 UnitIsUnit = function() return false end
