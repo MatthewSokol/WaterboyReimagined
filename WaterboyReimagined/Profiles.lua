@@ -168,17 +168,123 @@ function ns.DeleteProfile(key)
     return true
 end
 
--- A base profile back to its starting set; a character's own changes dropped. Player settings stay.
-function ns.ResetProfile(key)
+-- Reset to (the Profiles tab): make `target` like `source`. Player settings stay, as with Copy.
+--   a character: "auto" or a base profile key -> it uses that profile (and follows it), its own changes dropped;
+--                another character's key -> the same pick as that one, and a copy of its own changes
+--   a base profile: a starting set ("starting:max" / "starting:levelling"), another profile or a character's
+--                current settings, copied in (see CopyProfile)
+function ns.ResetTo(target, source)
+    if ns.IsBaseKey(target) then ns.CopyProfile(target, source); return end
+    local p = ns.Profile(target, true)
+    local other = not (source == "auto" or ns.IsBaseKey(source)) and ns.Profile(source) or nil
+    p.classes, p.loadouts, p.gemOrder = {}, {}, nil
+    if other then
+        for c, e in pairs(other.classes) do p.classes[c] = ns.CopyEntry(e) end
+        for g, lo in pairs(other.loadouts or {}) do p.loadouts[g] = ns.CopyLoadout(lo) end
+        p.gemOrder = other.gemOrder
+    end
+    local pick
+    if source == "auto" then pick = nil
+    elseif ns.IsBaseKey(source) then pick = ns.ProfileName(source)
+    else pick = ns.UsesChoice(source) end
+    ns.SetUses(target, pick)
+end
+
+-- How many changes of its own character `key` has over the profile it uses (classes, players, loadout rows,
+-- gem order).
+function ns.OwnChanges(key)
+    local p, n = ns.Profile(key), 0
+    if not p then return 0 end
+    for _ in pairs(p.classes or {}) do n = n + 1 end
+    for _ in pairs(p.players or {}) do n = n + 1 end
+    for _ in pairs(p.loadouts or {}) do n = n + 1 end
+    if p.gemOrder then n = n + 1 end
+    return n
+end
+
+---------------------------------------------------------------------------------------------------
+-- Save points (the Profiles tab's Save, Save as and Cancel). Changes still apply as you make them, on every tab;
+-- the window remembers the profile picked top left as it was when you picked it (or last saved), so Cancel can
+-- put that back. Closing the window keeps your changes.
+---------------------------------------------------------------------------------------------------
+
+local function Copy(v)
+    if type(v) ~= "table" then return v end
+    local t = {}
+    for k, x in pairs(v) do t[k] = Copy(x) end
+    return t
+end
+
+local function Same(a, b)
+    if type(a) ~= "table" or type(b) ~= "table" then return a == b end
+    for k, x in pairs(a) do if not Same(x, b[k]) then return false end end
+    for k in pairs(b) do if a[k] == nil then return false end end
+    return true
+end
+
+local saved -- { key = profile key, p = a copy of its table (false: a character had none), uses = its pick }
+
+local function Capture(key)
+    local p = ns.Profile(key)
+    return { key = key, p = p and Copy(p) or false, uses = not ns.IsBaseKey(key) and ns.UsesChoice(key) or nil }
+end
+
+local function Restore(s)
+    local db = DB()
+    if ns.IsBaseKey(s.key) then
+        local p = ns.Profile(s.key)
+        if not (p and s.p) then return end
+        for k in pairs(p) do p[k] = nil end -- refill in place: "default" is db.profiles.default
+        for k, v in pairs(Copy(s.p)) do p[k] = v end
+    else
+        db.profiles[s.key] = s.p and Copy(s.p) or nil
+        db.uses = db.uses or {}
+        db.uses[s.key] = s.uses
+        if not next(db.uses) then db.uses = nil end
+    end
+end
+
+-- The window shows profile `key`: remember it, unless it's the one already remembered.
+function ns.RememberProfile(key)
+    if not (saved and saved.key == key) then saved = Capture(key) end
+end
+
+-- The window closed, or the beta went off: keep everything as it is.
+function ns.ForgetProfile() saved = nil end
+
+-- Has profile `key` changed since it was picked or last saved?
+function ns.ProfileChanged(key)
+    if not (saved and saved.key == key) then return false end
+    local now = Capture(key)
+    return not Same(now.p, saved.p) or now.uses ~= saved.uses
+end
+
+function ns.SaveProfile(key)
+    saved = Capture(key)
+    ns.Journal("profiles", true, "save")
+end
+
+function ns.CancelProfile(key)
+    if not (saved and saved.key == key) then return end
+    Restore(saved)
+    ns.Journal("profiles", true, "cancel")
+end
+
+-- Save as: a new named profile with what `key` has now (players included). A character then uses it, with no
+-- changes of its own left (they're in the profile); a named profile goes back to how it was when last saved.
+-- Returns the new profile's key, or nil and why not.
+function ns.SaveAsProfile(key, name)
+    local newKey, why = ns.NewProfile(name, key)
+    if not newKey then return nil, why end
     if ns.IsBaseKey(key) then
-        local s = Snapshot("starting:" .. ns.ProfileKind(key))
-        local p = ns.Profile(key)
-        p.classes, p.loadouts, p.gemOrder = s.classes, s.loadouts, nil
+        if saved and saved.key == key then Restore(saved) end
     else
         local p = ns.Profile(key)
-        if p then p.classes, p.loadouts, p.gemOrder = {}, {}, nil end
+        if p then p.classes, p.players, p.loadouts, p.gemOrder = {}, {}, {}, nil end
+        ns.SetUses(key, newKey:sub(2))
     end
-    ns.Journal("profiles", true, "reset")
+    saved = Capture(newKey)
+    return newKey
 end
 
 -- "Levelling (automatic: below level 60)" / "Max level (picked)".
