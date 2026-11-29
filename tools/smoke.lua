@@ -308,3 +308,25 @@ print("General tab checkboxes: " .. tostring(gp and #gp.checks))
 CALL("untick Minimap button", function() local cb = gp.checks[2]; cb:SetChecked(false); rawget(cb, "__s_OnClick")(cb) end)
 print("hidden by the checkbox: " .. tostring(not mb:IsShown()))
 NS.SetMinimapButtonShown(true)
+
+-- The bare command opens the window; help lists every command; an unknown word gets one line; a known command
+-- missing its arguments gets its own usage line (wow-mod-dev ui.md 6)
+local said, realPrint = {}, print
+print = function(...) local s = table.concat({ ... }, " "); if not s:find("^UNDEFINED GLOBAL") then said[#said + 1] = s end end
+local function run(msg) said = {}; SlashCmdList.WATERBOYREIMAGINED(msg); return said end
+local function check(ok, label) realPrint((ok and "ok " or "ERROR: ") .. label) end
+if cfg:IsShown() then cfg:Hide() end
+run("")
+check(cfg:IsShown() and #said == 0, "/wbr alone opens the config window and prints nothing (" .. tostring(cfg:IsShown()) .. ", " .. tostring(said[1]) .. ")")
+cfg:Hide()
+local helpLines = #run("help")
+check(helpLines >= 10 and said[#said]:find("/wbr help", 1, true) ~= nil, "/wbr help lists the commands (" .. helpLines .. ")")
+check(#run("?") == helpLines, "/wbr ? is the same list")
+run("nonsense")
+check(#said == 1 and said[1]:find("Unknown command 'nonsense': /wbr help lists them.", 1, true) ~= nil,
+  "an unknown word: one line (" .. tostring(said[1]) .. ")")
+run("test")
+check(#said == 1 and said[1]:find("/wbr test <class|player>", 1, true) ~= nil, "/wbr test alone: its usage line")
+run("set priest")
+check(#said == 1 and said[1]:find("/wbr set [me]", 1, true) ~= nil, "/wbr set without numbers: its usage line")
+print = realPrint

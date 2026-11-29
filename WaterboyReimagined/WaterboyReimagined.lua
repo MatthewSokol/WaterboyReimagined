@@ -664,6 +664,7 @@ local HELP = {
     "/wbr debug - verbose chat logging on or off",
     "/wbr profiles on | off - Profiles (beta): Max level, Levelling and your own named profiles (now: %s)",
     "/wbr profile <name> | auto - the profile this character builds on (Profiles beta)",
+    "/wbr help (or ?) - this list",
 }
 
 -- The value a help line shows in its "(now: %s)".
@@ -732,8 +733,14 @@ local function Slash(input)
         ToggleVerbose()
     elseif (cmd == "profiles" or cmd == "profile") and ns.ProfilesSlash then
         ns.ProfilesSlash(cmd, args)
-    else
+    elseif cmd == "help" or cmd == "?" then
         for _, line in ipairs(HELP) do Print(line:format(HelpNow(line))) end
+    else
+        -- a known command missing its arguments says how to use it; an unknown word points to help
+        for _, line in ipairs(HELP) do
+            if line:find("^/wbr " .. cmd:gsub("%p", "%%%0") .. "[ %-]") then return Print(line:format(HelpNow(line))) end
+        end
+        Print(("Unknown command '%s': /wbr help lists them."):format(args[1]))
     end
 end
 
