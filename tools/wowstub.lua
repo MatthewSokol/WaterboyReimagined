@@ -152,3 +152,13 @@ GetCursorPosition = function() local c = STUB_CURSOR or { 0, 0 }; return c[1], c
 UnitCastingInfo = function() if STUB_CAST then return STUB_CAST[1], "", 0, 0, STUB_CAST[2] end end
 GetCVar = function(name) return STUB_CVARS and STUB_CVARS[name] end
 IsShiftKeyDown = function() return STUB_SHIFT and true or false end
+-- Blizzard confirm boxes: shown and accepted at once; a box with a text field returns STUB_POPUP_TEXT
+StaticPopupDialogs = {}
+StaticPopup_Show = function(which)
+  local d = StaticPopupDialogs[which]
+  if not d then return end
+  local field = { GetText = function() return STUB_POPUP_TEXT or "" end, SetText = function() end, SetFocus = function() end }
+  local popup = { editBox = field, Hide = function() end }
+  if d.OnShow then d.OnShow(popup) end
+  if d.OnAccept then d.OnAccept(popup) end
+end

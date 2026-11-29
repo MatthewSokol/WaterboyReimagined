@@ -71,7 +71,7 @@ NS.Profile("Other Mage-Realm", true).classes.PRIEST = NS.MakeEntry(3, 0)
 NS.CopyProfile(NS.CharKey(), "Other Mage-Realm")
 check(#NS.Want("Nobody", "PRIEST").slots == 3, "copied another mage's settings into this character")
 check(NS.Profile("me").classes.WARRIOR ~= nil, "they're this character's own changes now (every class)")
-NS.ResetProfile(NS.CharKey())
+NS.ResetTo(NS.CharKey(), "@Raid night")
 check(#NS.Want("Nobody", "PRIEST").slots == 1, "Reset dropped this character's changes")
 check(#NS.UsersOf("@Raid night") == 1, "Raid night is used by 1 mage")
 
@@ -82,7 +82,7 @@ check(not NS.DeleteProfile("@Levelling") and not NS.DeleteProfile("default"), "M
 
 -- reset a built-in; /wbr set and clear change the base this character builds on
 NS.Profile("@Levelling").classes.PRIEST = NS.MakeEntry(5, 0)
-NS.ResetProfile("@Levelling")
+NS.ResetTo("@Levelling", "starting:levelling")
 check(#NS.Profile("@Levelling").classes.PRIEST.slots == 1, "Levelling reset to its starting set")
 CALL("/wbr set mage 1 0", slash, "set mage 1 0")
 check(#NS.Profile("@Levelling").classes.MAGE.slots == 1, "/wbr set changed Levelling")
@@ -105,7 +105,7 @@ for _, e in ipairs(WaterboyReimaginedDB.journal or {}) do
 end
 check(not named, "the journal has no profile names")
 
--- the Profiles tab: the top-left list, Builds on, Copy from, New profile, Delete (no confirm box in the stub)
+-- the Profiles tab: the top-left list, Reset to, Save, Save as, Cancel, Delete (the stub's confirm boxes accept)
 local function menu(name)
   STUB_MENU = {}
   local dd = _G[name]
@@ -116,28 +116,67 @@ end
 local function pick(items, value)
   for _, info in ipairs(items) do if info.arg1 == value and info.func then info.func(nil, value); return true end end
 end
-CALL("open the Profiles tab", NS.OpenProfiles, NS.CharKey())
+local function click(label, b) CALL(label, rawget(b, "__s_OnClick"), b) end
+local me = NS.CharKey()
+CALL("open the Profiles tab", NS.OpenProfiles, me)
 local cfg = WaterboyReimaginedConfig
-check(cfg.profiles:IsShown() and not cfg.loadouts:IsShown(), "the Profiles tab shows")
+local pg = cfg.profiles
+check(pg:IsShown() and not cfg.loadouts:IsShown(), "the Profiles tab shows")
 local texts = {}
 for _, info in ipairs(menu("WaterboyReimaginedProfileDropDown")) do texts[#texts + 1] = tostring(info.text) end
 local listed = table.concat(texts, ", ")
 check(listed:find("Profiles, Max level, Levelling, Characters", 1, true) ~= nil, "top-left list: " .. listed)
-check(pick(menu("WaterboyReimaginedUsesDropDown"), "Max level") and NS.UsesChoice() == "Max level",
-  "Builds on: picked Max level")
-check(pick(menu("WaterboyReimaginedUsesDropDown"), "auto") and NS.UsesChoice() == nil, "Builds on: Automatic again")
-check(pick(menu("WaterboyReimaginedCopyDropDown"), "starting:max") and #NS.Want("Nobody", "PRIEST").slots == 4,
-  "Copy from Max level's starting set into this character")
-CALL("Reset (drop its changes)", rawget(cfg.profiles.reset, "__s_OnClick"), cfg.profiles.reset)
-check(#NS.Want("Nobody", "PRIEST").slots == 1, "Reset dropped them again")
-cfg.profiles.newBox:SetText("Dungeons")
-CALL("Create", rawget(cfg.profiles.create, "__s_OnClick"), cfg.profiles.create)
-check(NS.Profile("@Dungeons") ~= nil and NS.ProfileKind("@Dungeons") == "levelling",
-  "New profile Dungeons, a copy of what this character uses (Levelling)")
-CALL("Delete Dungeons", rawget(cfg.profiles.delete, "__s_OnClick"), cfg.profiles.delete)
-check(NS.Profile("@Dungeons") == nil, "deleted from the Profiles tab")
+local choices = {}
+for _, info in ipairs(menu("WaterboyReimaginedResetToDropDown")) do choices[#choices + 1] = tostring(info.text) end
+check(table.concat(choices, ", "):find("Automatic, Max level, Levelling, Same as Other Mage", 1, true) ~= nil,
+  "Reset to, for a character: " .. table.concat(choices, ", "))
+check(not NS.ProfileChanged(me), "nothing changed yet")
+
+-- Reset to a profile: the character uses it; Cancel puts Automatic back
+check(pick(menu("WaterboyReimaginedResetToDropDown"), "default") and NS.UsesChoice() == "Max level",
+  "Reset to Max level: this character uses it")
+check(NS.ProfileChanged(me), "now marked as changed")
+click("Cancel", pg.cancel)
+check(NS.UsesChoice() == nil and not NS.ProfileChanged(me), "Cancel put Automatic back")
+
+-- Reset to another character: its pick and a copy of its own changes; Save keeps it
+check(pick(menu("WaterboyReimaginedResetToDropDown"), "Other Mage-Realm") and #NS.Want("Nobody", "PRIEST").slots == 3,
+  "Reset to Same as Other Mage: its priest setting (3)")
+click("Save", pg.save)
+check(not NS.ProfileChanged(me), "Save: nothing left to save")
+NS.Profile("me", true).classes.MAGE = NS.MakeEntry(1, 0) -- a change on the Trades tab
+check(NS.ProfileChanged(me), "a Trades change counts too")
+click("Cancel", pg.cancel)
+check(NS.Profile("me").classes.MAGE == nil and #NS.Want("Nobody", "PRIEST").slots == 3, "Cancel undid it, the save stayed")
+
+-- Save as from a character: the new profile has its settings, and the character uses it
+STUB_POPUP_TEXT = "Dungeons"
+click("Save as Dungeons", pg.saveAs)
+check(NS.Profile("@Dungeons") ~= nil and NS.UsesChoice() == "Dungeons" and NS.OwnChanges(me) == 0,
+  "Save as: Dungeons made, this character uses it with no changes of its own")
+check(#NS.Want("Nobody", "PRIEST").slots == 3, "same priest setting as before, now from Dungeons")
+check(rawget(WaterboyReimaginedProfileDropDown, "__text") == "Dungeons", "top left now shows Dungeons")
+STUB_POPUP_TEXT = "Levelling"
+click("Save as a taken name", pg.saveAs)
+check(NS.ProfileName(NS.BaseKey()) == "Dungeons", "a taken name is refused and nothing changes")
+
+-- Save as from a profile: the copy has the change, the profile goes back to its last save
+check(pick(menu("WaterboyReimaginedResetToDropDown"), "starting:levelling")
+  and #NS.Profile("@Dungeons").classes.PRIEST.slots == 1, "Reset Dungeons to Levelling's starting set")
+STUB_POPUP_TEXT = "Dungeons 2"
+click("Save as Dungeons 2", pg.saveAs)
+check(#NS.Profile("@Dungeons 2").classes.PRIEST.slots == 1 and #NS.Profile("@Dungeons").classes.PRIEST.slots == 3,
+  "Save as from a profile: Dungeons 2 has the change, Dungeons is back as last saved")
+
+-- Delete (only profiles you made): characters that used it go back to Automatic
+click("Delete Dungeons 2", pg.delete)
+check(NS.Profile("@Dungeons 2") == nil, "deleted Dungeons 2")
+CALL("pick Dungeons", NS.OpenProfiles, "@Dungeons")
+click("Delete Dungeons", pg.delete)
+check(NS.Profile("@Dungeons") == nil and NS.UsesChoice() == nil, "deleted Dungeons; this character is on Automatic")
 CALL("Loadouts tab on Levelling", NS.OpenLoadouts, "@Levelling")
 CALL("Trades tab on Levelling", NS.OpenConfig, "classes", "PRIEST")
+STUB_POPUP_TEXT = nil
 
 -- the Profiles self-test (only when the Mechanic stub is loaded)
 local reg = MECH_REG and MECH_REG.WaterboyReimagined
