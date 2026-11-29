@@ -105,6 +105,40 @@ for _, e in ipairs(WaterboyReimaginedDB.journal or {}) do
 end
 check(not named, "the journal has no profile names")
 
+-- the Profiles tab: the top-left list, Builds on, Copy from, New profile, Delete (no confirm box in the stub)
+local function menu(name)
+  STUB_MENU = {}
+  local dd = _G[name]
+  if not dd then print("ERROR: no dropdown " .. name); return {} end
+  rawget(dd, "__init")(dd, 1)
+  return STUB_MENU
+end
+local function pick(items, value)
+  for _, info in ipairs(items) do if info.arg1 == value and info.func then info.func(nil, value); return true end end
+end
+CALL("open the Profiles tab", NS.OpenProfiles, NS.CharKey())
+local cfg = WaterboyReimaginedConfig
+check(cfg.profiles:IsShown() and not cfg.loadouts:IsShown(), "the Profiles tab shows")
+local texts = {}
+for _, info in ipairs(menu("WaterboyReimaginedProfileDropDown")) do texts[#texts + 1] = tostring(info.text) end
+local listed = table.concat(texts, ", ")
+check(listed:find("Profiles, Max level, Levelling, Characters", 1, true) ~= nil, "top-left list: " .. listed)
+check(pick(menu("WaterboyReimaginedUsesDropDown"), "Max level") and NS.UsesChoice() == "Max level",
+  "Builds on: picked Max level")
+check(pick(menu("WaterboyReimaginedUsesDropDown"), "auto") and NS.UsesChoice() == nil, "Builds on: Automatic again")
+check(pick(menu("WaterboyReimaginedCopyDropDown"), "starting:max") and #NS.Want("Nobody", "PRIEST").slots == 4,
+  "Copy from Max level's starting set into this character")
+CALL("Reset (drop its changes)", rawget(cfg.profiles.reset, "__s_OnClick"), cfg.profiles.reset)
+check(#NS.Want("Nobody", "PRIEST").slots == 1, "Reset dropped them again")
+cfg.profiles.newBox:SetText("Dungeons")
+CALL("Create", rawget(cfg.profiles.create, "__s_OnClick"), cfg.profiles.create)
+check(NS.Profile("@Dungeons") ~= nil and NS.ProfileKind("@Dungeons") == "levelling",
+  "New profile Dungeons, a copy of what this character uses (Levelling)")
+CALL("Delete Dungeons", rawget(cfg.profiles.delete, "__s_OnClick"), cfg.profiles.delete)
+check(NS.Profile("@Dungeons") == nil, "deleted from the Profiles tab")
+CALL("Loadouts tab on Levelling", NS.OpenLoadouts, "@Levelling")
+CALL("Trades tab on Levelling", NS.OpenConfig, "classes", "PRIEST")
+
 -- the Profiles self-test (only when the Mechanic stub is loaded)
 local reg = MECH_REG and MECH_REG.WaterboyReimagined
 if reg then
@@ -117,4 +151,9 @@ CALL("/wbr profiles off", slash, "profiles off")
 check(NS.BaseKey() == "default" and NS.ProfileName("default") == "Default", "off: every character on Default again")
 check(#NS.Want("Nobody", "PRIEST").slots == 4, "off: priest 4 water again")
 check(NS.Profile("@Levelling") ~= nil, "off keeps the named profiles for next time")
+CALL("config window with the beta off", NS.OpenLoadouts, nil)
+check(not cfg.profiles:IsShown(), "no Profiles tab with the beta off")
+local offList = {}
+for _, info in ipairs(menu("WaterboyReimaginedProfileDropDown")) do offList[#offList + 1] = tostring(info.text) end
+check(offList[1] == "Default", "top-left list starts with Default again: " .. table.concat(offList, ", "))
 STUB_LEVEL = nil
