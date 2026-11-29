@@ -240,14 +240,15 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
       `/wbr profiles` says it's off; trades and the macro work as before
 - [ ] 2.2.15.2 `/wbr profiles on`: a **Profiles** tab appears; the Profile dropdown lists Profiles (Max level,
       Levelling), then Characters; Max level has your old Default settings `[auto validated · journal: profiles]`
-- [ ] 2.2.15.3 On a mage below 60, the Profiles tab says it builds on Levelling (automatic); Loadouts shows 2 water,
+- [ ] 2.2.15.3 On a mage below 60, the Profiles tab says it uses Levelling (automatic); Loadouts shows 2 water,
       1 food, Gem 1 and Gem -1 at 0; a priest's trade gets 1 water
-- [ ] 2.2.15.4 **Builds on:** pick Max level (a priest gets 4 water again), then Automatic; `/wbr profile max`
-      and `/wbr profile auto` do the same
-- [ ] 2.2.15.5 **Copy from** another mage or a starting set: it asks first; then the trades and loadouts match, and
-      your player settings are unchanged
-- [ ] 2.2.15.6 **New profile:** make one; it's in the Profile dropdown and under Builds on; **Reset** and **Delete**
-      ask first; deleting puts its mages back on Automatic
+- [ ] 2.2.15.4 **Reset to** Max level: a priest gets 4 water and the tab says it changed; **Cancel**: back on
+      Automatic. `/wbr profile max` and `/wbr profile auto` do the same in chat
+- [ ] 2.2.15.5 **Reset to** "Same as" another mage, then **Save**: its trades and loadouts match, and your player
+      settings are unchanged; a change on the Trades tab, then **Cancel**, undoes only that change
+- [ ] 2.2.15.6 **Save as...** asks for a name: the mage then uses the new profile (top left shows it); from a
+      profile with a change, the new one has it and the old one is back as saved; **Delete** asks first, and
+      its mages go back to Automatic
 - [ ] 2.2.15.7 Pick Levelling top left and change a class on the Trades tab: every mage on Levelling gets it, and a
       mage's own change (marked *) still wins
 - [ ] 2.2.15.8 `/wbr profiles off`: every mage is on Default again; `/wbr profiles on`: your profiles and picks are back

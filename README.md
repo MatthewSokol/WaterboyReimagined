@@ -204,19 +204,22 @@ With it on, there are named profiles, like Bartender's:
 - **Levelling:** one stack per class in trades (a priest gets 1 water, a warrior or rogue 1 food, the rest 1 of
   each), and 2 water, 1 food and your top mana gem for yourself in solo, party and raid. It starts with Max
   level's player settings, so your friends keep theirs.
-- **Your own:** make one with **New profile**: a copy of the profile you're looking at, which you then change.
+- **Your own:** set a mage or a profile up the way you like, then **Save as...** to make one.
 
-Each mage **builds on** one of them: the one you pick, or **Automatic**, which is Levelling below level 60 and
-Max level at it. A mage's own changes still go on top, marked `*`, as before. The Profile dropdown at the top
-left lists the profiles, then your characters, so you can edit either. The **Profiles** tab, there only while
-the beta is on, has:
+Each mage **uses** one of them: the one you pick, or **Automatic**, which is Levelling below level 60 and Max
+level at it. A mage's own changes still go on top, marked `*`, as before. The Profile dropdown at the top left
+lists the profiles, then your characters, so you can edit either. The **Profiles** tab, there only while the
+beta is on, has:
 
-- **Builds on:** for a mage, which profile it uses (`/wbr profile <name>` or `auto` does the same in chat).
-- **Copy from:** replace the trades, loadouts and gem order of the profile you're looking at with a starting
-  set (Levelling's or Max level's), another profile, or what another mage uses now. It asks first. Player
-  settings are never copied over.
-- **New profile**, **Reset** (a profile back to its starting set, or a mage's own changes dropped) and
-  **Delete** (your own profiles only; mages that used one go back to Automatic). Reset and Delete ask first.
+- **Reset to:** for a mage, Automatic or a profile (it then uses that one, and later changes to the profile reach
+  it), or the same setup as another character. For a profile, a starting set (Levelling's or Max level's), a
+  copy of another profile, or what a character uses now. Player settings are never touched.
+  `/wbr profile <name>` or `auto` picks a mage's profile in chat.
+- **Save**, **Save as...** and **Cancel:** changes on every tab apply as you make them. **Cancel** puts back what
+  the profile at the top left had when you picked it (or last saved), and **Save** keeps it as it is now.
+  **Save as...** asks for a name and makes a new profile of it: a mage then uses the new profile, and a profile
+  goes back to how it was when last saved. Closing the window keeps your changes.
+- **Delete**, for profiles you made: it asks first, and mages that used it go back to Automatic.
 
 ## Coming soon
 
