@@ -103,7 +103,8 @@ Claude fills this in for each release:
 
 One-time setup, done by you (Claude never handles the token):
 - CurseForge, account, **API tokens**: make one, then `gh secret set CF_API_KEY` and paste it at the prompt.
-- `gh workflow run release.yml`: a dry run that builds and checks the zip and checks the token, uploading nothing.
+- `gh workflow run release.yml` (once the workflow is on main; before that, `gh run rerun` the branch's last Release
+  run): a dry run that builds and checks the zip and checks the token, uploading nothing.
   Its log lists CurseForge's game versions; set the WoW Forever one with `gh variable set CF_GAME_VERSION --body
   "<name>"`, then run the dry run again until it says "token and game version OK".
 

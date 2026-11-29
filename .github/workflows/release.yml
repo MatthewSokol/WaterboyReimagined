@@ -3,9 +3,12 @@
 # Run it by hand (Actions > Release > Run workflow, or gh workflow run release.yml) for a dry run: a test build,
 # checked, and the CurseForge token and game version checked; nothing is uploaded.
 name: Release
+# A branch push that changes the release files is a dry run too (a manual run needs the workflow on main first).
 on:
   push:
     tags: ["v[0-9]*"]
+    branches: ["**"]
+    paths: [".github/workflows/release.yml", "tools/cf-upload.js", "release.ps1"]
   workflow_dispatch:
     inputs:
       version:
@@ -29,7 +32,7 @@ jobs:
           node-version: 20
       - name: Version
         run: |
-          if [ "$GITHUB_EVENT_NAME" = push ]; then
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
             git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::$GITHUB_REF_NAME is not on main"; exit 1; }
             v="${GITHUB_REF_NAME#v}"; echo "DRY=" >> "$GITHUB_ENV"
           else
@@ -41,7 +44,7 @@ jobs:
       - run: node tools/verify.js
       - name: Build the zip
         shell: pwsh
-        run: if ($env:GITHUB_EVENT_NAME -eq 'push') { ./release.ps1 } else { ./release.ps1 -Version $env:VERSION }
+        run: if ($env:GITHUB_REF_TYPE -eq 'tag') { ./release.ps1 } else { ./release.ps1 -Version $env:VERSION }
       - run: node tools/check-zip.js "dist/WaterboyReimagined-$VERSION.zip" --version "$VERSION"
       - uses: actions/upload-artifact@v4
         with:
