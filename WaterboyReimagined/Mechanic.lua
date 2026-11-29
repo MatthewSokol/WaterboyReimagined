@@ -226,23 +226,47 @@ local TESTS = {
     },
     {
         id = "chatlog", name = "Chat logging", category = "Settings",
-        description = "The chat-logging level is off, basic or verbose; only a choice you made is saved, and the "
-            .. "default follows the build (off on a release, basic on a test build).",
+        description = "The chat-logging level is off, basic or verbose: Off on every build until you choose one. "
+            .. "Only your choice is saved, and an update never changes it.",
         run = function(d)
-            local level, saved = ns.ChatLevel(), ns.DB() and ns.DB().chatLog
+            local db = ns.DB()
+            local level, saved = ns.ChatLevel(), db and db.chatLog
             Detail(d, "Level", level, ns.LOG_LEVELS[level] and "pass" or "fail")
-            Detail(d, "Saved choice", saved == nil and "none (build default)" or tostring(saved),
+            Detail(d, "Saved choice", saved == nil and "none" or tostring(saved),
                 (saved == nil or ns.LOG_LEVELS[saved]) and "pass" or "fail")
-            local dev = ns.IsDevBuild()
-            Detail(d, "This build", dev and "test build" or "release",
-                (saved ~= nil or level == (dev and "basic" or "off")) and "pass" or "fail")
+            Detail(d, "Default", "Off on every build", (saved ~= nil or level == "off") and "pass" or "fail")
+            -- the upgrade at load, on throwaway tables (never this install's settings)
+            local upgrades = {
+                { dev = true, want = "basic" },                       -- a test build showed Basic without saving it
+                { dev = true, fresh = true },                         -- a fresh install starts at Off
+                { dev = false },                                      -- a release showed Off
+                { dev = true, saved = "verbose", want = "verbose" }, { dev = true, saved = "off", want = "off" },
+                { saved = "basic", want = "basic" },                  -- a saved choice never changes
+                { dev = true, done = true },                          -- once only
+                { dev = true, debug = true, want = "verbose" },       -- the old debug switch
+            }
+            local bad = 0
+            for _, u in ipairs(upgrades) do
+                local t = { chatLog = u.saved, chatLogMigrated = u.done, debug = u.debug }
+                ns.UpgradeChatLevel(t, u.fresh, u.dev)
+                if t.chatLog ~= u.want or not t.chatLogMigrated or t.debug ~= nil then bad = bad + 1 end
+            end
+            Detail(d, "Upgrade at load", bad == 0 and (#upgrades .. " of " .. #upgrades .. " right")
+                or (bad .. " wrong"), bad == 0 and "pass" or "fail")
+            Detail(d, "Upgrade on this install", db and db.chatLogMigrated and "done" or "not run",
+                db and db.chatLogMigrated and "pass" or "fail")
             local cases = { ["1.1.0"] = false, ["v1.1.0"] = false, ["v1.0.0-3-gabc1234"] = true,
                 ["v1.1.0-dirty"] = true, ["@project-version@"] = true, ["dev"] = true, ["1152a65"] = true,
-                ["candidate/v1.1.0"] = true }
-            local wrong = {}
-            for v, want in pairs(cases) do if ns.IsDevBuild(v) ~= want then wrong[#wrong + 1] = v end end
-            Detail(d, "Release or test build, by version", #wrong == 0 and "8 of 8 right"
-                or ("wrong for " .. table.concat(wrong, ", ")), #wrong == 0 and "pass" or "fail")
+                ["candidate/v1.1.0"] = true, [""] = true, ["1.1.0-beta"] = true }
+            local wrong, n = {}, 0
+            for v, want in pairs(cases) do
+                n = n + 1
+                if ns.IsDevBuild(v) ~= want then wrong[#wrong + 1] = v == "" and '""' or v end
+            end
+            Detail(d, "Release or test build, by version (this one: "
+                .. (ns.IsDevBuild() and "test build" or "release") .. ")",
+                #wrong == 0 and (n .. " of " .. n .. " right") or ("wrong for " .. table.concat(wrong, ", ")),
+                #wrong == 0 and "pass" or "fail")
             return Summary(d, "Chat logging " .. level)
         end,
     },

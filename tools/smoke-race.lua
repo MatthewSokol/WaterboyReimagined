@@ -62,8 +62,8 @@ for _, f in ipairs(STUB_TIMERS or {}) do f() end
 STUB_TIMERS = {}
 expect("never landed, fallback ran: water again", W)
 
--- Chat logging: basic on a dev build (the harness has no version), off and verbose by /wbr log, /wbr debug
--- toggles verbose; only an explicit choice is saved
+-- Chat logging: Off on a fresh install, even on this test build (the harness has no version); Basic and Off by
+-- /wbr log; /wbr debug toggles Verbose, then goes back to the level before
 local said, realPrint = {}, print
 print = function(...) said[#said + 1] = table.concat({ ... }, " "); realPrint(...) end
 local function saidCasting()
@@ -71,23 +71,29 @@ local function saidCasting()
 end
 STUB_ITEMS, STUB_CAST = {}, nil
 local function check(ok, label) said[#said + 1] = "x"; realPrint((ok and "ok " or "ERROR: ") .. label) end
-check(NS.ChatLevel() == "basic" and WaterboyReimaginedDB.chatLog == nil, "dev build default: basic, nothing saved (" .. NS.ChatLevel() .. ")")
-said = {}; press()
-check(saidCasting(), "basic: the press says Casting")
-CALL("/wbr log off", SlashCmdList.WATERBOYREIMAGINED, "log off")
+check(NS.ChatLevel() == "off" and WaterboyReimaginedDB.chatLog == nil and WaterboyReimaginedDB.chatLogMigrated,
+  "fresh install on a test build: Off, nothing saved, upgrade done (" .. NS.ChatLevel() .. ")")
 said = {}; press()
 check(not saidCasting(), "off: the press says nothing")
+CALL("/wbr log basic", SlashCmdList.WATERBOYREIMAGINED, "log basic")
+said = {}; press()
+check(saidCasting(), "basic: the press says Casting")
 CALL("/wbr debug", SlashCmdList.WATERBOYREIMAGINED, "debug")
 check(NS.ChatLevel() == "verbose", "/wbr debug: verbose")
 CALL("/wbr debug again", SlashCmdList.WATERBOYREIMAGINED, "debug")
-check(NS.ChatLevel() == "basic" and WaterboyReimaginedDB.chatLog == nil, "/wbr debug again: back to the default, nothing saved")
+check(NS.ChatLevel() == "basic" and WaterboyReimaginedDB.chatLog == "basic", "/wbr debug again: back to Basic")
+CALL("/wbr log off", SlashCmdList.WATERBOYREIMAGINED, "log off")
+CALL("/wbr debug from Off", SlashCmdList.WATERBOYREIMAGINED, "debug")
+CALL("/wbr debug back", SlashCmdList.WATERBOYREIMAGINED, "debug")
+check(NS.ChatLevel() == "off", "/wbr debug twice from Off: back to Off")
 CALL("/wbr log bogus", SlashCmdList.WATERBOYREIMAGINED, "log bogus")
 CALL("/wbr log", SlashCmdList.WATERBOYREIMAGINED, "log")
 for v, want in pairs({ ["1.1.0"] = false, ["v1.0.0-44-gd0d12e4"] = true, ["v1.0.0-44-gd0d12e4-dirty"] = true,
     ["@project-version@"] = true, ["dev"] = true, [""] = true, ["1152a65"] = true, ["candidate/v1.1.0"] = true,
-    ["v1.1.0"] = false }) do
+    ["v1.1.0"] = false, ["1.1.0-beta"] = true, ["v1.1"] = true }) do
   check(NS.IsDevBuild(v) == want, "dev build? " .. v .. ": " .. tostring(NS.IsDevBuild(v)))
 end
+CALL("/wbr log basic: the tests below read the Casting lines", SlashCmdList.WATERBOYREIMAGINED, "log basic")
 print = realPrint
 
 -- the keybinding (and the macro) click twice per press, down and up: only the click that casts picks
