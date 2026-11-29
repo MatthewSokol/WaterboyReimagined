@@ -5,7 +5,7 @@ happens: each change gets its own group under 2.2 when the work starts, so you c
 release when it gets too long. Claude keeps it on the Waterboy Release Checklist page, where you tick rows and
 note problems. Every in-game action here is a click or key press of yours: nothing is automated.
 
-**Waiting since 1.0.0:** 16 changes, 55 rows (the page counts them for you).
+**Waiting since 1.0.0:** 17 changes, 56 rows (the page counts them for you).
 
 **Build under test:** `<commit>` (`<git describe>`), stamped `<date>`. A fix restamps it: untick stage 1, the
 smoke rows and every row the fix touches, and start again from stage 1.
@@ -263,6 +263,14 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 
 - [ ] 2.2.16.1 `/wbr help` and `/wbr ?` list every command, one line each, the last one being help itself
 - [ ] 2.2.16.2 `/wbr nonsense` prints one line, not the whole list; `/wbr test` alone prints only its own usage line
+
+</details>
+
+<details open>
+<summary><b>2.2.17 What makes this Waterboy different (#34)</b> · open PR</summary>
+
+- [ ] 2.2.17.1 Read the README's new section on GitHub: each bullet is true in your game, and none names or runs
+      down another addon. At the SEO tune (1.4) Claude re-checks it against the top Forever water addons
 
 </details>
 

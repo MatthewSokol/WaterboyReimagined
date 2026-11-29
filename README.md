@@ -8,11 +8,23 @@ macro press at a time. Mage water and food, handed out and kept in stock, on WoW
 
 ![The trade panel beside the trade window: the stacks a warlock gets, with Add to trade](docs/screenshots/trade-panel.png)
 
+## What makes this Waterboy different
+
+- **Settings per player, not just per class:** a friend who only wants 1 water and 1 food gets exactly that,
+  whatever their class.
+- **Per-mage overrides on one shared default:** every mage on the account uses the same class settings, and each
+  can change just the ones it needs.
+- **Settings by rank, not by spell:** "highest water" or "2nd highest" works on a mage of any level, and moves up
+  as you learn new ranks.
+- **One macro for your whole stock:** each press conjures what your solo, party or raid loadout is short of,
+  keeping your water-to-food mix, or your own stacks first, then the healers' and the tanks'.
+- **Automatic or manual trades, your choice:** let trades fill themselves, or use the panel beside the trade
+  window, which shows exactly what they'll get and lets you leave a slot out of one trade.
+
 ## Features
 
 - **Trades fill themselves:** when someone opens a trade with your mage, the stacks of water and food their
   class wants go in, highest rank first. You check them and press Trade.
-- **Per-player settings:** a friend who only wants 1 water and 1 food gets exactly that, whatever their class.
 - **One conjure macro:** each press restacks, then conjures one thing your solo, party or raid loadout is
   short of (water, food and a mana gem), by ratio, by category or by character, until it says Loadout complete.
 - **Profiles:** one default for every mage on the account, and per-mage overrides, set up by dragging water and

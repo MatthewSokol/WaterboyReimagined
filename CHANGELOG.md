@@ -31,6 +31,7 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ### Changed
 
+- **Addon page:** a "What makes this Waterboy different" section near the top.
 - **Help:** `/wbr help` (or `/wbr ?`) lists the commands. A mistyped command says so in one line instead of
   printing the whole list, and a command missing its details shows just its own usage line.
 - **Chat logging levels:** **Off** (the default), **Basic** (what each trade got, and the macro's Casting, Next
