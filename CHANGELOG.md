@@ -46,6 +46,8 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ### Fixed
 
+- **General tab:** a long list of the account's mages scrolls in its own box instead of running over the
+  Commands section.
 - **Fast presses:** pressing the conjure macro right as a cast ends (or in the game's spell queue window) no
   longer conjures the same thing again; the items still on their way to your bags now count.
 
