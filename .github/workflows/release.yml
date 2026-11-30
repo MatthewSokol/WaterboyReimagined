@@ -55,6 +55,7 @@ jobs:
           CF_API_KEY: ${{ secrets.CF_API_KEY }}
           CF_GAME_VERSION: ${{ vars.CF_GAME_VERSION }}
           CF_GAME_VERSION_ID: ${{ vars.CF_GAME_VERSION_ID }}
+          CF_RELEASE_TYPE: ${{ vars.CF_RELEASE_TYPE }}
         run: >-
           node tools/cf-upload.js "dist/WaterboyReimagined-$VERSION.zip" --version "$VERSION"
           --changelog "dist/WaterboyReimagined-$VERSION-changelog.md" $DRY

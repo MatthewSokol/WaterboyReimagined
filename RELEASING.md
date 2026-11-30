@@ -108,6 +108,11 @@ One-time setup, done by you (Claude never handles the token):
   Its log lists CurseForge's game versions; set the WoW Forever one with `gh variable set CF_GAME_VERSION --body
   "<name>"`, then run the dry run again until it says "token and game version OK".
 
+**Beta or Release:** the repository variable `CF_RELEASE_TYPE` (`release`, `beta` or `alpha`; unset means
+release) picks how the upload is listed. A Beta reaches only players who opt in (CurseForge app or WowUp: the
+addon's release type or channel set to Beta), and it's a good way to ship before the whole checklist is done; say
+so in the changelog's first line. Switch it with `gh variable set CF_RELEASE_TYPE --body release` (or `beta`).
+
 1. Tag, after your go-ahead: `pipeline.js released x.y.z` (or `git tag vx.y.z`). Use a lightweight tag: an
    annotated one (`git tag -a`, or `mech release`) records the real time. Don't push it yet.
 2. Build: `powershell -ExecutionPolicy Bypass -File ./release.ps1`. It writes `dist\WaterboyReimagined-x.y.z.zip`

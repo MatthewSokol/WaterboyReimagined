@@ -1,4 +1,6 @@
-// Uploads a release zip to CurseForge as a Release, for the project in the TOC's X-Curse-Project-ID.
+// Uploads a release zip to CurseForge, for the project in the TOC's X-Curse-Project-ID. CF_RELEASE_TYPE (a GitHub
+// repository variable: release, beta or alpha; default release) picks how it's listed: a Beta reaches only players
+// who opt in to Beta files.
 // Used by .github/workflows/release.yml:
 //   node tools/cf-upload.js <zip> --version x.y.z --changelog <md> [--dry-run]
 // Env: CF_API_KEY, a CurseForge API token (a GitHub secret). The game version: CF_GAME_VERSION, its name on
@@ -16,6 +18,8 @@ const project = (toc.match(/^## X-Curse-Project-ID:\s*(\d+)/m) || [])[1];
 if (!project) fail("the TOC has no ## X-Curse-Project-ID");
 const token = process.env.CF_API_KEY;
 if (!token) fail("CF_API_KEY is not set (GitHub: Settings > Secrets and variables > Actions > Secrets)");
+const releaseType = (process.env.CF_RELEASE_TYPE || "release").trim().toLowerCase();
+if (!["release", "beta", "alpha"].includes(releaseType)) fail(`CF_RELEASE_TYPE "${releaseType}": use release, beta or alpha`);
 const API = "https://wow.curseforge.com/api", headers = { "X-Api-Token": token };
 
 async function get(p) {
@@ -48,9 +52,10 @@ async function gameVersions() {
   const ids = await gameVersions();
   const metadata = {
     changelog: fs.readFileSync(changelog, "utf8"), changelogType: "markdown",
-    displayName: `Waterboy Reimagined ${version}`, gameVersions: ids, releaseType: "release",
+    displayName: `Waterboy Reimagined ${version}` + (releaseType === "release" ? "" : ` (${releaseType[0].toUpperCase()}${releaseType.slice(1)})`),
+    gameVersions: ids, releaseType,
   };
-  console.log(`Project ${project}, game version ids ${ids.join(", ")}: ${path.basename(zip)}, ${fs.statSync(zip).size} bytes`);
+  console.log(`Project ${project}, game version ids ${ids.join(", ")}, as ${releaseType}: ${metadata.displayName}, ${path.basename(zip)}, ${fs.statSync(zip).size} bytes`);
   if (dry) { console.log("Dry run: token and game version OK, nothing uploaded."); return; }
   const form = new FormData();
   form.append("metadata", JSON.stringify(metadata));
@@ -58,5 +63,5 @@ async function gameVersions() {
   const r = await fetch(`${API}/projects/${project}/upload-file`, { method: "POST", headers, body: form });
   const body = await r.text();
   if (!r.ok) fail(`upload: ${r.status} ${body.slice(0, 500)}`);
-  console.log(`Uploaded, file id ${JSON.parse(body).id}. CurseForge reviews it before players get it.`);
+  console.log(`Uploaded as ${releaseType}, file id ${JSON.parse(body).id}. CurseForge reviews it before players get it.`);
 })().catch((e) => fail(e.stack || String(e)));
