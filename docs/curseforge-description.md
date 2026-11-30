@@ -3,7 +3,7 @@
 
 Fills the trade window with the water and food each class or friend wants, and conjures your mage's loadout one
 macro press at a time. Mage water and food, handed out and kept in stock, on WoW Forever, inspired by
-[Gello's original Waterboy](#thank-you-gello) from 2005.
+Gello's original Waterboy from 2005.
 
 ![The trade panel beside the trade window: the stacks a warlock gets, with Add to trade](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/trade-panel.png)
 

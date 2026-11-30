@@ -17,6 +17,7 @@ md = md.replace(/^<img src="docs\/logo\.png"[^>]*>\n+/m, "");     // and the log
 md = md.replace(/\n## Development\n[\s\S]*?(?=\n## |$)/, "\n");   // repo-only
 md = md.replace(/(!\[[^\]]*\]\()(docs\/[^)\s]+)\)/g, (m, a, p) => `${a}${RAW}/${p})`);
 md = md.replace(/(\]\()((?:RELEASING|TESTING|CHANGELOG|LICENSE)[^)\s]*)\)/g, (m, a, p) => `${a}${BLOB}/${p})`);
+md = md.replace(/\[([^\]]+)\]\(#[a-z0-9-]+\)/g, "$1");                // in-page links may not work there
 md = md.replace(/\n{3,}/g, "\n\n").trim() + "\n";
 
 const header = "<!-- Generated from README.md by tools/cf-description.js: paste everything below this line into CurseForge\n"
