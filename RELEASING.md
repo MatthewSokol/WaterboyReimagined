@@ -99,7 +99,14 @@ Claude fills this in for each release:
 
 **Pushing the tag publishes.** `.github/workflows/release.yml` runs on a pushed `vX.Y.Z` tag on main: the tests,
 `release.ps1`, `tools/check-zip.js`, then `tools/cf-upload.js` uploads the zip as a Release with the changelog.
-(`.github/workflows/checks.yml` runs the tests on every push.)
+(`.github/workflows/checks.yml` runs the tests on every push, and fails when `docs/curseforge-description.md` is
+out of date with the README: regenerate it with `node tools/cf-description.js`.)
+
+**Description and images stay manual:** CurseForge's API only uploads files; it can't edit a project's description
+or its Images tab. The Release run's summary page says what's left: paste the description when it changed since
+the last tag, and upload new screenshots to the Images tab for the gallery. The description's own pictures link to
+`docs/screenshots/` on GitHub's main branch, so retaking a screenshot under the same file name updates the
+description by itself.
 
 One-time setup, done by you (Claude never handles the token):
 - CurseForge, account, **API tokens**: make one, then `gh secret set CF_API_KEY` and paste it at the prompt.
