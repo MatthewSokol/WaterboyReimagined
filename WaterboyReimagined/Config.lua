@@ -291,6 +291,8 @@ local function ChoiceDropDown(name, parent, width, choices, cur, set)
 end
 
 
+local MAGES_BOX = 80 -- height of the General tab's mage list (about five mages) before it scrolls
+
 local function BuildGeneralPage()
     local page = CreateFrame("Frame", nil, frame)
     page:SetPoint("TOPLEFT", 6, -26)
@@ -352,12 +354,20 @@ local function BuildGeneralPage()
     page.me:SetWidth(490)
     page.me:SetJustifyH("LEFT")
 
+    -- the account's mages scroll in a fixed box, so a long list never runs into Commands below
     Label(page, "Mages on this account"):SetPoint("TOPLEFT", 14, -248)
-    page.mages = Label(page, "", "GameFontHighlightSmall")
-    page.mages:SetPoint("TOPLEFT", 18, -266)
-    page.mages:SetWidth(490)
+    local scroll = CreateFrame("ScrollFrame", "WaterboyReimaginedMagesScroll", page, "UIPanelScrollFrameTemplate")
+    scroll:SetPoint("TOPLEFT", 18, -266)
+    scroll:SetSize(466, MAGES_BOX)
+    local child = CreateFrame("Frame", nil, scroll)
+    child:SetSize(466, MAGES_BOX)
+    scroll:SetScrollChild(child)
+    page.mages = Label(child, "", "GameFontHighlightSmall")
+    page.mages:SetPoint("TOPLEFT", 0, 0)
+    page.mages:SetWidth(466)
     page.mages:SetJustifyH("LEFT")
     page.mages:SetSpacing(2)
+    page.magesScroll, page.magesChild = scroll, child
 
     Label(page, "Commands"):SetPoint("TOPLEFT", 14, -352)
     local cmds = Label(page, "/wbr or /wb opens this window. /wbr help lists the rest, "
@@ -390,6 +400,13 @@ local function RefreshGeneralPage()
     for _, key in ipairs(ns.KnownMages()) do lines[#lines + 1] = MageLine(key) end
     page.mages:SetText(#lines > 0 and table.concat(lines, "\n")
         or "None yet: each mage is added the first time it logs in with the addon.")
+    -- the scroll child is as tall as the text; the scroll bar shows only when the list doesn't fit
+    local h = tonumber(page.mages:GetStringHeight()) or 0
+    page.magesChild:SetHeight(math.max(MAGES_BOX, h + 4))
+    local bar = page.magesScroll.ScrollBar
+    if type(bar) ~= "table" then bar = _G["WaterboyReimaginedMagesScrollScrollBar"] end
+    if type(bar) == "table" then bar:SetShown(h > MAGES_BOX) end
+    if h <= MAGES_BOX then page.magesScroll:SetVerticalScroll(0) end
 end
 
 ---------------------------------------------------------------------------------------------------

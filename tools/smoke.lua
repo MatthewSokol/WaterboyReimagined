@@ -330,3 +330,13 @@ check(#said == 1 and said[1]:find("/wbr test <class|player>", 1, true) ~= nil, "
 run("set priest")
 check(#said == 1 and said[1]:find("/wbr set [me]", 1, true) ~= nil, "/wbr set without numbers: its usage line")
 print = realPrint
+
+-- General tab: a long list of the account's mages scrolls in its own box instead of running into Commands
+for i = 1, 12 do WaterboyReimaginedDB.mages["Testmage" .. i .. "-Forever"] = { level = 20 + i, water = 3, food = 2, where = "PvP Horde" } end
+if not WaterboyReimaginedConfig:IsShown() then CALL("open the window", NS.ToggleConfig) end
+local gpage = WaterboyReimaginedConfig.general
+CALL("general tab", rawget(WaterboyReimaginedConfig.tabs[1], "__s_OnClick"))
+local listed = select(2, tostring(gpage.mages:GetText()):gsub("\n", "")) + 1
+print((listed >= 13 and gpage.magesScroll and gpage.magesChild and "ok " or "ERROR: ")
+  .. "the mage list holds every mage (" .. listed .. ") in a scroll box")
+for i = 1, 12 do WaterboyReimaginedDB.mages["Testmage" .. i .. "-Forever"] = nil end
