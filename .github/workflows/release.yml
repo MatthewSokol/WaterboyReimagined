@@ -59,3 +59,9 @@ jobs:
         run: >-
           node tools/cf-upload.js "dist/WaterboyReimagined-$VERSION.zip" --version "$VERSION"
           --changelog "dist/WaterboyReimagined-$VERSION-changelog.md" $DRY
+      - name: What's left for you
+        if: github.ref_type == 'tag'
+        env:
+          TAG: ${{ github.ref_name }}
+          CF_RELEASE_TYPE: ${{ vars.CF_RELEASE_TYPE }}
+        run: bash tools/release-summary.sh
