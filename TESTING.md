@@ -5,7 +5,7 @@ happens: each change gets its own group under 2.2 when the work starts, so you c
 release when it gets too long. Claude keeps it on the Waterboy Release Checklist page, where you tick rows and
 note problems. Every in-game action here is a click or key press of yours: nothing is automated.
 
-**Waiting since 1.0.0:** 17 changes, 56 rows (the page counts them for you).
+**Waiting since 1.0.0:** 18 changes, 58 rows (the page counts them for you).
 
 **Build under test:** `<commit>` (`<git describe>`), stamped `<date>`. A fix restamps it: untick stage 1, the
 smoke rows and every row the fix touches, and start again from stage 1.
@@ -274,6 +274,15 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 
 </details>
 
+<details open>
+<summary><b>2.2.18 Upgrade from 1.0.0 and screenshot names (#35)</b> · open PR</summary>
+
+- [ ] 2.2.18.1 `wow-env profile upgrade` with 1.0.0's saved settings (Claude, game closed), log in: a priest's trade,
+      this mage's own settings and loadouts are as before `[auto validated · journal: install-upgrade]`
+- [ ] 2.2.18.2 Then `/wbr profiles on`: the mage uses Max level, with the same settings; `/wbr profiles off`
+
+</details>
+
 ## 2.3 Core features (standing)
 
 <details open>
@@ -360,11 +369,13 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
       self-tests pass `[auto validated · journal: selftest]`
 - [ ] 3.3 `wow-env restore` `[auto executed · when the game exits after the zip test]`
 - [ ] 3.4 Record a 5–15 second GIF of a trade filling itself (open a trade, the stacks go in), every name hidden
-- [ ] 3.5 Push the tag: the Release workflow uploads to CurseForge (RELEASING.md)
+- [ ] 3.5 Screenshots and the GIF: every character, player, guild and realm name is hidden, in every frame
+      (README Screenshots says so); recheck each image you add
+- [ ] 3.6 Push the tag: the Release workflow uploads to CurseForge (RELEASING.md)
       `[auto validated · the Release workflow's run]`
-- [ ] 3.6 Update the CurseForge listing from `docs/listing.md`: name, summary, description (paste the README), the
+- [ ] 3.7 Update the CurseForge listing from `docs/listing.md`: name, summary, description (paste the README), the
       screenshots' titles, and the GIF
-- [ ] 3.7 The GitHub repo's description and topics match `docs/listing.md`
+- [ ] 3.8 The GitHub repo's description and topics match `docs/listing.md`
       `[auto executed · after you OK the listing update]`
 
 </details>

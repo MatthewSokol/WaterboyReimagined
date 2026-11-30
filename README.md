@@ -58,6 +58,9 @@ panel beside the trade window shows what they'd get, and **Add to trade** puts i
 | ![Trades tab on the default profile](docs/screenshots/trades-default.png) | ![Trade panel next to the trade window](docs/screenshots/trade-panel.png) |
 | Trades: the same class on the default profile | With auto-fill off: the panel beside the trade window |
 
+Every character, player and realm name in these screenshots is blurred. "Grimbold" is the addon's own made-up
+example.
+
 ## Conjuring
 
 The **Loadouts** tab of `/wbr` sets how many **stacks** to keep in your bags, per profile:
