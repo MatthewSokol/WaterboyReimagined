@@ -9,6 +9,9 @@ Work to pick from. One line per item: `- [ ] **Title:** what and why (source; le
 - [ ] **Trades fit the recipient's level:** "highest water" and "2nd highest" mean the highest the person you trade can use, by default (today a lowbie can get water they can't drink yet). Trades with anyone, plus the + group's trades count in party loadouts. A fix: 1.1.1 (user, 2026-11-30; level: small)
 - [ ] **Raids: summoners, not clickers:** with + group's trades in a raid, low-level warlocks (summoners) get water they can use; other low-level members (clickers on alts) get nothing, by default. Open: what counts as low level (below the mage, below the raid's usual level?), and a setting to turn it off. A feature: 1.2.0 (user, 2026-11-30; level: medium)
 
+- [ ] **Auto-trade by who it is:** separate switches in the settings to fill trades automatically for guild members, friends, and party or raid members (anyone else: the trade panel). Next release (user, 2026-11-30; level: small)
+- [ ] **Auto-trade backoff:** after a trade with someone that included water or food, don't auto-fill their trades again for a while (default about 90 minutes to 2 hours, adjustable); the trade panel still offers Add to trade. Next release (user, 2026-11-30; level: small)
+
 ## Later
 
 ## Done
