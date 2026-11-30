@@ -1,7 +1,5 @@
--- Waterboy Reimagined: Profiles (beta). Off until you type /wbr profiles on; off, nothing here runs and every
--- character builds on the one Default profile, as before.
---
--- On, there are named profiles besides Default, which is then shown as Max level:
+-- Waterboy Reimagined: Profiles (a beta behind /wbr profiles on until 1.1.0, always on since). There are named
+-- profiles besides the old Default, which is shown as Max level:
 --   Max level  - "default" in the saved data, your settings from before (made for level 60)
 --   Levelling  - "@Levelling": one stack per class in trades, and 2 water, 1 food and your top gem for yourself
 --   your own   - "@<name>", made with New profile (a copy of another one)
@@ -9,7 +7,8 @@
 -- Levelling below max level and Max level at it. A character's own changes still go on top, as before.
 -- Like Bartender's profiles, Copy from replaces a profile's settings with another's: a starting set, a named
 -- profile, or what another mage uses. Copying never touches player settings (they're about people, not levels).
--- Turning the beta off keeps everything; it's used again when you turn it back on.
+-- An install from before 1.1.0 gets a Levelling that starts as a copy of its Default, so no mage's trades change
+-- when it upgrades; Reset to puts Levelling's own starting set in. A new install gets that starting set at once.
 
 local ADDON_NAME, ns = ...
 
@@ -56,18 +55,20 @@ local function PlayersOf(source)
     return out
 end
 
-local function EnsureLevelling()
+local function EnsureLevelling(fromDefault)
     local db = DB()
     db.named = db.named or {}
     if db.named.Levelling then return end
-    local s = Snapshot("starting:levelling")
-    db.named.Levelling = { kind = "levelling", classes = s.classes, loadouts = s.loadouts, players = PlayersOf("default") }
+    local s = Snapshot(fromDefault and "default" or "starting:levelling")
+    db.named.Levelling = { kind = "levelling", classes = s.classes, loadouts = s.loadouts, gemOrder = s.gemOrder,
+        players = PlayersOf("default") }
 end
 
--- At login (from InitDB): fill in anything a named profile is missing, from its starting set.
-function ns.InitProfiles()
+-- At login (from InitDB): make Levelling if it's missing (see the top), then fill in anything a named profile is
+-- missing, from its starting set.
+function ns.InitProfiles(fresh)
     local db = DB()
-    if db.beta and db.beta.profiles then EnsureLevelling() end
+    EnsureLevelling(not fresh)
     for name, p in pairs(db.named or {}) do
         if type(p) ~= "table" then
             db.named[name] = nil
@@ -82,15 +83,6 @@ function ns.InitProfiles()
             end
         end
     end
-end
-
-function ns.SetProfilesOn(on)
-    local db = DB()
-    db.beta = db.beta or {}
-    db.beta.profiles = on and true or nil
-    if not next(db.beta) then db.beta = nil end
-    if on then EnsureLevelling() end
-    ns.Journal("profiles", true, on and "beta on" or "beta off")
 end
 
 -- Base profile keys, Max level and Levelling first, then yours by name.
@@ -307,22 +299,13 @@ local function ListNames()
     return table.concat(names, ", ")
 end
 
--- /wbr profiles [on|off] and /wbr profile [name|auto]
+-- /wbr profiles and /wbr profile [name|auto]
 function ns.ProfilesSlash(cmd, args)
     if cmd == "profiles" then
-        local want = args[2] and args[2]:lower()
-        if want == "on" or want == "off" then
-            ns.SetProfilesOn(want == "on")
-            if ns.RefreshConfig then ns.RefreshConfig() end
-        end
-        if not ns.ProfilesOn() then
-            ns.Print("Profiles (beta) are off. /wbr profiles on adds Max level, Levelling and your own named profiles.")
-            return
-        end
-        ns.Print("Profiles (beta) are on: " .. ListNames() .. ". This character builds on " .. ns.UsesText() .. ".")
+        ns.Print("Profiles: " .. ListNames() .. ". This character builds on " .. ns.UsesText() .. ".")
+        ns.Journal("profiles", true, "listed")
         return
     end
-    if not ns.ProfilesOn() then ns.Print("Profiles are a beta: /wbr profiles on first."); return end
     local text = table.concat(args, " ", 2)
     if text == "" then
         ns.Print("This character builds on " .. ns.UsesText() .. ". Profiles: " .. ListNames()

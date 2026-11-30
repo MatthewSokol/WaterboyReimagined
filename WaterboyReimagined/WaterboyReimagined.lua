@@ -78,7 +78,7 @@ local DEFAULT_CLASSES = { -- stacks of water, food
     WARRIOR = { 0, 2 }, ROGUE = { 0, 2 }, HUNTER = { 2, 2 }, WARLOCK = { 2, 1 },
     PALADIN = { 3, 1 }, SHAMAN = { 3, 1 }, DRUID = { 3, 1 }, PRIEST = { 4, 0 }, MAGE = { 0, 0 },
 }
--- The Levelling profile's starting trades (Profiles beta): one stack of what each class drinks or eats.
+-- The Levelling profile's starting trades: one stack of what each class drinks or eats.
 local LEVELLING_CLASSES = {
     WARRIOR = { 0, 1 }, ROGUE = { 0, 1 }, HUNTER = { 1, 1 }, WARLOCK = { 1, 1 },
     PALADIN = { 1, 1 }, SHAMAN = { 1, 1 }, DRUID = { 1, 1 }, PRIEST = { 1, 0 }, MAGE = { 0, 0 },
@@ -263,7 +263,8 @@ local function InitDB()
         end
     end
     if ns.InitLoadouts then ns.InitLoadouts(db) end
-    if ns.InitProfiles then ns.InitProfiles() end -- Profiles beta (Profiles.lua)
+    db.beta = nil -- the Profiles beta switch (before 1.1.0)
+    if ns.InitProfiles then ns.InitProfiles(fresh) end -- Profiles.lua
     if fresh then ns.Journal("install-clean", true, "no saved settings")
     else ns.Journal("install-upgrade", true, "saved settings v" .. oldVersion .. ", now v" .. db.version) end
 end
@@ -360,7 +361,7 @@ local function KnownMages()
 end
 
 -- which: "default", "me" (this character), a character key "Name-Realm" (created on first write), or a named
--- profile "@Levelling" (Profiles beta; those are made by Profiles.lua, never here).
+-- profile "@Levelling" (those are made by Profiles.lua, never here).
 local function Profile(which, create)
     if which == "default" then return db.profiles.default end
     if type(which) == "string" and which:sub(1, 1) == "@" then return db.named and db.named[which:sub(2)] end
@@ -373,11 +374,11 @@ local function Profile(which, create)
     return p
 end
 
--- Profiles (beta, /wbr profiles on): besides "default" (shown as Max level) there are named profiles in db.named
--- ("@Levelling", or ones you make). Each character builds on one of them, its base, and its own changes go on
--- top. A character's base is its choice (db.uses[key]) or, by default, Levelling below max level and Max level
--- at it. With the beta off, every character builds on "default", exactly as before.
-local function ProfilesOn() return (db and db.beta and db.beta.profiles) and true or false end
+-- Profiles: besides "default" (shown as Max level) there are named profiles in db.named ("@Levelling", or ones
+-- you make). Each character builds on one of them, its base, and its own changes go on top. A character's base is
+-- its choice (db.uses[key]) or, by default, Levelling below max level and Max level at it. They were a beta behind
+-- /wbr profiles on until 1.1.0; they're always on now (ProfilesOn stays for the code that asks).
+local function ProfilesOn() return true end
 local function IsBaseKey(key) return key == "default" or (type(key) == "string" and key:sub(1, 1) == "@") end
 local function MaxLevel() return (GetMaxPlayerLevel and GetMaxPlayerLevel()) or MAX_PLAYER_LEVEL or 60 end
 
@@ -404,7 +405,7 @@ local function BaseKey(key)
     return name == "Max level" and "default" or ("@" .. name)
 end
 
--- What a base profile is called: Default (Max level with the beta on), or its name. nil for a character key.
+-- What a base profile is called: Max level (the old Default), or its name. nil for a character key.
 local function ProfileName(key)
     if key == "default" then return ProfilesOn() and "Max level" or "Default" end
     if IsBaseKey(key) then return key:sub(2) end
@@ -662,15 +663,14 @@ local HELP = {
     "/wbr minimap - show or hide the minimap button",
     "/wbr log off | basic | verbose - chat logging: what trades get, what the macro casts and makes (now: %s)",
     "/wbr debug - verbose chat logging on or off",
-    "/wbr profiles on | off - Profiles (beta): Max level, Levelling and your own named profiles (now: %s)",
-    "/wbr profile <name> | auto - the profile this character builds on (Profiles beta)",
+    "/wbr profiles - the profiles (Max level, Levelling and your own) and the one this character uses",
+    "/wbr profile <name> | auto - the profile this character builds on",
     "/wbr help (or ?) - this list",
 }
 
 -- The value a help line shows in its "(now: %s)".
 local function HelpNow(line)
     if line:find("/wbr log", 1, true) then return ChatLevel() end
-    if line:find("/wbr profiles", 1, true) then return ProfilesOn() and "on" or "off" end
     return db.enabled and "on" or "off"
 end
 

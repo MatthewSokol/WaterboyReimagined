@@ -225,14 +225,9 @@ local TESTS = {
         end,
     },
     {
-        id = "profiles", name = "Profiles (beta)", category = "Settings",
-        description = "With the Profiles beta on, every named profile has all its trades and loadouts, and every mage "
-            .. "builds on a profile that exists. Off, there's nothing to check.",
+        id = "profiles", name = "Profiles", category = "Settings",
+        description = "Every named profile has all its trades and loadouts, and every mage builds on a profile that exists.",
         run = function(d)
-            if not ns.ProfilesOn() then
-                Detail(d, "Beta", "off (/wbr profiles on to try it)", "pass")
-                return Summary(d, "Profiles beta off")
-            end
             local keys = ns.NamedProfiles()
             for _, key in ipairs(keys) do
                 local p, missing = ns.Profile(key), {}

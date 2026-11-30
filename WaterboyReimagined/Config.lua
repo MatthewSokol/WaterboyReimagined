@@ -20,7 +20,7 @@ local GetIcon = (C_Item and C_Item.GetItemIconByID) or GetItemIcon
 local SLOT_SIZE = 37
 local MAX_PLAYERS = 5
 
-local PAGES = { "general", "trades", "loadouts", "profiles" } -- Profiles only with the Profiles beta on
+local PAGES = { "general", "trades", "loadouts", "profiles" }
 local PAGE_NAMES = { general = "General", trades = "Trades", loadouts = "Loadouts", profiles = "Profiles" }
 
 local frame
@@ -64,7 +64,7 @@ end
 ---------------------------------------------------------------------------------------------------
 
 -- Returns the entry shown for the current selection and whether it is inherited from the base profile the
--- character being edited builds on (Default, or with Profiles beta on, Max level, Levelling or your own).
+-- character being edited builds on (Max level, Levelling or your own).
 local function CurrentEntry()
     local p = ns.Profile(state.profile)
     local e = p and p[state.field][state.key]
@@ -674,8 +674,8 @@ local function RefreshLoadoutsPage()
 end
 
 ---------------------------------------------------------------------------------------------------
--- Profiles tab (Profiles beta, /wbr profiles on): for the profile picked top left, what it uses, Reset to,
--- and Save / Save as / Cancel (plus Delete for profiles you made). Hidden while the beta is off.
+-- Profiles tab: for the profile picked top left, what it uses, Reset to,
+-- and Save / Save as / Cancel (plus Delete for profiles you made).
 ---------------------------------------------------------------------------------------------------
 
 -- Ask first with a Blizzard confirm box (or just do it where the client has none).
@@ -763,7 +763,7 @@ local function BuildProfilesPage()
     page:Hide()
     frame.profiles = page
 
-    Label(page, "Profiles (beta)", "GameFontNormalLarge"):SetPoint("TOPLEFT", 200, -10)
+    Label(page, "Profiles", "GameFontNormalLarge"):SetPoint("TOPLEFT", 200, -10)
     local sub = Label(page, "For the profile picked top left: what it uses, and saving or undoing your changes.",
         "GameFontHighlightSmall")
     sub:SetPoint("TOPLEFT", 200, -30)
@@ -832,8 +832,7 @@ local function BuildProfilesPage()
     local help = Label(page, "Changes on every tab apply as you make them. Cancel puts back what the profile picked "
         .. "top left had when you picked it (or last saved), and Save keeps it as it is now; closing the window keeps "
         .. "your changes too. Save as makes a new profile of it, and a character then uses the new one. Reset to never "
-        .. "touches player settings. /wbr profile <name> picks a profile in chat; /wbr profiles off turns the beta off, "
-        .. "and nothing is lost.", "GameFontDisableSmall")
+        .. "touches player settings. /wbr profile <name> picks a profile in chat.", "GameFontDisableSmall")
     help:SetPoint("TOPLEFT", 14, -214)
     help:SetWidth(500)
     help:SetJustifyH("LEFT")
@@ -1311,7 +1310,7 @@ end
 
 function Refresh()
     if not frame or not frame:IsShown() then return end
-    -- the Profiles beta went off, or the profile picked top left was deleted
+    -- the profile picked top left was deleted
     if not ns.ProfilesOn() then
         if state.page == "profiles" then state.page = "general" end
         if state.profile ~= "default" and ns.IsBaseKey(state.profile) then state.profile = "default" end
@@ -1351,7 +1350,7 @@ function ns.OpenConfig(field, key)
     Refresh()
 end
 
--- Open the Profiles tab (Profiles beta) on profile `key` (nil = this character).
+-- Open the Profiles tab on profile `key` (nil = this character).
 function ns.OpenProfiles(key)
     if not ns.ProfilesOn() then return end
     if not frame then Build() end

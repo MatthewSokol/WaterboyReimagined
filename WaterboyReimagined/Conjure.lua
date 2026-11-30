@@ -30,7 +30,7 @@ local DEFAULT_LOADOUTS = {
     party = { makeup = true,  order = "ratio", counts = { water1 = 3, food1 = 1, gem1 = 1, gem2 = 1 } },
     raid  = { makeup = true,  order = "ratio", counts = { water1 = 4, food1 = 2, gem1 = 1, gem2 = 1 } },
 }
--- The Levelling profile's starting loadouts (Profiles beta): 2 water and 1 food for yourself, your top gem only.
+-- The Levelling profile's starting loadouts: 2 water and 1 food for yourself, your top gem only.
 local LEVELLING_LOADOUTS = {
     solo  = { makeup = false, order = "ratio", counts = { water1 = 2, food1 = 1, gem1 = 1, gem2 = 0 } },
     party = { makeup = true,  order = "ratio", counts = { water1 = 2, food1 = 1, gem1 = 1, gem2 = 0 } },
