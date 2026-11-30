@@ -1,14 +1,14 @@
--- Profiles (beta): named profiles that characters build on. Off by default, and off means exactly the old
--- model: every character builds on "default" (shown as Default).
+-- Profiles: named profiles that characters build on, always on since 1.1.0. This is a fresh install, so Levelling
+-- starts from its own starting set (tools/smoke-upgrade.lua covers an install from 1.0.0).
 FIRE("ADDON_LOADED", "WaterboyReimagined")
 FIRE("PLAYER_LOGIN")
 FIRE("SPELLS_CHANGED")
 local function check(ok, label) print((ok and "ok " or "ERROR: ") .. label) end
 
--- beta off (the default): nothing changes
-check(not NS.ProfilesOn(), "Profiles beta is off by default")
-check(NS.BaseKey() == "default" and NS.BaseKey(NS.CharKey()) == "default", "every character builds on default")
-check(NS.ProfileName("default") == "Default", "default is called Default: " .. tostring(NS.ProfileName("default")))
+-- always on: a level 60 mage builds on Max level (the old Default)
+check(NS.ProfilesOn(), "Profiles are always on")
+check(NS.BaseKey() == "default" and NS.BaseKey(NS.CharKey()) == "default", "level 60: builds on Max level")
+check(NS.ProfileName("default") == "Max level", "default is called Max level: " .. tostring(NS.ProfileName("default")))
 check(NS.IsBaseKey("default") and NS.IsBaseKey("@Levelling") and not NS.IsBaseKey(NS.CharKey()),
   "base keys: default and @names, never a character")
 check(NS.ProfileKind("default") == "max", "default resets to the max-level starting settings")
@@ -24,13 +24,14 @@ check(lo.counts.water1 == 2 and lo.counts.food1 == 1 and lo.counts.gem1 == 1 and
   "levelling raid: 2 water, 1 food, top gem only, + group's trades")
 check(NS.DefaultLoadout("raid").counts.water1 == 4, "max-level raid still 4 water")
 
--- beta on: Levelling is made from its starting set, with Max level's player settings
+-- a fresh install has Levelling at once, from its starting set
 local slash = SlashCmdList.WATERBOYREIMAGINED
+check(NS.Profile("@Levelling") and NS.ProfileKind("@Levelling") == "levelling", "Levelling made at login")
+check(#NS.Profile("@Levelling").classes.PRIEST.slots == 1, "fresh Levelling: its starting set (priest 1 water)")
+check(WaterboyReimaginedDB.beta == nil, "no beta switch saved")
+CALL("/wbr profiles", slash, "profiles")
+CALL("/wbr profiles on (old command): just lists them", slash, "profiles on")
 NS.Profile("default").players["grimbold"] = NS.MakeEntry(1, 1)
-CALL("/wbr profiles on", slash, "profiles on")
-check(NS.ProfilesOn(), "/wbr profiles on")
-check(NS.Profile("@Levelling") and NS.ProfileKind("@Levelling") == "levelling", "Levelling made")
-check(NS.Profile("@Levelling").players["grimbold"] ~= nil, "Levelling got Max level's player settings")
 check(NS.ProfileName("default") == "Max level", "default shows as Max level")
 check(NS.BaseKey() == "default", "level 60, automatic: Max level")
 STUB_LEVEL = 20
@@ -182,17 +183,10 @@ STUB_POPUP_TEXT = nil
 local reg = MECH_REG and MECH_REG.WaterboyReimagined
 if reg then
   local r = reg.tests.run("profiles")
-  check(r and r.passed, "Profiles self-test with the beta on: " .. tostring(r and r.message))
+  check(r and r.passed, "Profiles self-test: " .. tostring(r and r.message))
 end
 
--- beta off: back to Default, nothing lost
-CALL("/wbr profiles off", slash, "profiles off")
-check(NS.BaseKey() == "default" and NS.ProfileName("default") == "Default", "off: every character on Default again")
-check(#NS.Want("Nobody", "PRIEST").slots == 4, "off: priest 4 water again")
-check(NS.Profile("@Levelling") ~= nil, "off keeps the named profiles for next time")
-CALL("config window with the beta off", NS.OpenLoadouts, nil)
-check(not cfg.profiles:IsShown(), "no Profiles tab with the beta off")
-local offList = {}
-for _, info in ipairs(menu("WaterboyReimaginedProfileDropDown")) do offList[#offList + 1] = tostring(info.text) end
-check(offList[1] == "Default", "top-left list starts with Default again: " .. table.concat(offList, ", "))
+-- there's no off switch any more: "/wbr profiles off" only lists them, and nothing changes
+CALL("/wbr profiles off (old command)", slash, "profiles off")
+check(NS.ProfilesOn() and NS.Profile("@Levelling") ~= nil, "still on, Levelling kept")
 STUB_LEVEL = nil

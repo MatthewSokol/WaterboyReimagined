@@ -1,6 +1,6 @@
 -- Upgrade from 1.0.0: load this build on SavedVariables 1.0.0 wrote (tools/fixtures/sv-1.0.0.lua, the harness's
--- pre file). Every setting must keep working, with the Profiles beta off and on (#29 changed how the default
--- profile is looked up).
+-- pre file). Profiles are always on since 1.1.0, so every setting must keep working on Max level (a level 60
+-- mage) and on Levelling (a lower one), which for an upgrade starts as a copy of the old Default.
 FIRE("ADDON_LOADED", "WaterboyReimagined")
 FIRE("PLAYER_LOGIN")
 FIRE("SPELLS_CHANGED")
@@ -9,7 +9,7 @@ local function check(ok, label) print((ok and "ok " or "ERROR: ") .. label) end
 local function slots(name, class) local w = NS.Want(name, class); return w and #w.slots or -1 end
 
 local function settingsKept(when)
-  check(slots("Nobody", "PRIEST") == 5, when .. ": the default profile's priest setting (3 water 2 food) is kept")
+  check(slots("Nobody", "PRIEST") == 5, when .. ": the old default's priest setting (3 water 2 food) is kept")
   check(slots("Nobody", "WARRIOR") == 1, when .. ": this mage's own warrior setting still wins")
   check(slots("Grimbold", "ROGUE") == 2, when .. ": the player setting still wins over the class")
   local solo, soloInherited = NS.Loadout("solo")
@@ -19,13 +19,15 @@ local function settingsKept(when)
     when .. ": party still comes from the saved default (2 water), not the new defaults")
 end
 
-check(not NS.ProfilesOn() and NS.BaseKey() == "default", "beta off: this mage builds on the default profile")
-settingsKept("beta off")
+check(NS.ProfileName(NS.BaseKey()) == "Max level", "level 60: this mage builds on Max level, the old default")
+settingsKept("level 60")
 check(db.chatLog == "verbose" and db.debug == nil and db.chatLogMigrated, "the old debug switch became Verbose")
 check(db.profiles.default.classes.PRIEST and #db.profiles.default.classes.PRIEST.slots == 5, "the saved default profile is untouched")
+local lev = NS.Profile("@Levelling")
+check(lev and lev.kind == "levelling" and #lev.classes.PRIEST.slots == 5 and lev.players.grimbold ~= nil,
+  "Levelling starts as a copy of the old default (priest, player settings)")
 
-CALL("/wbr profiles on", SlashCmdList.WATERBOYREIMAGINED, "profiles on")
-check(NS.ProfileName(NS.BaseKey()) == "Max level", "beta on: a level 60 mage uses Max level, the old default")
-settingsKept("beta on")
-CALL("/wbr profiles off", SlashCmdList.WATERBOYREIMAGINED, "profiles off")
-settingsKept("beta off again")
+STUB_LEVEL = 20
+check(NS.ProfileName(NS.BaseKey()) == "Levelling", "level 20: this mage builds on Levelling")
+settingsKept("level 20")
+STUB_LEVEL = nil
