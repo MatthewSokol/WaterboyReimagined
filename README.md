@@ -167,8 +167,8 @@ Settings can be changed on any character; trades are only filled on mages.
 
 ### Config window (`/wbr`)
 
-Three tabs along the bottom (four with Profiles on): **General** (fill trades automatically, chat logging, the minimap button, this
-character and the mages on this account), **Trades** (below) and **Loadouts** (see Conjuring). On the Trades tab:
+Four tabs along the bottom: **General** (fill trades automatically, chat logging, the minimap button, this
+character and the mages on this account), **Trades** (below), **Loadouts** (see Conjuring) and **Profiles** (see Profiles). On the Trades tab:
 
 - **Profile:** a dropdown with Default and every mage on this account (each mage is added the first time it
   logs in with the addon), listed by full name, level, ruleset and faction ("Aldren Brightwater, level 60 - PvP
@@ -204,28 +204,25 @@ character and the mages on this account), **Trades** (below) and **Loadouts** (s
 | `/wbr log off\|basic\|verbose` | chat logging: **off** shows only warnings and replies to your commands; **basic** adds what each trade got and what the macro casts and makes; **verbose** adds debugging detail. `/wbr log` says the current level |
 | `/wbr debug` | verbose chat logging on or off |
 | `/wbr help` (or `?`) | lists the commands |
-| `/wbr profiles on` / `off` | Profiles (beta), below: named profiles such as Levelling and Max level |
-| `/wbr profile <name>` / `auto` | with Profiles on: the profile this character builds on |
+| `/wbr profiles` | the profiles (Max level, Levelling and your own) and the one this character uses |
+| `/wbr profile <name>` / `auto` | the profile this character builds on |
 
 `/wb` works too. Example: `/wbr set Grimbold 1 1`.
 
-## Profiles (beta)
+## Profiles
 
-Off until you type `/wbr profiles on`, and `/wbr profiles off` turns it off again without losing anything.
-While it's off, every mage uses the one Default profile, as always.
-
-With it on, there are named profiles, like Bartender's:
+Named profiles, like Bartender's:
 
 - **Max level:** your Default profile, renamed. Its settings are made for level 60.
 - **Levelling:** one stack per class in trades (a priest gets 1 water, a warrior or rogue 1 food, the rest 1 of
   each), and 2 water, 1 food and your top mana gem for yourself in solo, party and raid. It starts with Max
-  level's player settings, so your friends keep theirs.
+  level's player settings, so your friends keep theirs. If you're upgrading from 1.0.0, Levelling starts as a copy
+  of your old Default instead, so no mage's trades change; **Reset to** Levelling's starting set when you want it.
 - **Your own:** set a mage or a profile up the way you like, then **Save as...** to make one.
 
 Each mage **uses** one of them: the one you pick, or **Automatic**, which is Levelling below level 60 and Max
 level at it. A mage's own changes still go on top, marked `*`, as before. The Profile dropdown at the top left
-lists the profiles, then your characters, so you can edit either. The **Profiles** tab, there only while the
-beta is on, has:
+lists the profiles, then your characters, so you can edit either. The **Profiles** tab has:
 
 - **Reset to:** for a mage, Automatic or a profile (it then uses that one, and later changes to the profile reach
   it), or the same setup as another character. For a profile, a starting set (Levelling's or Max level's), a

@@ -11,11 +11,11 @@ tested yet. Please report anything odd on the CurseForge page.
 
 ### Added
 
-- **Profiles (beta, off until `/wbr profiles on`):** named profiles like Bartender's. **Max level** is your
-  Default profile, **Levelling** gives one stack per class and keeps 2 water, 1 food and your top gem for
-  yourself, and you can make your own. Each mage uses one (Automatic: Levelling below 60), with its own changes
-  on top. A new **Profiles** tab has **Reset to** (a profile, or the same setup as another character) and
-  **Save**, **Save as...** and **Cancel**. Turning it off changes nothing back and loses nothing.
+- **Profiles:** named profiles like Bartender's. **Max level** is your Default profile, **Levelling** gives one
+  stack per class and keeps 2 water, 1 food and your top gem for yourself, and you can make your own. Each mage
+  uses one (Automatic: Levelling below 60), with its own changes on top. A new **Profiles** tab has **Reset to**
+  (a profile, or the same setup as another character) and **Save**, **Save as...** and **Cancel**. Upgrading from
+  1.0.0, Levelling starts as a copy of your Default, so no mage's trades change until you reset it.
 - **Test a trade:** a **Test** button on the Trades tab says what a trade with the selected class or player gets,
   and whether your bags have it right now; `/wbr test` says the same.
 - **Trade panel:** Shift-click a slot or click its **x** to leave it out of the trade (right-click still works).

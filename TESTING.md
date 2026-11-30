@@ -5,7 +5,7 @@ happens: each change gets its own group under 2.2 when the work starts, so you c
 release when it gets too long. Claude keeps it on the Waterboy Release Checklist page, where you tick rows and
 note problems. Every in-game action here is a click or key press of yours: nothing is automated.
 
-**Waiting since 1.0.0:** 19 changes, 59 rows (the page counts them for you).
+**Waiting since 1.0.0:** 19 changes, 58 rows (the page counts them for you).
 
 **Build under test:** `<commit>` (`<git describe>`), stamped `<date>`. A fix restamps it: untick stage 1, the
 smoke rows and every row the fix touches, and start again from stage 1.
@@ -236,14 +236,14 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 </details>
 
 <details open>
-<summary><b>2.2.15 Profiles (beta) (#29, #30, #31)</b> · open PR</summary>
+<summary><b>2.2.15 Profiles (#29, #30, #31, #39)</b> · open PR</summary>
 
-- [ ] 2.2.15.1 Beta off (as installed): Trades and Loadouts say Default, there's no Profiles tab, and
-      `/wbr profiles` says it's off; trades and the macro work as before
-- [ ] 2.2.15.2 `/wbr profiles on`: a **Profiles** tab appears; the Profile dropdown lists Profiles (Max level,
-      Levelling), then Characters; Max level has your old Default settings `[auto validated · journal: profiles]`
-- [ ] 2.2.15.3 On a mage below 60, the Profiles tab says it uses Levelling (automatic); Loadouts shows 2 water,
-      1 food, Gem 1 and Gem -1 at 0; a priest's trade gets 1 water
+- [ ] 2.2.15.1 Always on: there's a **Profiles** tab, and the Profile dropdown lists Profiles (Max level,
+      Levelling), then Characters; Max level has your old Default settings
+- [ ] 2.2.15.2 `/wbr profiles` lists them and says which one this character uses `[auto validated · journal: profiles]`
+- [ ] 2.2.15.3 On a mage below 60, the Profiles tab says it uses Levelling (automatic). On a fresh install
+      Loadouts shows 2 water, 1 food, Gem 1 and Gem -1 at 0, and a priest's trade gets 1 water; upgraded from 1.0.0,
+      Levelling is a copy of the old Default, so trades are as before
 - [ ] 2.2.15.4 **Reset to** Max level: a priest gets 4 water and the tab says it changed; **Cancel**: back on
       Automatic. `/wbr profile max` and `/wbr profile auto` do the same in chat
 - [ ] 2.2.15.5 **Reset to** "Same as" another mage, then **Save**: its trades and loadouts match, and your player
@@ -253,8 +253,7 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
       its mages go back to Automatic
 - [ ] 2.2.15.7 Pick Levelling top left and change a class on the Trades tab: every mage on Levelling gets it, and a
       mage's own change (marked *) still wins
-- [ ] 2.2.15.8 `/wbr profiles off`: every mage is on Default again; `/wbr profiles on`: your profiles and picks are back
-- [ ] 2.2.15.9 Self-test **Profiles (beta)** passes with the beta on and off `[auto validated · selftest: profiles]`
+- [ ] 2.2.15.8 Self-test **Profiles** passes `[auto validated · selftest: profiles]`
 
 </details>
 
@@ -279,7 +278,7 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 
 - [ ] 2.2.18.1 `wow-env profile upgrade` with 1.0.0's saved settings (Claude, game closed), log in: a priest's trade,
       this mage's own settings and loadouts are as before `[auto validated · journal: install-upgrade]`
-- [ ] 2.2.18.2 Then `/wbr profiles on`: the mage uses Max level, with the same settings; `/wbr profiles off`
+- [ ] 2.2.18.2 On a mage below 60 too: it uses Levelling, a copy of the old Default, so its trades are the same
 
 </details>
 
