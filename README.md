@@ -25,9 +25,9 @@ macro press at a time. Mage water and food, handed out and kept in stock, on WoW
 
 - **Trades fill themselves:** when someone opens a trade with your mage, the stacks of water and food their
   class wants go in, highest rank first. You check them and press Trade.
-- **One conjure macro:** each press restacks, then conjures one thing your solo, party or raid loadout is
+- **One conjure macro, or a key:** each press (or its key binding) restacks, then conjures one thing your solo, party or raid loadout is
   short of (water, food and a mana gem), by ratio, by category or by character, until it says Loadout complete.
-- **Profiles:** one default for every mage on the account, and per-mage overrides, set up by dragging water and
+- **One setup for all your mages:** a default for every mage on the account, and per-mage overrides, set up by dragging water and
   food onto a fake trade window.
 - **Conjure now and a minimap button:** cast your top two ranks of water and food, or any mana gem, with one
   click, and see your loadout on hover.

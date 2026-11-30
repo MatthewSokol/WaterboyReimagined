@@ -12,7 +12,7 @@ Fills the trade window with the water and food each class or friend wants, and c
 
 ## Keywords
 primary: mage water
-secondary: food, trade, conjure, waterboy
+secondary: food, trade, conjure, mana gem, waterboy
 
 ## Game versions
 Forever
