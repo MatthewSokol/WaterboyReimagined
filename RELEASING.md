@@ -115,10 +115,15 @@ One-time setup, done by you (Claude never handles the token):
   Its log lists CurseForge's game versions; set the WoW Forever one with `gh variable set CF_GAME_VERSION --body
   "<name>"`, then run the dry run again until it says "token and game version OK".
 
-**Beta or Release:** the repository variable `CF_RELEASE_TYPE` (`release`, `beta` or `alpha`; unset means
-release) picks how the upload is listed. A Beta reaches only players who opt in (CurseForge app or WowUp: the
-addon's release type or channel set to Beta), and it's a good way to ship before the whole checklist is done; say
-so in the changelog's first line. Switch it with `gh variable set CF_RELEASE_TYPE --body release` (or `beta`).
+**Beta, then promote:** every candidate ships as a **Beta** (`CF_RELEASE_TYPE` stays `beta`), pushed by Claude once
+its beta rows pass (your standing OK, unless the check shows a blocking bug). A Beta reaches only players who opt
+in (CurseForge app or WowUp: the addon's release type or channel set to Beta). After each upload the workflow makes
+a GitHub prerelease for the tag with the zip and a `CurseForge file: <id>` line, since CurseForge's API can't list
+a project's files. **Promoting** that Beta to Release needs your go-ahead, and keeps the same file and version:
+`gh workflow run promote.yml -f version=x.y.z -f dry_run=false` (`.github/workflows/promote.yml`) finds the id in
+the GitHub release, switches the CurseForge file to Release (`tools/cf-promote.js`, the upload API's
+`update-file`) and marks the GitHub release as a full release. Its default dry run only finds the id and checks the
+token.
 
 1. Tag, after your go-ahead: `pipeline.js released x.y.z` (or `git tag vx.y.z`). Use a lightweight tag: an
    annotated one (`git tag -a`, or `mech release`) records the real time. Don't push it yet.
