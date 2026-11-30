@@ -4,6 +4,8 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-30
+
 ### Added
 
 - **Profiles (beta, off until `/wbr profiles on`):** named profiles like Bartender's. **Max level** is your
