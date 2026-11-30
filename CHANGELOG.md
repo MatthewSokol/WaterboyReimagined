@@ -6,6 +6,9 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ## [1.1.0] - 2026-11-30
 
+**Beta:** the upgrade from 1.0.0, trades and the conjure macro are tested; the rest of what's new isn't fully
+tested yet. Please report anything odd on the CurseForge page.
+
 ### Added
 
 - **Profiles (beta, off until `/wbr profiles on`):** named profiles like Bartender's. **Max level** is your
@@ -52,6 +55,10 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
   Commands section.
 - **Fast presses:** pressing the conjure macro right as a cast ends (or in the game's spell queue window) no
   longer conjures the same thing again; the items still on their way to your bags now count.
+
+### Known issues
+
+- **Mana gems** are untested in game so far (no mage of the author's is high enough to conjure them).
 
 ## [1.0.0] - 2026-11-12
 
