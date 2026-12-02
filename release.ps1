@@ -31,6 +31,8 @@ if ($tag) {
     $ErrorActionPreference = "Continue"
     $prev = git -C $root describe --tags --abbrev=0 --match "v[0-9]*" "$tag^" 2>$null
     $ErrorActionPreference = "Stop"
+    # The first release has no previous tag: git exits 128, and GitHub's pwsh step would fail on that exit code
+    $global:LASTEXITCODE = 0
 }
 $next = if ($tag -and $prev) { "(?m)^## \[" + [regex]::Escape(($prev -replace '^v', '')) + "\]" } elseif ($tag) { "(?!)" } else { "(?m)(?<!\A)^## \[" }
 $end = [regex]::Match($rest, $next)
