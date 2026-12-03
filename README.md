@@ -182,8 +182,8 @@ Settings can be changed on any character; trades are only filled on mages.
 
 ### Config window (`/wbr`)
 
-Four tabs along the bottom: **General** (fill trades automatically, chat logging, the minimap button, this
-character and the mages on this account), **Trades** (below), **Loadouts** (see Conjuring) and **Profiles** (see Profiles). On the Trades tab:
+Five tabs along the bottom: **General** (fill trades automatically, chat logging, the minimap button, this
+character and the mages on this account), **Trades** (below), **Loadouts** (see Conjuring), **Profiles** (see Profiles) and **Ledger** (see Ledger). On the Trades tab:
 
 - **Profile:** a dropdown with Default and every mage on this account (each mage is added the first time it
   logs in with the addon), listed by full name, level, ruleset and faction ("Aldren Brightwater, level 60 - PvP
@@ -215,6 +215,7 @@ character and the mages on this account), **Trades** (below), **Loadouts** (see 
 | `/wbr macro` | put the Waterboy conjure macro on your cursor |
 | `/wbr loadout` | what the macro is aiming for right now |
 | `/wbr extra` | make extra past the loadout in the same ratio, until a minute without conjuring |
+| `/wbr ledger` | water and food given, and tips for water and ports, for this session, today and the last 7 days |
 | `/wbr trim` | delete one stack of water or food beyond the loadout; `/wbr trim on` / `off`: trim on macro presses; `/wbr trim macro`: the Trim macro |
 | `/wbr minimap` | show or hide the minimap button |
 | `/wbr log off\|basic\|verbose` | chat logging: **off** shows only warnings and replies to your commands; **basic** adds what each trade got and what the macro casts and makes; **verbose** adds debugging detail. `/wbr log` says the current level |
@@ -225,6 +226,20 @@ character and the mages on this account), **Trades** (below), **Loadouts** (see 
 | `/wbr profile <name>` / `auto` | the profile this character builds on |
 
 `/wb` works too. Example: `/wbr set Grimbold 1 1`.
+
+## Ledger
+
+The **Ledger** tab of `/wbr` (or `/wbr ledger` in chat) keeps track of your water business:
+
+- **At the top:** this session (since you logged in), today and the last 7 days side by side: trades, water and
+  food given, and tips for water, for ports and other.
+- **Below, newest first:** every trade you gave water or food in (who, how much, and any tip), every tip, and
+  each time your group goal moved: up when someone joins (with **+ group's trades**), down when they leave or
+  you serve them. With chat logging at Basic, chat says so too ("Group goal +2 water, +1 food stacks: ... joined").
+
+A tip is gold someone put in a trade with you. Gold with your water or food is a **water tip**. Gold with nothing
+conjured is a **port tip** when you cast a Portal in the 10 minutes before it or the 2 minutes after (people often
+pay first); anything else is **other**. The ledger keeps 35 days, up to 1000 entries.
 
 ## Profiles
 
