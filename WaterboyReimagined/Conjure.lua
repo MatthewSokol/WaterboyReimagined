@@ -198,8 +198,10 @@ end
 -- What to keep in the bags right now: { [itemID] = items }, group, number of group members counted, and the
 -- shares behind it (your own first, then each member's, healers before tanks before the rest) for the
 -- "by character" order.
+local servedCount = 0 -- group members Targets left out because they're served (for the status line)
 local function Targets()
     local group = GroupType()
+    servedCount = 0
     local lo = ns.Loadout(group)
     local need, own = {}, {}
     for slot, n in pairs(lo.counts) do
@@ -215,7 +217,9 @@ local function Targets()
             if UnitExists(u) and not UnitIsUnit(u, "player") then
                 local name = ns.UnitFullName(u)
                 local _, class = UnitClass(u)
-                if name and class then
+                if name and ns.Served and ns.Served(name) then
+                    servedCount = servedCount + 1 -- already handed their trade (Served.lua): not counted again
+                elseif name and class then
                     local share = { role = GuessRole(u, group == "raid"), index = i, need = {} }
                     for _, slot in ipairs(ns.Want(name, class).slots) do
                         AddItems(need, slot, 1); AddItems(share.need, slot, 1)
@@ -746,7 +750,8 @@ function ns.LoadoutStatus()
     local need, group, members, rounds, ctx = CurrentNeed(false)
     local lines = { "Now: " .. group .. ", " .. ORDER_NAMES[ctx.order]:lower() .. ", gems "
         .. (ctx.gemOrder == "last" and "last" or "first")
-        .. (members > 0 and (" (" .. members .. " players' trade settings added)") or "") }
+        .. (members > 0 and (" (" .. members .. " players' trade settings added)") or "")
+        .. (servedCount > 0 and (" (" .. servedCount .. " already served: /wbr served)") or "") }
     if rounds > 0 then
         lines[#lines + 1] = string.format("|cff69ccf0Making extra: round %d, ends in %ds without a conjure|r",
             rounds, math.ceil(ExtraLeft()))
