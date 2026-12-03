@@ -13,19 +13,20 @@ local pending -- { name, items } once both sides have accepted, until the trade 
 
 local function Now() return (time and time()) or 0 end
 
--- Conjured water and food (not gems) in your side of the trade window right now.
+-- Conjured water and food (not gems) in your side of the trade window right now: water items, food items.
 local function ConjuredInTrade()
-    local items = 0
+    local water, food = 0, 0
     for i = 1, TRADE_SLOTS do
         local link = GetTradePlayerItemLink and GetTradePlayerItemLink(i)
         local id = link and tonumber(link:match("item:(%d+)"))
         local item = id and ns.ITEMS[id]
         if item and item.kind ~= "gem" then
             local _, _, count = GetTradePlayerItemInfo(i)
-            items = items + (tonumber(count) or 1)
+            count = tonumber(count) or 1
+            if item.kind == "water" then water = water + count else food = food + count end
         end
     end
-    return items
+    return water, food
 end
 
 -- Seconds until `name` (a player key, "Name-Realm" as ns.UnitFullName gives it) counts again, or nil.
@@ -81,19 +82,29 @@ f:SetScript("OnEvent", function(_, event, a, b)
     if event == "TRADE_SHOW" then
         pending = nil
     elseif event == "TRADE_ACCEPT_UPDATE" then
-        if a == 1 and b == 1 then -- both sides accepted: note what you're giving, in case it completes
+        if a == 1 and b == 1 then -- both sides accepted: note what you give and get, in case it completes
             local name = ns.UnitFullName("NPC")
-            local items = ConjuredInTrade()
-            pending = (name and items > 0) and { name = name, items = items } or nil
+            local _, class = UnitClass("NPC")
+            local water, food = ConjuredInTrade()
+            local money = (GetTargetTradeMoney and tonumber(GetTargetTradeMoney())) or 0
+            pending = (name and (water + food > 0 or money > 0))
+                and { name = name, class = class, water = water, food = food, money = money } or nil
         end
     elseif event == "UI_INFO_MESSAGE" then
         local msg = type(b) == "string" and b or a -- (type, message) on newer clients, (message) on older
         if pending and msg == (rawget(_G, "ERR_TRADE_COMPLETE") or "Trade complete.") then
-            ns.MarkServed(pending.name)
-            ns.Journal("served", true, pending.items .. " items")
-            ns.Log("basic", string.format("%s is served: left out of your group loadouts for %d minutes.",
-                pending.name, SERVED_FOR / 60))
+            local p = pending
             pending = nil
+            if p.water + p.food > 0 then
+                -- the ledger first: it notes the group goal going down while they still count
+                if ns.LedgerTrade then ns.LedgerTrade(p) end
+                ns.MarkServed(p.name)
+                ns.Journal("served", true, (p.water + p.food) .. " items")
+                ns.Log("basic", string.format("%s is served: left out of your group loadouts for %d minutes.",
+                    p.name, SERVED_FOR / 60))
+            elseif ns.LedgerTrade then
+                ns.LedgerTrade(p) -- a tip with nothing conjured given (a port, say)
+            end
         end
     end
 end)
