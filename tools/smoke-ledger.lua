@@ -92,7 +92,13 @@ check(saidLike("This session: 1 trade, 40 water and 0 food given"), "/wbr ledger
 CALL("open the Ledger tab", NS.OpenLedger)
 local page = WaterboyReimaginedConfig.ledger
 check(page and page:IsShown(), "the Ledger tab shows")
-local text = tostring(page.list:GetText())
-check(text:find("tip 1g 20s (water)", 1, true) ~= nil and text:find("Group goal", 1, true) ~= nil, "its list has the trade and the goal lines")
-check(page.cells[1].head:GetText() == "This session" and page.cells[1][5]:GetText() == "1g", "the summary: session port tips 1g")
+local n = #NS.LedgerEntries()
+local function rowText(r) local t = {}; for c = 1, 5 do t[#t + 1] = tostring(page.rows[r][c]:GetText()) end; return table.concat(t, " | ") end
+local rows = {}
+for r = 1, 14 do rows[#rows + 1] = rowText(r) end
+check(n <= 14 and rows[n]:find("Goal:", 1, true) ~= nil, "oldest at the top, newest at the bottom: the last row is the warrior leaving")
+check(rows[4]:find("| 40 |", 1, true) ~= nil and rows[4]:find("1g 20s water", 1, true) ~= nil,
+  "a line item for the trade: 40 water, tip 1g 20s water (" .. rows[4] .. ")")
+check(page.totals[1].label:GetText() == "This session" and page.totals[1][4]:GetText() == "1g"
+  and page.totals[3].label:GetText() == "Last 7 days", "the totals under the rows: session port tips 1g")
 print = realPrint
