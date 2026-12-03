@@ -10,4 +10,6 @@
 	<Binding name="CLICK WaterboyReimaginedManual6:LeftButton" category="ADDONS"/>
 	<Binding name="CLICK WaterboyReimaginedManual7:LeftButton" category="ADDONS"/>
 	<Binding name="CLICK WaterboyReimaginedManual8:LeftButton" category="ADDONS"/>
+	<!-- Trim: delete one extra stack of conjured water or food per key press. -->
+	<Binding name="CLICK WaterboyReimaginedTrim:LeftButton" category="ADDONS"/>
 </Bindings>
