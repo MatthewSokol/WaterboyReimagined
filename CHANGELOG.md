@@ -6,6 +6,9 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ### Added
 
+- **Ledger:** a new tab (and `/wbr ledger`) with what you've traded out, tips for water and for ports, your
+  group goal going up and down as people join, leave and get served, and totals for this session, today and the
+  last 7 days. Chat says when the group goal moves (Basic).
 - **Trim extras:** delete one stack of conjured water or food beyond your loadout per press: the **Trim** button
   (Loadouts tab), `/wbr trim`, a **Waterboy Trim** macro (the **Trim macro** button) and its keybinding, or the Waterboy macro itself with
   **Trim extras on macro press** on (General tab). Never below the loadout, never a mana gem.
