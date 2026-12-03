@@ -47,6 +47,34 @@ trading, tradeItems = "stranger", { 2589 } -- linen cloth
 trade(true)
 check(NS.Served(NS.UnitFullName("NPC")) == nil, "no water or food given: not served")
 
+-- the order the game really uses: only one side's accept is ever announced, the window empties, then the
+-- "Trade complete." line (the in-game bug: waiting for both accepts missed every trade)
+NS.ClearServed()
+trading, tradeItems = "party2", { W, W }
+FIRE("TRADE_SHOW"); FIRE("TRADE_PLAYER_ITEM_CHANGED", 1); FIRE("TRADE_ACCEPT_UPDATE", 0, 1)
+tradeItems = {}; FIRE("TRADE_PLAYER_ITEM_CHANGED", 1)
+FIRE("UI_INFO_MESSAGE", 0, ERR_TRADE_COMPLETE or "Trade complete."); FIRE("TRADE_CLOSED")
+check(NS.Served(priest) ~= nil, "one accept announced, then complete: the priest is served")
+
+-- no "Trade complete." line at all: the water leaving your bags after the window closes counts
+local bag = {}
+local realSlots, realInfo = C_Container.GetContainerNumSlots, C_Container.GetContainerItemInfo
+C_Container.GetContainerNumSlots = function(b) return b == 0 and 4 or 0 end
+C_Container.GetContainerItemInfo = function(b, s) if b == 0 and bag[s] then return { itemID = W, stackCount = 20 } end end
+local function runTimers() local t = STUB_TIMERS or {}; STUB_TIMERS = {}; for _, fn in ipairs(t) do fn() end end
+local function silentTrade(gone)
+  NS.ClearServed(); STUB_TIMERS = {}
+  bag, tradeItems = { true, true, true, true }, { W, W }
+  FIRE("TRADE_SHOW"); FIRE("TRADE_ACCEPT_UPDATE", 1, 0)
+  if gone then bag = { true, true } end
+  FIRE("TRADE_CLOSED"); runTimers()
+end
+silentTrade(false)
+check(NS.Served(priest) == nil, "cancelled (the water still in your bags): not served")
+silentTrade(true)
+check(NS.Served(priest) ~= nil, "no completion line, but the water left your bags: served")
+C_Container.GetContainerNumSlots, C_Container.GetContainerItemInfo = realSlots, realInfo
+
 -- /wbr served lists them; after 90 minutes they count again; /wbr served clear forgets at once
 CALL("/wbr served", SlashCmdList.WATERBOYREIMAGINED, "served")
 NOW = NOW + 91 * 60
