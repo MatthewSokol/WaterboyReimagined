@@ -80,4 +80,8 @@ press()
 check(#deleted == 6, "nothing extra left: the press says Loadout complete as before")
 CALL("/wbr trim off", SlashCmdList.WATERBOYREIMAGINED, "trim off")
 CALL("/wbr trim macro", SlashCmdList.WATERBOYREIMAGINED, "trim macro")
+CALL("open the Loadouts tab", NS.OpenLoadouts, nil)
+local tm = WaterboyReimaginedConfig.loadouts.trimMacro
+check(tm ~= nil, "the Loadouts tab has a Trim macro button")
+CALL("Trim macro button", rawget(tm, "__s_OnClick"), tm)
 check(not NS.TrimOnPress(), "/wbr trim off")
