@@ -333,10 +333,10 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 <details open>
 <summary><b>2.2.48 Ledger tab (#48)</b> · open PR</summary>
 
-- [ ] 2.2.48.1 `[beta]` `/wbr` → **Ledger**: the summary shows This session, Today and Last 7 days, and the list says
-      it's empty or shows your entries; `/wbr ledger` prints the same totals
-- [ ] 2.2.48.2 `[release]` Trade someone water and food for a tip: the list shows who, how much and the tip (water);
-      the totals go up `[auto validated · journal: tip]`
+- [ ] 2.2.48.1 `[beta]` `/wbr` → **Ledger**: line items in columns (When, Entry, Water, Food, Tip), newest at the bottom,
+      with Totals for This session, Today and Last 7 days under them; `/wbr ledger` prints the same totals
+- [ ] 2.2.48.2 `[release]` Trade someone water and food for a tip: a new bottom row shows who, how much and the tip
+      (water); the totals go up `[auto validated · journal: tip]`
 - [ ] 2.2.48.3 `[release]` In a party with **+ group's trades**: someone joining adds a "Group goal +..." line (and a
       chat line at Basic); serving them adds a minus line
 - [ ] 2.2.48.4 `[backlog]` A tip with nothing conjured, then a Portal within 2 minutes: it counts as a port tip
