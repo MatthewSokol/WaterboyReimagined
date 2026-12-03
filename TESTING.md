@@ -5,7 +5,7 @@ happens: each change gets its own group under 2.2 when the work starts, so you c
 release when it gets too long. Claude keeps it on the Waterboy Release Checklist page, where you tick rows and
 note problems. Every in-game action here is a click or key press of yours: nothing is automated.
 
-**Waiting since 1.0.0:** 20 changes, 60 rows (the page counts them for you).
+**Waiting since 1.0.0:** 21 changes, 64 rows (the page counts them for you).
 
 **Build under test:** `<commit>` (`<git describe>`), stamped `<date>`. A fix restamps it: untick stage 1, the
 smoke rows and every row the fix touches, and start again from stage 1.
@@ -314,6 +314,19 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 - [ ] 2.2.46.1 `[release]` In a party with **+ group's trades**: trade someone their water or food; the macro's tooltip (or
       `/wbr loadout`) then says 1 already served and the party target drops by their share `[auto validated · journal: served]`
 - [ ] 2.2.46.2 `[backlog]` `/wbr served` lists them with the minutes left; `/wbr served clear` counts them again
+
+</details>
+
+<details open>
+<summary><b>2.2.47 Trim extra water and food (#47)</b> · open PR</summary>
+
+- [ ] 2.2.47.1 `[beta]` Solo with more water than the loadout keeps: **Trim** on the Loadouts tab deletes one extra
+      stack and chat says what; again until it says nothing's beyond the loadout `[auto validated · journal: trim]`
+- [ ] 2.2.47.2 `[release]` **Trim extras on macro press** on (General tab): with the loadout complete and extra water,
+      a Waterboy macro press deletes a stack instead of saying Loadout complete
+- [ ] 2.2.47.3 `[backlog]` **Trim macro** (Loadouts tab) or `/wbr trim macro`: the **Waterboy Trim** macro, one stack per press; Key Bindings > AddOns
+      lists Trim, one stack per key press
+- [ ] 2.2.47.4 `[backlog]` A mana gem and the loadout's own stacks are never deleted; nothing goes with a trade open
 
 </details>
 

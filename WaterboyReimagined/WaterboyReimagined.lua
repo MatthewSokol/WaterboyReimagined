@@ -665,6 +665,7 @@ local HELP = {
     "/wbr debug - verbose chat logging on or off",
     "/wbr profiles - the profiles (Max level, Levelling and your own) and the one this character uses",
     "/wbr profile <name> | auto - the profile this character builds on",
+    "/wbr trim - delete one extra stack of water or food; /wbr trim on | off - trim on macro presses once the loadout is complete (now: %s); /wbr trim macro - a Trim macro",
     "/wbr served [clear] - who got their trade lately (left out of group loadouts for 90 minutes), or forget them",
     "/wbr help (or ?) - this list",
 }
@@ -672,6 +673,7 @@ local HELP = {
 -- The value a help line shows in its "(now: %s)".
 local function HelpNow(line)
     if line:find("/wbr log", 1, true) then return ChatLevel() end
+    if line:find("/wbr trim", 1, true) then return db.trimOnPress and "on" or "off" end
     return db.enabled and "on" or "off"
 end
 
@@ -732,6 +734,8 @@ local function Slash(input)
         else Print("Chat logging levels: off, basic, verbose.") end
     elseif cmd == "debug" then -- Verbose on, then back to the level before
         ToggleVerbose()
+    elseif cmd == "trim" and ns.TrimSlash then
+        ns.TrimSlash(args)
     elseif cmd == "served" and ns.ServedSlash then
         ns.ServedSlash(args)
     elseif (cmd == "profiles" or cmd == "profile") and ns.ProfilesSlash then

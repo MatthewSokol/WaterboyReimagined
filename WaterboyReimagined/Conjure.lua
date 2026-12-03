@@ -701,6 +701,8 @@ btn:SetScript("PreClick", function(_, _, down)
     elseif merged > 0 then
         ns.Log("basic", "Restacking...")
     else
+        -- loadout complete: with Trim extras on macro press on, the press trims an extra stack instead (Trim.lua)
+        if ns.TrimOnPress and ns.TrimOnPress() and ns.TrimOne(true) then return end
         if now - lastCompletePress > 30 then completePresses = 0 end
         lastCompletePress = now
         completePresses = completePresses + 1
@@ -719,6 +721,9 @@ end)
 ---------------------------------------------------------------------------------------------------
 -- Macro, status
 ---------------------------------------------------------------------------------------------------
+
+-- For Trim.lua: what to keep right now (extra rounds included) and the group it's for.
+function ns.CurrentNeed() local need, group = CurrentNeed(false); return need, group end
 
 function ns.MakeMacro()
     if InCombatLockdown() then ns.Print("Can't make macros in combat."); return end

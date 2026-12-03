@@ -6,6 +6,9 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ### Added
 
+- **Trim extras:** delete one stack of conjured water or food beyond your loadout per press: the **Trim** button
+  (Loadouts tab), `/wbr trim`, a **Waterboy Trim** macro (the **Trim macro** button) and its keybinding, or the Waterboy macro itself with
+  **Trim extras on macro press** on (General tab). Never below the loadout, never a mana gem.
 - **Served players:** once a trade gave someone your water or food, the party and raid loadouts' + group's
   trades leave their share out for 90 minutes, so the macro doesn't conjure it again. `/wbr served` lists them,
   `/wbr served clear` forgets them.

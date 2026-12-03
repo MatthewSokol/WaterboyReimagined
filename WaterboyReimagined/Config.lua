@@ -291,7 +291,7 @@ local function ChoiceDropDown(name, parent, width, choices, cur, set)
 end
 
 
-local MAGES_BOX = 80 -- height of the General tab's mage list (about five mages) before it scrolls
+local MAGES_BOX = 40 -- height of the General tab's mage list (about three mages) before it scrolls
 
 local function BuildGeneralPage()
     local page = CreateFrame("Frame", nil, frame)
@@ -348,16 +348,21 @@ local function BuildGeneralPage()
         "Show the Waterboy button around the minimap (same as /wbr minimap). Drag it to move it.",
         function() return ns.MinimapButtonShown() end, function(v) ns.SetMinimapButtonShown(v) end)
 
-    Label(page, "This character"):SetPoint("TOPLEFT", 14, -202)
+    Check(-194, "Trim extras on macro press",
+        "Once your loadout is complete, each Waterboy macro press deletes one stack of water or food beyond it "
+            .. "(never a mana gem). The Trim button on the Loadouts tab, its macro and /wbr trim work anyway.",
+        function() return ns.TrimOnPress() end, function(v) ns.SetTrimOnPress(v) end)
+
+    Label(page, "This character"):SetPoint("TOPLEFT", 14, -248)
     page.me = Label(page, "", "GameFontHighlightSmall")
-    page.me:SetPoint("TOPLEFT", 18, -220)
+    page.me:SetPoint("TOPLEFT", 18, -266)
     page.me:SetWidth(490)
     page.me:SetJustifyH("LEFT")
 
     -- the account's mages scroll in a fixed box, so a long list never runs into Commands below
-    Label(page, "Mages on this account"):SetPoint("TOPLEFT", 14, -248)
+    Label(page, "Mages on this account"):SetPoint("TOPLEFT", 14, -290)
     local scroll = CreateFrame("ScrollFrame", "WaterboyReimaginedMagesScroll", page, "UIPanelScrollFrameTemplate")
-    scroll:SetPoint("TOPLEFT", 18, -266)
+    scroll:SetPoint("TOPLEFT", 18, -308)
     scroll:SetSize(466, MAGES_BOX)
     local child = CreateFrame("Frame", nil, scroll)
     child:SetSize(466, MAGES_BOX)
@@ -574,6 +579,37 @@ local function BuildLoadoutsPage()
     end)
     more:SetScript("OnLeave", GameTooltip_Hide)
     page.more = more
+    -- delete one extra stack of water or food (same as the Trim macro, its keybinding and /wbr trim)
+    local trim = CreateFrame("Button", nil, page, "UIPanelButtonTemplate")
+    trim:SetSize(80, 22)
+    trim:SetPoint("RIGHT", more, "LEFT", -6, 0)
+    trim:SetText("Trim")
+    trim:SetScript("OnClick", function() ns.TrimOne(false); Refresh() end)
+    trim:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText("Trim extras")
+        GameTooltip:AddLine("Delete one stack of conjured water or food beyond this loadout, or of a rank it doesn't "
+            .. "use. Never a mana gem, never below what the loadout keeps. Same as /wbr trim; /wbr trim macro makes "
+            .. "a macro for it, and Key Bindings > AddOns has a key for it.", 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    trim:SetScript("OnLeave", GameTooltip_Hide)
+    page.trim = trim
+    -- the Waterboy Trim macro on the cursor (same as /wbr trim macro)
+    local trimMacro = CreateFrame("Button", nil, page, "UIPanelButtonTemplate")
+    trimMacro:SetSize(96, 22)
+    trimMacro:SetPoint("RIGHT", trim, "LEFT", -6, 0)
+    trimMacro:SetText("Trim macro")
+    trimMacro:SetScript("OnClick", function() ns.MakeTrimMacro() end)
+    trimMacro:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText("Trim macro")
+        GameTooltip:AddLine("Put the \"Waterboy Trim\" macro on your cursor: drop it on a bar, and each press deletes one "
+            .. "extra stack of water or food, like the Trim button (same as /wbr trim macro).", 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    trimMacro:SetScript("OnLeave", GameTooltip_Hide)
+    page.trimMacro = trimMacro
     page.status = Label(page, "", "GameFontHighlightSmall")
     page.status:SetPoint("TOPLEFT", 18, -244)
     page.status:SetWidth(490)
