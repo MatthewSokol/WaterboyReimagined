@@ -131,7 +131,8 @@ The same casts work without the panel: bind them under Key Bindings > AddOns > W
 **Trimming extras:** to get rid of conjured water or food you no longer need, delete one stack per press:
 
 - the **Trim** button on the Loadouts tab, or `/wbr trim`;
-- the **Waterboy Trim** macro (`/wbr trim macro` puts it on your cursor; it runs `/click WaterboyReimaginedTrim`), or
+- the **Waterboy Trim** macro (the **Trim macro** button on the Loadouts tab or `/wbr trim macro` puts it on your
+  cursor; it runs `/click WaterboyReimaginedTrim`), or
   its key under Key Bindings > AddOns;
 - or the Waterboy macro itself, with **Trim extras on macro press** on (General tab, `/wbr trim on`): once the
   loadout is complete, each press trims instead of saying so.
