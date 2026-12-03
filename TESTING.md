@@ -324,7 +324,7 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
       stack and chat says what; again until it says nothing's beyond the loadout `[auto validated · journal: trim]`
 - [ ] 2.2.47.2 `[release]` **Trim extras on macro press** on (General tab): with the loadout complete and extra water,
       a Waterboy macro press deletes a stack instead of saying Loadout complete
-- [ ] 2.2.47.3 `[backlog]` `/wbr trim macro`: the **Waterboy Trim** macro, one stack per press; Key Bindings > AddOns
+- [ ] 2.2.47.3 `[backlog]` **Trim macro** (Loadouts tab) or `/wbr trim macro`: the **Waterboy Trim** macro, one stack per press; Key Bindings > AddOns
       lists Trim, one stack per key press
 - [ ] 2.2.47.4 `[backlog]` A mana gem and the loadout's own stacks are never deleted; nothing goes with a trade open
 
