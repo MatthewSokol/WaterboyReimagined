@@ -231,11 +231,12 @@ character and the mages on this account), **Trades** (below), **Loadouts** (see 
 
 The **Ledger** tab of `/wbr` (or `/wbr ledger` in chat) keeps track of your water business:
 
-- **At the top:** this session (since you logged in), today and the last 7 days side by side: trades, water and
-  food given, and tips for water, for ports and other.
-- **Below, newest first:** every trade you gave water or food in (who, how much, and any tip), every tip, and
-  each time your group goal moved: up when someone joins (with **+ group's trades**), down when they leave or
-  you serve them. With chat logging at Basic, chat says so too ("Group goal +2 water, +1 food stacks: ... joined").
+- **Line items,** one row each, oldest at the top and newest at the bottom (the mouse wheel scrolls): every trade
+  you gave water or food in (who, water and food given, and any tip), every tip, and each time your group goal
+  moved: up when someone joins (with **+ group's trades**), down when they leave or you serve them, in stacks
+  ("+2 st"). With chat logging at Basic, chat says so too ("Group goal +2 water, +1 food stacks: ... joined").
+- **Totals,** under the rows: water and food given and water, port and other tips, for this session (since you
+  logged in), today and the last 7 days.
 
 A tip is gold someone put in a trade with you. Gold with your water or food is a **water tip**. Gold with nothing
 conjured is a **port tip** when you cast a Portal in the 10 minutes before it or the 2 minutes after (people often
