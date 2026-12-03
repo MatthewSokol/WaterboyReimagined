@@ -83,6 +83,7 @@ GetCVarBool = function() return false end
 CursorHasItem = function() return false end
 GetCursorInfo = function() return nil end
 ClearCursor = function() end
+DeleteCursorItem = function() end
 ClickTradeButton = function() end
 GetTradePlayerItemInfo = function() return nil end
 GetCursorPosition = function() return 0, 0 end
