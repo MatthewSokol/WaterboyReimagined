@@ -665,6 +665,7 @@ local HELP = {
     "/wbr debug - verbose chat logging on or off",
     "/wbr profiles - the profiles (Max level, Levelling and your own) and the one this character uses",
     "/wbr profile <name> | auto - the profile this character builds on",
+    "/wbr served [clear] - who got their trade lately (left out of group loadouts for 90 minutes), or forget them",
     "/wbr help (or ?) - this list",
 }
 
@@ -731,6 +732,8 @@ local function Slash(input)
         else Print("Chat logging levels: off, basic, verbose.") end
     elseif cmd == "debug" then -- Verbose on, then back to the level before
         ToggleVerbose()
+    elseif cmd == "served" and ns.ServedSlash then
+        ns.ServedSlash(args)
     elseif (cmd == "profiles" or cmd == "profile") and ns.ProfilesSlash then
         ns.ProfilesSlash(cmd, args)
     elseif cmd == "help" or cmd == "?" then

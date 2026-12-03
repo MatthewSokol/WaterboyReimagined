@@ -24,6 +24,7 @@
 WaterboyReimagined.lua
 Journal.lua
 Conjure.lua
+Served.lua
 Profiles.lua
 Config.lua
 TradePopup.lua
