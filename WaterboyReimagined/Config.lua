@@ -20,8 +20,8 @@ local GetIcon = (C_Item and C_Item.GetItemIconByID) or GetItemIcon
 local SLOT_SIZE = 37
 local MAX_PLAYERS = 5
 
-local PAGES = { "general", "trades", "loadouts", "profiles" }
-local PAGE_NAMES = { general = "General", trades = "Trades", loadouts = "Loadouts", profiles = "Profiles" }
+local PAGES = { "general", "trades", "loadouts", "profiles", "ledger" }
+local PAGE_NAMES = { general = "General", trades = "Trades", loadouts = "Loadouts", profiles = "Profiles", ledger = "Ledger" }
 
 local frame
 -- playerOffset: how far the Players list is scrolled (rows hidden above the first visible one)
@@ -1193,6 +1193,7 @@ local function Build()
     BuildGeneralPage()
     BuildLoadoutsPage()
     BuildProfilesPage()
+    frame.ledger = ns.BuildLedgerPage(frame) -- LedgerTab.lua
 
     -- tabs hanging off the bottom edge, like the character window's. Falls back to plain buttons if this
     -- client lacks the tab template.
@@ -1356,7 +1357,7 @@ function Refresh()
         -- for Cancel on the Profiles tab (no-op while it's the same profile)
         if ns.RememberProfile then ns.RememberProfile(state.profile) end
     end
-    local hasProfile = state.page ~= "general"
+    local hasProfile = state.page ~= "general" and state.page ~= "ledger"
     frame.profileLabel:SetShown(hasProfile)
     frame.profileDD:SetShown(hasProfile)
     UIDropDownMenu_SetText(frame.profileDD, ProfileLabel(state.profile))
@@ -1364,10 +1365,12 @@ function Refresh()
     frame.trades:SetShown(state.page == "trades")
     frame.loadouts:SetShown(state.page == "loadouts")
     frame.profiles:SetShown(state.page == "profiles")
+    frame.ledger:SetShown(state.page == "ledger")
     RefreshTabs()
     if state.page == "general" then RefreshGeneralPage()
     elseif state.page == "trades" then RefreshTradesPage()
     elseif state.page == "profiles" then RefreshProfilesPage()
+    elseif state.page == "ledger" then ns.RefreshLedgerPage(frame.ledger)
     else RefreshLoadoutsPage() end
 end
 
@@ -1387,6 +1390,14 @@ function ns.OpenConfig(field, key)
 end
 
 -- Open the Profiles tab on profile `key` (nil = this character).
+-- Open the Ledger tab (LedgerTab.lua).
+function ns.OpenLedger()
+    if not frame then Build() end
+    state.page = "ledger"
+    frame:Show()
+    Refresh()
+end
+
 function ns.OpenProfiles(key)
     if not ns.ProfilesOn() then return end
     if not frame then Build() end
