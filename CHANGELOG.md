@@ -4,6 +4,12 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ## [Unreleased]
 
+### Added
+
+- **Served players:** once a trade gave someone your water or food, the party and raid loadouts' + group's
+  trades leave their share out for 90 minutes, so the macro doesn't conjure it again. `/wbr served` lists them,
+  `/wbr served clear` forgets them.
+
 ## [1.1.0] - 2026-11-30
 
 **Beta:** the upgrade from 1.0.0, trades and the conjure macro are tested; the rest of what's new isn't fully
