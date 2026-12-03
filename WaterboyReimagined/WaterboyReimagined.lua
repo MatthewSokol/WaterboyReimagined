@@ -666,6 +666,7 @@ local HELP = {
     "/wbr profiles - the profiles (Max level, Levelling and your own) and the one this character uses",
     "/wbr profile <name> | auto - the profile this character builds on",
     "/wbr trim - delete one extra stack of water or food; /wbr trim on | off - trim on macro presses once the loadout is complete (now: %s); /wbr trim macro - a Trim macro",
+    "/wbr ledger - water and food given and tips (water, ports) for this session, today and the last 7 days",
     "/wbr served [clear] - who got their trade lately (left out of group loadouts for 90 minutes), or forget them",
     "/wbr help (or ?) - this list",
 }
@@ -734,6 +735,8 @@ local function Slash(input)
         else Print("Chat logging levels: off, basic, verbose.") end
     elseif cmd == "debug" then -- Verbose on, then back to the level before
         ToggleVerbose()
+    elseif cmd == "ledger" and ns.LedgerSlash then
+        ns.LedgerSlash(args)
     elseif cmd == "trim" and ns.TrimSlash then
         ns.TrimSlash(args)
     elseif cmd == "served" and ns.ServedSlash then
