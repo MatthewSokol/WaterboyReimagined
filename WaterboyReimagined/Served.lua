@@ -9,7 +9,6 @@ local ADDON_NAME, ns = ...
 local SERVED_FOR = 90 * 60 -- seconds
 ns.SERVED_FOR = SERVED_FOR
 local TRADE_SLOTS = 6
-local pending -- { name, items } once both sides have accepted, until the trade completes
 
 local function Now() return (time and time()) or 0 end
 
@@ -77,35 +76,83 @@ function ns.ServedSlash(args)
         .. ". /wbr served clear forgets them.")
 end
 
+-- Conjured water and food (not gems) in the bags, locked or not (items in the trade window stay in the bags,
+-- locked, until the trade completes).
+local function BagConjured()
+    local n = 0
+    for bag = 0, NUM_BAG_SLOTS or 4 do
+        for slot = 1, C_Container.GetContainerNumSlots(bag) do
+            local info = C_Container.GetContainerItemInfo(bag, slot)
+            local item = info and ns.ITEMS[info.itemID]
+            if item and item.kind ~= "gem" then n = n + (info.stackCount or 1) end
+        end
+    end
+    return n
+end
+
+-- What the open trade gives and gets right now, with your bags and money to compare with afterwards.
+local function Note()
+    local name = ns.UnitFullName("NPC")
+    if not name then return nil end
+    local _, class = UnitClass("NPC")
+    local water, food = ConjuredInTrade()
+    local money = (GetTargetTradeMoney and tonumber(GetTargetTradeMoney())) or 0
+    return { name = name, class = class, water = water, food = food, money = money,
+        bag = BagConjured(), gold = (GetMoney and GetMoney()) or 0 }
+end
+
+local function Worth(t) return t and (t.water + t.food > 0 or t.money > 0) end
+
+local function Complete(t, how)
+    if not Worth(t) or t.done then return end
+    t.done = true
+    ns.Log("verbose", string.format("Trade with %s complete (%s).", t.name, how))
+    if t.water + t.food > 0 then
+        -- the ledger first: it notes the group goal going down while they still count
+        if ns.LedgerTrade then ns.LedgerTrade(t) end
+        ns.MarkServed(t.name)
+        ns.Journal("served", true, (t.water + t.food) .. " items, " .. how)
+        ns.Log("basic", string.format("%s is served: left out of your group loadouts for %d minutes.",
+            t.name, SERVED_FOR / 60))
+    elseif ns.LedgerTrade then
+        ns.LedgerTrade(t) -- a tip with nothing conjured given (a port, say)
+    end
+end
+
+-- After the window closes: did the conjured items leave your bags, or the tip arrive? Then it completed
+-- (a cancelled trade leaves both as they were). The fallback for a client without the "Trade complete." line.
+local function CheckClosed(t)
+    if not Worth(t) or t.done then return end
+    local gave = t.water + t.food
+    local itemsGone = gave == 0 or BagConjured() <= t.bag - gave
+    local tipIn = t.money == 0 or (GetMoney and GetMoney() >= t.gold + t.money)
+    if itemsGone and tipIn and (gave > 0 or GetMoney) then Complete(t, "bags") end
+end
+
+-- `latest`: the trade as last seen. `accepted`: as last seen while either side had accepted (any change
+-- clears both accepts, so that's what completes; the window may be emptied before the completion news).
+local latest, accepted
 local f = CreateFrame("Frame")
 f:SetScript("OnEvent", function(_, event, a, b)
     if event == "TRADE_SHOW" then
-        pending = nil
+        latest, accepted = Note(), nil
+    elseif event == "TRADE_PLAYER_ITEM_CHANGED" or event == "TRADE_TARGET_ITEM_CHANGED"
+        or event == "TRADE_MONEY_CHANGED" then
+        latest = Note() or latest
     elseif event == "TRADE_ACCEPT_UPDATE" then
-        if a == 1 and b == 1 then -- both sides accepted: note what you give and get, in case it completes
-            local name = ns.UnitFullName("NPC")
-            local _, class = UnitClass("NPC")
-            local water, food = ConjuredInTrade()
-            local money = (GetTargetTradeMoney and tonumber(GetTargetTradeMoney())) or 0
-            pending = (name and (water + food > 0 or money > 0))
-                and { name = name, class = class, water = water, food = food, money = money } or nil
-        end
+        local t = Note()
+        if t then latest = t end
+        if (a == 1 or b == 1) and Worth(t) then accepted = t end
     elseif event == "UI_INFO_MESSAGE" then
         local msg = type(b) == "string" and b or a -- (type, message) on newer clients, (message) on older
-        if pending and msg == (rawget(_G, "ERR_TRADE_COMPLETE") or "Trade complete.") then
-            local p = pending
-            pending = nil
-            if p.water + p.food > 0 then
-                -- the ledger first: it notes the group goal going down while they still count
-                if ns.LedgerTrade then ns.LedgerTrade(p) end
-                ns.MarkServed(p.name)
-                ns.Journal("served", true, (p.water + p.food) .. " items")
-                ns.Log("basic", string.format("%s is served: left out of your group loadouts for %d minutes.",
-                    p.name, SERVED_FOR / 60))
-            elseif ns.LedgerTrade then
-                ns.LedgerTrade(p) -- a tip with nothing conjured given (a port, say)
-            end
+        local complete = rawget(_G, "ERR_TRADE_COMPLETE") or "Trade complete."
+        if type(msg) == "string" and (msg == complete or msg:find("Trade complete", 1, true)) then
+            Complete(accepted or latest, "message")
         end
+    elseif event == "TRADE_CLOSED" then
+        local t = accepted or latest
+        if Worth(t) and not t.done then C_Timer.After(1, function() CheckClosed(t) end) end
     end
 end)
-ns.RegisterEvents(f, { "TRADE_SHOW", "TRADE_ACCEPT_UPDATE", "UI_INFO_MESSAGE" })
+ns.RegisterEvents(f, { "TRADE_SHOW", "TRADE_PLAYER_ITEM_CHANGED", "TRADE_TARGET_ITEM_CHANGED", "TRADE_MONEY_CHANGED",
+    "TRADE_ACCEPT_UPDATE", "UI_INFO_MESSAGE", "TRADE_CLOSED" })
