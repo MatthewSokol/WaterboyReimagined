@@ -5,7 +5,7 @@ happens: each change gets its own group under 2.2 when the work starts, so you c
 release when it gets too long. Claude keeps it on the Waterboy Release Checklist page, where you tick rows and
 note problems. Every in-game action here is a click or key press of yours: nothing is automated.
 
-**Waiting since 1.0.0:** 19 changes, 58 rows (the page counts them for you).
+**Waiting since 1.0.0:** 20 changes, 60 rows (the page counts them for you).
 
 **Build under test:** `<commit>` (`<git describe>`), stamped `<date>`. A fix restamps it: untick stage 1, the
 smoke rows and every row the fix touches, and start again from stage 1.
@@ -305,6 +305,15 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 
 - [ ] 2.2.19.1 `[backlog]` General tab with more mages than fit (about five): the list scrolls with the mouse wheel and its
       scroll bar, and nothing overlaps Commands; with only a few mages there's no scroll bar
+
+</details>
+
+<details open>
+<summary><b>2.2.46 Served players drop out of group loadouts (#46)</b> · open PR</summary>
+
+- [ ] 2.2.46.1 `[release]` In a party with **+ group's trades**: trade someone their water or food; the macro's tooltip (or
+      `/wbr loadout`) then says 1 already served and the party target drops by their share `[auto validated · journal: served]`
+- [ ] 2.2.46.2 `[backlog]` `/wbr served` lists them with the minutes left; `/wbr served clear` counts them again
 
 </details>
 

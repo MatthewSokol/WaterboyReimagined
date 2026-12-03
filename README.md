@@ -73,7 +73,9 @@ The **Loadouts** tab of `/wbr` sets how many **stacks** to keep in your bags, pe
 
 Columns are the highest and 2nd highest rank of water and food the mage knows, and the highest and 2nd highest
 mana gem (**Gem** and **Gem -1**: 0 or 1, since you can only carry one of each). **+ group's trades** adds what
-everyone in the group would get in a trade (their class or player setting) on top of the row's stacks.
+everyone in the group would get in a trade (their class or player setting) on top of the row's stacks. Once
+someone's trade with you completes and gave them water or food, they're **served**: their share drops out for 90
+minutes, so the macro doesn't make it twice (`/wbr served` lists them, `/wbr served clear` forgets them).
 
 **Order:** each row's **Order** dropdown picks what the macro makes next:
 
@@ -203,6 +205,7 @@ character and the mages on this account), **Trades** (below), **Loadouts** (see 
 | `/wbr minimap` | show or hide the minimap button |
 | `/wbr log off\|basic\|verbose` | chat logging: **off** shows only warnings and replies to your commands; **basic** adds what each trade got and what the macro casts and makes; **verbose** adds debugging detail. `/wbr log` says the current level |
 | `/wbr debug` | verbose chat logging on or off |
+| `/wbr served` / `clear` | who got their trade lately (left out of group loadouts for 90 minutes), or forget them |
 | `/wbr help` (or `?`) | lists the commands |
 | `/wbr profiles` | the profiles (Max level, Levelling and your own) and the one this character uses |
 | `/wbr profile <name>` / `auto` | the profile this character builds on |
