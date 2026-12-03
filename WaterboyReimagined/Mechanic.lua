@@ -76,6 +76,8 @@ local TESTS = {
                 ["WaterboyReimagined.lua"] = ns.DB ~= nil, ["Conjure.lua"] = ns.MakeMacro ~= nil,
                 ["Config.lua"] = ns.ToggleConfig ~= nil, ["TradePopup.lua"] = ns.ShowTradePopup ~= nil,
                 ["Journal.lua"] = ns.Journal ~= nil, ["Profiles.lua"] = ns.ProfilesSlash ~= nil,
+                ["Served.lua"] = ns.ServedSlash ~= nil, ["Trim.lua"] = ns.TrimSlash ~= nil,
+                ["Ledger.lua"] = ns.LedgerSlash ~= nil, ["LedgerTab.lua"] = ns.BuildLedgerPage ~= nil,
             }
             for file, ok in pairs(parts) do Detail(d, file, ok and "loaded" or "didn't finish loading", ok and "pass" or "fail") end
             local slash = SlashCmdList.WATERBOYREIMAGINED ~= nil and SLASH_WATERBOYREIMAGINED1 == "/wbr"
