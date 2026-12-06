@@ -97,7 +97,8 @@ local function Note()
     local _, class = UnitClass("NPC")
     local water, food = ConjuredInTrade()
     local money = (GetTargetTradeMoney and tonumber(GetTargetTradeMoney())) or 0
-    return { name = name, class = class, water = water, food = food, money = money,
+    local cat = ns.TradeCategory and ns.TradeCategory("NPC") -- while the trade partner is still known
+    return { name = name, class = class, cat = cat, water = water, food = food, money = money,
         bag = BagConjured(), gold = (GetMoney and GetMoney()) or 0 }
 end
 
