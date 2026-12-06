@@ -228,14 +228,21 @@ character and the mages on this account), **Trades** (below), **Loadouts** (see 
 
 ## Ledger
 
-The **Ledger** tab of `/wbr` (or `/wbr ledger` in chat) keeps track of your water business:
+The **Ledger** tab of `/wbr` (or `/wbr ledger` in chat) keeps track of your water business: half fun
+accounting, half finding the generous people and the leeches.
 
-- **Line items,** one row each, oldest at the top and newest at the bottom (the mouse wheel scrolls): every trade
-  you gave water or food in (who, water and food given, and any tip), every tip, and each time your group goal
-  moved: up when someone joins (with **+ group's trades**), down when they leave or you serve them, in stacks
-  ("+2 st"). With chat logging at Basic, chat says so too ("Group goal +2 water, +1 food stacks: ... joined").
+- **Trades,** one row each, oldest at the top and newest at the bottom (the mouse wheel scrolls): when, where the
+  other player stood, who, the water and food you gave, and their tip (a red **no tip** when they gave nothing).
+- **Where they stood:** **Group** (your party of 4 or more: dungeon groups rarely tip), **Raid**, **Real ID**
+  friend, **Friend**, **Guild**, or **Others** (everyone else). The buttons along the top filter the rows and the
+  totals to one of them.
+- **By person:** one row per player with their trades, water, food and tips in all: the best tippers on top, and
+  at the bottom those who never tipped (a red **none**).
 - **Totals,** under the rows: water and food given and water, port and other tips, for this session (since you
   logged in), today and the last 7 days.
+
+With chat logging at Basic, chat tells you when your group goal moves (with **+ group's trades**: someone joins
+or leaves, or you serve them).
 
 A tip is gold someone put in a trade with you. Gold with your water or food is a **water tip**. Gold with nothing
 conjured is a **port tip** when you cast a Portal in the 10 minutes before it or the 2 minutes after (people often
