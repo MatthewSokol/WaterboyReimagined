@@ -55,6 +55,7 @@ if (!fs.existsSync(path.join(__dirname, "node_modules", "fengari"))) {
     ["upgrade from 1.0.0", path.join("tools", "fixtures", "sv-1.0.0.lua"), "smoke-upgrade.lua"],
     ["profiles", "", "smoke-profiles.lua"],
     ["profiles with Mechanic", path.join("tools", "stub-mechanic.lua"), "smoke-profiles.lua"],
+    ["other addons' orders (API)", "", "smoke-api.lua"],
   ];
   for (const [name, pre, script] of runs) {
     const r = node([path.join("tools", "harness.js"), "WaterboyReimagined", pre, path.join("tools", script)]);
