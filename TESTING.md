@@ -346,6 +346,24 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 
 </details>
 
+<details open>
+<summary><b>2.2.49 Temporary orders from other addons (API)</b> · open PR</summary>
+
+- [ ] 2.2.49.1 `[beta]` On the mage, `/run print(WaterboyReimaginedAPI.AddTemporaryOrder("Grimbold", 2, 0, "Test"))`
+      prints `true` and "Grimbold: 2 stacks of water added for 15 minutes (from Test)"; `/wbr loadout` lists the
+      order and its water target is 2 stacks higher `[auto validated · journal: api-order]`
+- [ ] 2.2.49.2 `[beta]` Press the Waterboy macro: one conjure per press until the order's stacks are in the bags,
+      then Loadout complete; nothing is cast without a press
+- [ ] 2.2.49.3 `[release]` Trade a player you gave an order (by first name): exactly the ordered stacks go in, highest
+      rank first, and chat says `[order from ...]` `[auto validated · journal: trade-order]`; once the trade
+      completes chat says the order is filled and `/wbr loadout` drops it `[auto validated · journal: api-order-done]`
+- [ ] 2.2.49.4 `[backlog]` Bad arguments (`AddTemporaryOrder(nil, 2)`, `("Grimbold", 0, 0)`, `("Grimbold", -1)`)
+      print `false` with no Lua error; on a non-mage it prints `false`
+- [ ] 2.2.49.5 `[backlog]` An order nobody trades for leaves `/wbr loadout` after 15 minutes (chat says it ran out
+      at Basic)
+
+</details>
+
 ## 2.3 Core features (standing)
 
 <details open>

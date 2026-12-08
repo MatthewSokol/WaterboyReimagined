@@ -274,6 +274,38 @@ lists the profiles, then your characters, so you can edit either. The **Profiles
   goes back to how it was when last saved. Closing the window keeps your changes.
 - **Delete**, for profiles you made: it asks first, and mages that used it go back to Automatic.
 
+## For addon authors: temporary orders
+
+Another addon can tell Waterboy that a player is coming for water or food (Opportunist does when a customer
+agrees to buy):
+
+```lua
+if WaterboyReimaginedAPI then
+    local ok, accepted = pcall(WaterboyReimaginedAPI.AddTemporaryOrder, "Grimbold", 2, 0, "MyAddon")
+end
+```
+
+`WaterboyReimaginedAPI.AddTemporaryOrder(name, waterStacks, foodStacks, source)`
+
+- **name:** the player: `"First"`, `"First Last"` (Forever surnames) or `"First-Realm"`. Players match by first name.
+- **waterStacks, foodStacks:** whole stacks, 0 to 6 each (nil counts as 0); a trade window holds 6 in all, water
+  first. At least one must be above 0.
+- **source:** your addon's name, shown in chat and `/wbr loadout` (optional).
+- **Returns** `true` when the order is taken; `false` for bad arguments, on a non-mage, or before the saved
+  settings load. It never throws on bad arguments.
+
+What the order does:
+
+- The conjure macro aims for those stacks **on top of** the loadout (`/wbr loadout` lists each order). Orders from
+  different players add up; a second order for the same player replaces the first.
+- The next trade with that player gets exactly those stacks, highest rank first (then lower ranks), ahead of any
+  player or class setting.
+- It ends after a **completed trade** with that player, or after **15 minutes**. Orders aren't saved: `/reload`
+  clears them.
+- Chat says so once: `Grimbold: 2 stacks of water added for 15 minutes (from MyAddon)`.
+- Nothing is ever cast for you: conjuring stays one macro press per cast, as the game's rules require.
+  `WaterboyReimaginedAPI.version` is `1`.
+
 ## Coming soon
 
 Planned, in no particular order:
