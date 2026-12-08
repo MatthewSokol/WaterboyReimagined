@@ -347,7 +347,7 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 </details>
 
 <details open>
-<summary><b>2.2.49 Temporary orders from other addons (API)</b> · open PR</summary>
+<summary><b>2.2.49 Temporary orders from other addons (#50)</b> · open PR</summary>
 
 - [ ] 2.2.49.1 `[beta]` On the mage, `/run print(WaterboyReimaginedAPI.AddTemporaryOrder("Grimbold", 2, 0, "Test"))`
       prints `true` and "Grimbold: 2 stacks of water added for 15 minutes (from Test)"; `/wbr loadout` lists the
