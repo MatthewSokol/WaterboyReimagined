@@ -6,6 +6,10 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ### Added
 
+- **API for other addons:** `WaterboyReimaginedAPI.AddTemporaryOrder(name, waterStacks, foodStacks, source)` adds a
+  temporary order (Opportunist uses it when a customer agrees to buy water): the macro conjures those stacks on
+  top of your loadout and the next trade with that player gets exactly them, until that trade completes or 15
+  minutes pass. See the README's "For addon authors".
 - **Ledger:** a new tab (and `/wbr ledger`) with who you handed water and food, their tip, and where they stood
   (your group, raid, Real ID friend, friend, guild or others), filtered by that; a **By person** view with the
   best tippers on top and those who never tipped at the bottom; tips for water and for ports; and totals for this

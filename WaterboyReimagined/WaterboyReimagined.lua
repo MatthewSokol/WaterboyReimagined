@@ -5,6 +5,7 @@
 -- the next rank down is used, then higher ranks.
 --
 -- Who gets what (first match wins):
+--   0. a temporary order from another addon        (Orders.lua, WaterboyReimaginedAPI)
 --   1. this character's profile, player override   (e.g. Grimbold: 1 water, 1 food)
 --   2. default profile, player override
 --   3. this character's profile, class setting
@@ -466,6 +467,14 @@ local function Want(name, class)
     return { slots = {} }, "nothing set"
 end
 
+-- What a trade with this player gets: another addon's temporary order for them (Orders.lua) first, else Want.
+-- Only trades use it: group loadouts and the ledger count orders apart (Conjure.lua adds them once).
+local function TradeWant(name, class)
+    local order = ns.OrderFor and ns.OrderFor(name)
+    if order then return order.entry, "order from " .. order.source end
+    return Want(name, class)
+end
+
 -- "2x Highest water, 1x Conjured Sweet Roll"
 local function Describe(entry)
     if not entry or #entry.slots == 0 then return "nothing" end
@@ -563,7 +572,7 @@ local function TestTrade(who)
         want, src = Lookup("classes", class)
         src = (src or "nothing set") .. " profile"
     else
-        want, src = Want(who, "?")
+        want, src = TradeWant(who, "?")
     end
     local label = class and LOCALIZED_CLASS_NAMES_MALE and LOCALIZED_CLASS_NAMES_MALE[class] or who
     local msg = label .. " gets " .. Describe(want) .. " [" .. src .. "]"
@@ -604,11 +613,12 @@ local function OnTradeShow()
     local name = UnitFullName("NPC")
     local _, class = UnitClass("NPC")
     if not name or not class then Dbg("no trade partner info"); return end
-    local want, src = Want(name, class)
+    local want, src = TradeWant(name, class)
     if db.enabled then
         local placed, short = AddToTrade(want, string.format("%s (%s) [%s]", name, class:lower(), src))
         local info = string.format("%s, %d stacks, %d short", class:lower(), placed, short)
-        ns.Journal(src:find(", player ", 1, true) and "trade-override" or "trade-auto", true, info)
+        local step = src:find("^order ") and "trade-order" or src:find(", player ", 1, true) and "trade-override"
+        ns.Journal(step or "trade-auto", true, info)
     else
         Dbg("auto-fill off, showing the trade popup")
         ns.ShowTradePopup(name, class, want, src)
@@ -622,7 +632,7 @@ end
 ns.WATER, ns.FOOD, ns.GEMS, ns.ITEMS, ns.CLASSES, ns.TRADE_SLOTS = WATER, FOOD, GEMS, ITEMS, CLASSES, TRADE_SLOTS
 ns.PlayerName, ns.UnitFullName, ns.FindPlayerKey = PlayerName, UnitFullName, FindPlayerKey
 ns.Profile, ns.PlayerKey, ns.CopyEntry, ns.DefaultClassEntry = Profile, PlayerKey, CopyEntry, DefaultClassEntry
-ns.Describe, ns.Print, ns.Dbg, ns.Want, ns.SPELLS = Describe, Print, Dbg, Want, SPELLS
+ns.Describe, ns.Print, ns.Dbg, ns.Want, ns.TradeWant, ns.SPELLS = Describe, Print, Dbg, Want, TradeWant, SPELLS
 ns.Resolve, ns.SlotName, ns.ParseRelative, ns.TopRank = Resolve, SlotName, ParseRelative, TopRank
 ns.RELATIVE_COUNT, ns.NAMES, ns.AddToTrade = RELATIVE_COUNT, NAMES, AddToTrade
 function ns.DB() return db end
