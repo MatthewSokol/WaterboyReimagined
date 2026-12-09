@@ -38,11 +38,13 @@ jobs:
           [ -n "$id" ] || { echo "::error::The $tag GitHub release has no 'CurseForge file: <id>' line"; exit 1; }
           echo "TAG=$tag" >> "$GITHUB_ENV"
           echo "FILE_ID=$id" >> "$GITHUB_ENV"
+          # the release notes, known issues included, become the CurseForge changelog (without the file id line)
+          gh release view "$tag" --json body -q .body | grep -v "^CurseForge file:" > "$RUNNER_TEMP/changelog.md"
           echo "$tag is CurseForge file $id" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Switch the CurseForge file to Release
         env:
           CF_API_KEY: ${{ secrets.CF_API_KEY }}
-        run: node tools/cf-promote.js --file-id "$FILE_ID" --version "${TAG#v}" $([ "$DRY" = true ] && echo --dry-run)
+        run: node tools/cf-promote.js --file-id "$FILE_ID" --version "${TAG#v}" --changelog "$RUNNER_TEMP/changelog.md" $([ "$DRY" = true ] && echo --dry-run)
       - name: Mark the GitHub release as a full release
         if: ${{ !inputs.dry_run }}
         env:

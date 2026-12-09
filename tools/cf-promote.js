@@ -1,9 +1,9 @@
 // Promotes an uploaded CurseForge file to Release: the same file and version, no rebuild. Used by
 // .github/workflows/promote.yml:
-//   node tools/cf-promote.js --file-id <id> --version <X.Y.Z> [--dry-run]
+//   node tools/cf-promote.js --file-id <id> --version <X.Y.Z> [--changelog <md>] [--dry-run]
 // Env: CF_API_KEY (a GitHub secret). --dry-run only checks the token and uploads nothing.
 // It also renames the file to "Waterboy Reimagined X.Y.Z": a Beta upload is named "... (Beta)", and changing the
-// type alone keeps that name.
+// type alone keeps that name. --changelog replaces the file's changelog (the release notes, with known issues).
 // CurseForge's upload API: POST /api/projects/<project>/update-file with a multipart "metadata" field.
 const fs = require("fs"), path = require("path");
 const args = process.argv.slice(2);
@@ -12,8 +12,11 @@ const fail = (m) => { console.error("cf-promote: " + m); process.exit(1); };
 const fileId = Number(opt("--file-id")), dry = args.includes("--dry-run");
 const version = (opt("--version") || "").replace(/^v/, "");
 if (!Number.isInteger(fileId) || fileId <= 0 || !/^\d+\.\d+\.\d+$/.test(version))
-  fail("usage: node tools/cf-promote.js --file-id <id> --version <X.Y.Z> [--dry-run]");
+  fail("usage: node tools/cf-promote.js --file-id <id> --version <X.Y.Z> [--changelog <md>] [--dry-run]");
 const displayName = `Waterboy Reimagined ${version}`;
+const changelogFile = opt("--changelog");
+if (changelogFile && !fs.existsSync(changelogFile)) fail(`no changelog file ${changelogFile}`);
+const changelog = changelogFile && fs.readFileSync(changelogFile, "utf8").trim();
 const toc = fs.readFileSync(path.join(__dirname, "..", "WaterboyReimagined", "WaterboyReimagined.toc"), "utf8");
 const project = (toc.match(/^## X-Curse-Project-ID:\s*(\d+)/m) || [])[1];
 if (!project) fail("the TOC has no ## X-Curse-Project-ID");
@@ -25,9 +28,12 @@ const API = "https://wow.curseforge.com/api", headers = { "X-Api-Token": token }
   const r = await fetch(API + "/game/version-types", { headers });
   if (!r.ok) fail(`the token doesn't work: ${r.status} ${(await r.text()).slice(0, 300)}`);
   console.log(`Project ${project}, CurseForge file ${fileId}: token OK. Release name: ${displayName}`);
+  if (changelog) console.log(`New changelog (${changelog.length} characters):
+${changelog}`);
   if (dry) { console.log("Dry run: nothing changed."); return; }
   const form = new FormData();
-  form.append("metadata", JSON.stringify({ fileID: fileId, releaseType: "release", displayName }));
+  form.append("metadata", JSON.stringify({ fileID: fileId, releaseType: "release", displayName,
+    ...(changelog ? { changelog, changelogType: "markdown" } : {}) }));
   const u = await fetch(`${API}/projects/${project}/update-file`, { method: "POST", headers, body: form });
   const body = await u.text();
   if (!u.ok) fail(`update-file: ${u.status} ${body.slice(0, 500)}`);
