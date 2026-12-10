@@ -4,6 +4,8 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-10
+
 **Beta:** trimming extras and the macro are tested in game; the Ledger tab, served players and the group goal
 going down are new and not yet confirmed in game. Please report anything odd on the CurseForge page.
 
