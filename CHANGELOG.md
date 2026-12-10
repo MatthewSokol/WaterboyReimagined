@@ -4,6 +4,9 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ## [Unreleased]
 
+**Beta:** trimming extras and the macro are tested in game; the Ledger tab, served players and the group goal
+going down are new and not yet confirmed in game. Please report anything odd on the CurseForge page.
+
 ### Added
 
 - **Ledger:** a new tab (and `/wbr ledger`) with who you handed water and food, their tip, and where they stood
