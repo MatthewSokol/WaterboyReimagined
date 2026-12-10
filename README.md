@@ -291,6 +291,40 @@ Planned, in no particular order:
 - **Your requests (maybe):** ideas are welcome as
   [GitHub issues](https://github.com/MatthewSokol/WaterboyReimagined/issues). No promises.
 
+<!-- feature-status:start -->
+## Feature status
+
+### Released
+
+- **Profiles:** named profiles like Bartender's. **Max level** is your Default profile, **Levelling** gives one stack per class and keeps 2 water, 1 food and your top gem for yourself, and you can make your own. Each mage uses one (Automatic: Levelling below 60), with its own changes on top. A new **Profiles** tab has **Reset to** (a profile, or the same setup as another character) and **Save**, **Save as...** and **Cancel**. Upgrading from 1.0.0, Levelling starts as a copy of your Default, so no mage's trades change until you reset it.
+- **Test a trade:** a **Test** button on the Trades tab says what a trade with the selected class or player gets, and whether your bags have it right now; `/wbr test` says the same.
+- **Leave a slot out:** Shift-click a slot or click its **x** to leave it out of the trade (right-click still works).
+- **Make extra, two more ways:** a **Make extra** button on the Loadouts tab and `/wbr extra` switch on making extra rounds right away, without the three extra presses.
+- **Conjure now without the panel:** keybindings for each Conjure now button, and `/click WaterboyReimaginedManual1` to `8` in your own macros.
+- **Conjure next keybinding:** Key Bindings > AddOns > Waterboy Reimagined > Conjure next does what a macro press does, so you can conjure without the macro.
+- **Conjure order:** each loadout row's Order dropdown picks what the macro conjures next. **By ratio** (the new default) keeps your bags at the loadout's mix, counting what's in them, so 2 water to 1 food stays 2:1 at any level. **By category** is the old order: all the water, then the food. **By character** (party and raid, with + group's trades) makes your own stacks first, then the healers', then the tanks', then everyone else's.
+- **Mana gems:** loadouts keep your top two mana gems (Gem and Gem -1 columns, 0 or 1 each), conjured before the water and food by default or after them (the Mana gems dropdown). Conjure now has a button for every gem rank.
+- **Trades:** when someone opens a trade with your mage, it puts in the stacks of water and food their class wants, or their own player setting (e.g. a friend who only wants 1 water and 1 food).
+- **Per-mage settings:** a Default profile, plus one per mage on the account that overrides it setting by setting.
+- **Relative ranks:** settings can say "highest water" or "2nd highest", so one default works for mages of any level.
+- **Config window (`/wbr`, `/wb`):** General, Trades and Loadouts tabs. Trades are set up by dragging water and food onto a fake trade window.
+- **Trade panel:** with auto-fill off, a panel next to the trade window shows what the player would get, with Add to trade.
+- **Loadouts and macro:** how many stacks to keep for solo, party and raid (optionally plus the group's trades). The Waterboy macro restacks, then conjures one missing item per press. It says what it's casting, then reports your stacks once the cast finishes. Three presses after the loadout is complete ask whether to keep going: temporarily (until a minute without conjuring, with a countdown bar on screen), or by opening the Loadouts tab to change the loadout for good.
+- **The macro on your bar:** your pick of icon (Loadouts tab: the glowing drop, an arcane water cooler, water buckets, or the next conjure's own spell icon), faded like the next conjure's spell when you can't cast it (out of mana, say); its tooltip shows the next press and your stacks. In combat it says each press repeats the last cast until combat ends, and with no bag space it says so instead of casting.
+- **Conjure now:** buttons beside the config window for your highest and 2nd highest water and food, one cast per click. Ranks you haven't learned yet are greyed out.
+- **Minimap button:** left-click opens the window, right-click the Loadouts tab, hover for your loadout; drag it around the minimap, or hide it (General tab, `/wbr minimap`).
+- **WoW Forever names:** mages and players go by their full name (first name and surname), and mages show their ruleset and faction instead of the realm's long name.
+
+### In Beta
+
+In the Beta version. To get Betas in the CurseForge app, right-click the addon and set its release type to Beta.
+
+- **Ledger:** a new tab (and `/wbr ledger`) with who you handed water and food, their tip, and where they stood (your group, raid, Real ID friend, friend, guild or others), filtered by that; a **By person** view with the best tippers on top and those who never tipped at the bottom; tips for water and for ports; and totals for this session, today and the last 7 days. Chat says when the group goal moves (Basic).
+- **Trim extras:** delete one stack of conjured water or food beyond your loadout per press: the **Trim** button (Loadouts tab), `/wbr trim`, a **Waterboy Trim** macro (the **Trim macro** button) and its keybinding, or the Waterboy macro itself with **Trim extras on macro press** on (General tab). Never below the loadout, never a mana gem.
+- **Served players:** once a trade gave someone your water or food, the party and raid loadouts' + group's trades leave their share out for 90 minutes, so the macro doesn't conjure it again. `/wbr served` lists them, `/wbr served clear` forgets them.
+
+<!-- feature-status:end -->
+
 ## Support
 
 Bugs and ideas: [GitHub issues](https://github.com/MatthewSokol/WaterboyReimagined/issues) or the comments on
