@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Waterboy Reimagined (Mage Water & Food)
 ## Notes: Fills the trade window with the water and food each class or friend wants, and conjures your mage's loadout one macro press at a time.
-## Author: MatthewSokol
+## Author: ViperXpyro
 ## Version: @project-version@
 ## X-License: MIT
 ## X-Website: https://www.curseforge.com/wow/addons/waterboy-reimagined
