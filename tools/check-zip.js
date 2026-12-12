@@ -26,6 +26,7 @@ try {
   const version = (toc.match(/^## Version:\s*(.+)$/m) || [])[1]?.trim();
   if (!version || version.includes("@project-version@")) problems.push("the .toc's version wasn't filled in: " + version);
   else if (want && version.replace(/^v/, "") !== want) problems.push(`.toc version ${version}, expected ${want}`);
+  if (/do-not-package|DemoShots/.test(toc)) problems.push(".toc still has the dev-only #@do-not-package@ block (DemoShots.lua)");
   const listed = toc.split(/\r?\n/).filter((l) => l.trim() && !l.startsWith("#")).map((l) => l.trim());
   for (const f of listed) if (!fs.existsSync(path.join(addon, f))) problems.push("missing " + f);
   if (!fs.existsSync(path.join(addon, "LICENSE"))) problems.push("missing LICENSE");
@@ -34,6 +35,7 @@ try {
     e.isDirectory() ? walk(path.join(d, e.name), rel + e.name + "/") : all.push(rel + e.name));
   walk(addon, "");
   const dev = all.filter((f) => /^(tools|docs|dist|\.devroutine)\//.test(f) || /\.(ps1|md|js|json)$/i.test(f) || /^\./.test(f));
+  if (all.some((f) => /(^|\/)DemoShots\.lua$/.test(f))) problems.push("dev-only DemoShots.lua is in the zip");
   if (dev.length) problems.push("dev files: " + dev.join(", "));
   console.log(`${zip}: ${all.length} files, version ${version}`);
 } catch (e) {

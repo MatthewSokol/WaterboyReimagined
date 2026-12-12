@@ -32,4 +32,9 @@ Profiles.lua
 LedgerTab.lua
 Config.lua
 TradePopup.lua
+Demo.lua
+WhatsNew.lua
+#@do-not-package@
+DemoShots.lua
+#@end-do-not-package@
 Mechanic.lua

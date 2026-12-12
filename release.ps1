@@ -45,7 +45,9 @@ $notesPath = Join-Path $dist "WaterboyReimagined-$version-changelog.md"
 $zipPath = Join-Path $dist "WaterboyReimagined-$version.zip"
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 
-$files = @(Get-ChildItem $src -Recurse -File | ForEach-Object {
+# DemoShots.lua (the tour's screenshot mode) is dev-only: left out, and its #@do-not-package@ block in the .toc
+# is stripped below.
+$files = @(Get-ChildItem $src -Recurse -File | Where-Object { $_.Name -ne "DemoShots.lua" } | ForEach-Object {
     @{ Path = $_.FullName; Entry = "WaterboyReimagined/" + $_.FullName.Substring($src.Length + 1).Replace('\', '/') }
 })
 $files += @{ Path = (Join-Path $root "LICENSE"); Entry = "WaterboyReimagined/LICENSE" }
@@ -60,7 +62,9 @@ try {
         $in = [System.IO.File]::OpenRead($f.Path)
         try {
             if ($f.Path -like '*.toc') {
-                $bytes = [Text.Encoding]::UTF8.GetBytes([IO.File]::ReadAllText($f.Path).Replace('@project-version@', $tocVersion))
+                $toc = [IO.File]::ReadAllText($f.Path).Replace('@project-version@', $tocVersion)
+                $toc = [regex]::Replace($toc, '(?s)#@do-not-package@.*?#@end-do-not-package@\r?\n?', '')
+                $bytes = [Text.Encoding]::UTF8.GetBytes($toc)
                 $out.Write($bytes, 0, $bytes.Length)
             } else { $in.CopyTo($out) }
         } finally { $in.Dispose(); $out.Dispose() }
