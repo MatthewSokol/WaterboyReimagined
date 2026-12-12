@@ -53,6 +53,24 @@ results and BugGrabber's errors (no Python or `mech` CLI needed).
 name. A new feature with a checklist row that the code can prove gets a journal call and the `[journal: id]` tag;
 `tools/smoke-journal.lua` covers it, and `tools/release-check.js` reports it.
 
+## Demo
+
+`/wbr demo` (Demo.lua; steps in `ns.DEMO_STEPS`, README order). It swaps `WaterboyReimaginedDB` for a staged
+copy (`ns.SetDB`), and `ns.DemoBlocked` refuses filling trades, conjuring (macro, keybinding, Conjure now),
+trimming, restacking and making macros. A real trade or combat ends it. `/wbr demo shots` (DemoShots.lua,
+dev-only) hides the DEMO marker. Tests: `tools/smoke-demo.lua`, and the `demo` and `whatsnew` self-tests.
+
+| Step | Shows | Screenshot |
+|---|---|---|
+| intro | what the addon does, that the tour is made up | none |
+| fill | the trade panel for Sample Warrior (standalone, no trade window) | trade-panel.png |
+| limits | General tab: Fill trades automatically and its two limits | general.png |
+| settings | Trades tab on the player override Sample Priest | trades-profile.png |
+| loadouts | Loadouts tab and the Conjure now panel | loadouts-profile.png |
+| mages | Profiles tab (or the General tab's mage list) | none |
+| ledger | Ledger tab with made-up trades and tips in every category | ledger.png (new) |
+| done | how to start for real, how to replay | none |
+
 ## Notes
 
 - Configuration works on any character; actions (trading, conjuring) only happen on mages.

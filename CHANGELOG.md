@@ -6,6 +6,11 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ### Added
 
+- **Tour:** `/wbr demo` walks you through every feature in the real windows, with made-up players, trades and
+  tips. A small panel has Back, Next and End tour; nothing is traded, conjured or deleted, and your settings and
+  ledger aren't touched. Every window shows DEMO while it runs.
+- **Welcome and What's new:** a small window once after a fresh install, or after an update with the highlights
+  since the version you last saw, with a **Take the tour** button. `/wbr whatsnew` shows it again.
 - **Auto-trade limits:** two options under **Fill trades automatically**, both on by default: **Only for party
   and raid members**, and **Limit automatic trades per session** (1 per player by default). A trade they hold back
   shows the trade panel (Add to trade) instead, and chat says why (Basic).
