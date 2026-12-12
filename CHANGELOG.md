@@ -4,6 +4,12 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ## [Unreleased]
 
+### Added
+
+- **Auto-trade limits:** two options under **Fill trades automatically**, both on by default: **Only for party
+  and raid members**, and **Limit automatic trades per session** (1 per player by default). A trade they hold back
+  shows the trade panel (Add to trade) instead, and chat says why (Basic).
+
 ## [1.2.0] - 2026-12-10
 
 **Beta:** trimming extras and the macro are tested in game; the Ledger tab, served players and the group goal

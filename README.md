@@ -160,8 +160,16 @@ On a mage, when a trade opens the addon puts in the stacks set up for the other 
 6 trade slots, each holding one rank of conjured water or food. If you have no stack of that rank, the next rank
 down is used, then higher ranks.
 
-With **Fill trades automatically** off (General tab of `/wbr`, or `/wbr off`), opening a trade on a mage shows a
-panel next to the trade window instead: who you're trading with, which setting applies and its 6 slots.
+Two options under **Fill trades automatically** (General tab), both on by default, keep it for the people you
+mean:
+
+- **Only for party and raid members:** anyone else gets the trade panel below instead.
+- **Limit automatic trades per session** to a number per player (1 by default): after you've given someone water
+  or food that many times since you logged in, their next trades show the trade panel instead. A `/reload` keeps
+  the count; logging in starts it over.
+
+With **Fill trades automatically** off (General tab of `/wbr`, or `/wbr off`), or when one of those options holds a
+trade back, opening a trade on a mage shows a panel next to the trade window instead: who you're trading with, which setting applies and its 6 slots.
 **Add to trade** puts the stacks in; right-click or Shift-click a slot, or click its **x**, to leave it out of this trade; **Edit setting** opens
 the config on that setting. **Vend** is a placeholder until the vending machine lands.
 
@@ -317,6 +325,12 @@ Planned, in no particular order:
 - **Conjure now:** buttons beside the config window for your highest and 2nd highest water and food, one cast per click. Ranks you haven't learned yet are greyed out.
 - **Minimap button:** left-click opens the window, right-click the Loadouts tab, hover for your loadout; drag it around the minimap, or hide it (General tab, `/wbr minimap`).
 - **WoW Forever names:** mages and players go by their full name (first name and surname), and mages show their ruleset and faction instead of the realm's long name.
+
+### In development
+
+Done, not released yet.
+
+- **Auto-trade limits:** two options under **Fill trades automatically**, both on by default: **Only for party and raid members**, and **Limit automatic trades per session** (1 per player by default). A trade they hold back shows the trade panel (Add to trade) instead, and chat says why (Basic).
 
 <!-- feature-status:end -->
 
