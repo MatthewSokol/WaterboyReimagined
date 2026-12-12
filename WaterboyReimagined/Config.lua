@@ -1438,6 +1438,14 @@ function ns.OpenConfig(field, key)
     Refresh()
 end
 
+-- Open the General tab.
+function ns.OpenGeneral()
+    if not frame then Build() end
+    state.page = "general"
+    frame:Show()
+    Refresh()
+end
+
 -- Open the Profiles tab on profile `key` (nil = this character).
 -- Open the Ledger tab (LedgerTab.lua).
 function ns.OpenLedger()

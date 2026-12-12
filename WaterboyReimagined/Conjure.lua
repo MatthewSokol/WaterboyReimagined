@@ -334,6 +334,7 @@ end
 -- Merge one pair of partial stacks per item. Returns how many merges were started.
 local function Restack()
     local partial, merged = {}, 0
+    if ns.DemoBlocked("restacking", true) then return 0 end
     for bag = 0, NUM_BAG_SLOTS or 4 do
         for slot = 1, C_Container.GetContainerNumSlots(bag) do
             local info = C_Container.GetContainerItemInfo(bag, slot)
@@ -438,7 +439,7 @@ end
 -- combat). Deferred a frame so a macro press never edits the macro while it's running.
 local function SyncMacro()
     C_Timer.After(0, function()
-        if InCombatLockdown() or not ns.IsMage() then return end
+        if InCombatLockdown() or not ns.IsMage() or ns.demo then return end -- the tour's icon choice isn't kept
         local idx = GetMacroIndexByName(MACRO_NAME)
         if not idx or idx == 0 then return end
         local _, icon, body = GetMacroInfo(idx)
@@ -672,6 +673,7 @@ btn:SetScript("PreClick", function(_, _, down)
         return
     end
     if not ns.IsMage() then ns.Print("Conjuring only works on a mage."); return end
+    if ns.DemoBlocked("conjuring") then btn:SetAttribute("type", nil); return end
     -- Pressed mid-cast: near the end the game queues the press, so aim it past the current cast (whose items
     -- count as on the way); earlier the game refuses it, so say nothing.
     local queued = Casting()
@@ -727,6 +729,7 @@ function ns.CurrentNeed() local need, group = CurrentNeed(false); return need, g
 
 function ns.MakeMacro()
     if InCombatLockdown() then ns.Print("Can't make macros in combat."); return end
+    if ns.DemoBlocked("making the macro") then return end
     local idx = GetMacroIndexByName(MACRO_NAME)
     if idx == 0 then
         if GetNumMacros() >= (MAX_ACCOUNT_MACROS or 120) then
@@ -1052,7 +1055,7 @@ local function RefreshManual()
             or ("rank " .. item.rank)
         b.label:SetText(b.name .. "\n|cff888888" .. sub .. "|r")
         if not InCombatLockdown() then
-            local spell = learned and SpellFor(id) or nil
+            local spell = learned and not ns.demo and SpellFor(id) or nil -- the tour casts nothing
             b:SetAttribute("type", spell and "spell" or nil)
             b:SetAttribute("spell", spell)
             ns.Dbg("%s casts %s", b.name, tostring(spell))
@@ -1079,6 +1082,13 @@ end
 function ns.ShowManualConjure(anchor) manualWanted, manualAnchor = true, anchor; ApplyManual() end
 function ns.HideManualConjure() manualWanted = false; ApplyManual() end
 function ns.PlaceManualConjure() ApplyManual() end -- the config window moved
+
+-- The tour started or ended: aim the macro and the Conjure now buttons again (they cast nothing during it).
+function ns.RearmConjure()
+    if InCombatLockdown() then return end
+    if ns.DB() and ns.IsMage() then RefreshManual() end
+    if ns.demo then btn:SetAttribute("type", nil) end
+end
 
 -- The buttons are armed from login on, shown or not, so /click WaterboyReimaginedManualN and their keybindings
 -- work without opening the panel.

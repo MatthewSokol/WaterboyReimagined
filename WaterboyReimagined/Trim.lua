@@ -60,6 +60,7 @@ function ns.TrimOne(quiet)
     if not ns.IsMage() then if not quiet then ns.Print("Trimming only works on a mage.") end return false end
     local why = Blocked()
     if why then if not quiet then ns.Print("Nothing trimmed: " .. why .. ".") end return false end
+    if ns.DemoBlocked("trimming", quiet) then return false end
     local p, group = ns.TrimPlan()
     if not p then
         if not quiet then ns.Print("Nothing to trim: no whole stack of water or food is beyond your " .. group .. " loadout.") end
@@ -92,6 +93,7 @@ _G["BINDING_NAME_CLICK " .. TRIM_BUTTON .. ":LeftButton"] = "Trim extra water an
 -- The account macro "Waterboy Trim" on the cursor.
 function ns.MakeTrimMacro()
     if InCombatLockdown() then ns.Print("Can't make macros in combat."); return end
+    if ns.DemoBlocked("making the macro") then return end
     local body = "/click " .. TRIM_BUTTON
     local idx = GetMacroIndexByName(TRIM_MACRO)
     if idx == 0 then

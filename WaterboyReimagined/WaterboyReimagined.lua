@@ -232,6 +232,7 @@ end
 
 local function InitDB()
     local fresh = WaterboyReimaginedDB == nil
+    ns.freshInstall = fresh -- WhatsNew.lua: the Welcome popup
     WaterboyReimaginedDB = WaterboyReimaginedDB or {}
     db = WaterboyReimaginedDB
     if db.enabled == nil then db.enabled = true end
@@ -580,6 +581,7 @@ ns.TestTrade = TestTrade
 
 -- Put the stacks for `entry` into the open trade window (one every PLACE_DELAY seconds).
 local function AddToTrade(entry, label)
+    if ns.DemoBlocked("filling a trade") then return 0, 0 end
     tradeToken = tradeToken + 1
     local stacks, used, queue, missing = FindStacks(), {}, {}, 0
     for i = 1, math.min(#entry.slots, TRADE_SLOTS) do
@@ -601,6 +603,8 @@ end
 -- limits hold this one back (AutoTrade.lua: not in your group, or already traded this session).
 local function OnTradeShow()
     tradeToken = tradeToken + 1
+    -- a real trade: the tour ends first, so this trade uses your real settings (Demo.lua)
+    if ns.demo and ns.EndDemo then ns.EndDemo(true); Print("A trade opened, so the tour ended. /wbr demo starts it again.") end
     if not isMage then Dbg("not a mage, trade left alone"); return end
     local name = UnitFullName("NPC")
     local _, class = UnitClass("NPC")
@@ -630,9 +634,27 @@ ns.WATER, ns.FOOD, ns.GEMS, ns.ITEMS, ns.CLASSES, ns.TRADE_SLOTS = WATER, FOOD, 
 ns.PlayerName, ns.UnitFullName, ns.FindPlayerKey = PlayerName, UnitFullName, FindPlayerKey
 ns.Profile, ns.PlayerKey, ns.CopyEntry, ns.DefaultClassEntry = Profile, PlayerKey, CopyEntry, DefaultClassEntry
 ns.Describe, ns.Print, ns.Dbg, ns.Want, ns.SPELLS = Describe, Print, Dbg, Want, SPELLS
+ns.IsDevBuild = ns.IsDevBuild or IsDevBuild
 ns.Resolve, ns.SlotName, ns.ParseRelative, ns.TopRank = Resolve, SlotName, ParseRelative, TopRank
 ns.RELATIVE_COUNT, ns.NAMES, ns.AddToTrade = RELATIVE_COUNT, NAMES, AddToTrade
 function ns.DB() return db end
+
+-- The demo tour (Demo.lua) swaps the saved settings for an in-memory copy, and puts them back when it ends.
+function ns.SetDB(t)
+    db = t
+    WaterboyReimaginedDB = t
+end
+
+-- The demo's one guard: while the tour runs, nothing is traded, conjured, deleted, moved or made. Every action
+-- starts here (filling a trade, the conjure macro and buttons, trimming, restacking, making macros), so no
+-- button, key binding or macro gets past it. `quiet`: refuse without a chat line.
+function ns.DemoBlocked(what, quiet)
+    local d = ns.demo
+    if not d then return false end
+    d.refused = (d.refused or 0) + 1
+    if not quiet and not d.test then Print("Not during the tour: " .. what .. ". End tour (or /wbr demo off) first.") end
+    return true
+end
 function ns.CharKey() return charKey end
 function ns.IsMage() return isMage end
 ns.KnownMages, ns.CharInfo = KnownMages, CharInfo
@@ -675,6 +697,8 @@ local HELP = {
     "/wbr trim - delete one extra stack of water or food; /wbr trim on | off - trim on macro presses once the loadout is complete (now: %s); /wbr trim macro - a Trim macro",
     "/wbr ledger - water and food given and tips (water, ports) for this session, today and the last 7 days",
     "/wbr served [clear] - who got their trade lately (left out of group loadouts for 90 minutes), or forget them",
+    "/wbr demo - a two-minute tour of every feature, with made-up data (next, back, off, list, or a step's name)",
+    "/wbr whatsnew - what's new in this version",
     "/wbr help (or ?) - this list",
 }
 
@@ -750,6 +774,10 @@ local function Slash(input)
         ns.ServedSlash(args)
     elseif (cmd == "profiles" or cmd == "profile") and ns.ProfilesSlash then
         ns.ProfilesSlash(cmd, args)
+    elseif cmd == "demo" and ns.DemoCommand then
+        ns.DemoCommand(table.concat(args, " ", 2):lower())
+    elseif cmd == "whatsnew" and ns.ShowWhatsNew then
+        ns.ShowWhatsNew("whatsnew")
     elseif cmd == "help" or cmd == "?" then
         for _, line in ipairs(HELP) do Print(line:format(HelpNow(line))) end
     else
