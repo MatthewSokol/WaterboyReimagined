@@ -77,7 +77,7 @@ local TESTS = {
                 ["Config.lua"] = ns.ToggleConfig ~= nil, ["TradePopup.lua"] = ns.ShowTradePopup ~= nil,
                 ["Journal.lua"] = ns.Journal ~= nil, ["Profiles.lua"] = ns.ProfilesSlash ~= nil,
                 ["Served.lua"] = ns.ServedSlash ~= nil, ["Trim.lua"] = ns.TrimSlash ~= nil,
-                ["Ledger.lua"] = ns.LedgerSlash ~= nil, ["AutoTrade.lua"] = ns.AutoTradeHeldBack ~= nil, ["LedgerTab.lua"] = ns.BuildLedgerPage ~= nil,
+                ["Ledger.lua"] = ns.LedgerSlash ~= nil, ["AutoTrade.lua"] = ns.AutoTradeHeldBack ~= nil, ["Demo.lua"] = ns.StartDemo ~= nil, ["WhatsNew.lua"] = ns.ShowWhatsNew ~= nil, ["LedgerTab.lua"] = ns.BuildLedgerPage ~= nil,
             }
             for file, ok in pairs(parts) do Detail(d, file, ok and "loaded" or "didn't finish loading", ok and "pass" or "fail") end
             local slash = SlashCmdList.WATERBOYREIMAGINED ~= nil and SLASH_WATERBOYREIMAGINED1 == "/wbr"
@@ -296,6 +296,38 @@ local TESTS = {
                 #wrong == 0 and (n .. " of " .. n .. " right") or ("wrong for " .. table.concat(wrong, ", ")),
                 #wrong == 0 and "pass" or "fail")
             return Summary(d, "Chat logging " .. level)
+        end,
+    },
+    {
+        id = "demo", name = "Tour: nothing is traded, conjured or deleted", category = "Safety",
+        description = "While the tour runs, the one guard refuses filling a trade, conjuring, trimming and making macros.",
+        run = function(d)
+            if ns.demo then
+                Detail(d, "Tour", "running: end it (/wbr demo off) to run this test", "warn")
+                return Summary(d, "Skipped while the tour runs")
+            end
+            ns.demo = { test = true, refused = 0 } -- no frames, no data swap: only the guard is on
+            local ok, err = pcall(function()
+                local placed = ns.AddToTrade({ slots = { "water1" } }, "test")
+                Detail(d, "Fill a trade", placed == 0 and "refused" or "NOT refused", placed == 0 and "pass" or "fail")
+                local trimmed = ns.TrimOne(true)
+                Detail(d, "Trim", trimmed and "NOT refused" or "refused", trimmed and "fail" or "pass")
+                Detail(d, "Conjure, macros", ns.DemoBlocked("test", true) and "refused" or "NOT refused",
+                    ns.DemoBlocked("test", true) and "pass" or "fail")
+            end)
+            ns.demo = nil
+            if not ok then Detail(d, "Error", Plain(err), "fail") end
+            return Summary(d, "The tour's guard holds")
+        end,
+    },
+    {
+        id = "whatsnew", name = "What's new highlights", category = "Data",
+        description = "The What's new table: versions newest first, each X.Y.Z, at most 3 lines under 90 characters.",
+        run = function(d)
+            local problems = ns.WhatsNewProblems()
+            Detail(d, "Versions", #ns.WhatsNew .. " (newest " .. tostring(ns.WhatsNew[1] and ns.WhatsNew[1].v) .. ")", "pass")
+            for _, p in ipairs(problems) do Detail(d, "Problem", p, "fail") end
+            return Summary(d, "What's new table OK")
         end,
     },
     {
