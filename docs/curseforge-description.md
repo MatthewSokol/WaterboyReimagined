@@ -295,6 +295,9 @@ Planned, in no particular order:
 
 ### Released
 
+- **Ledger:** a new tab (and `/wbr ledger`) with who you handed water and food, their tip, and where they stood (your group, raid, Real ID friend, friend, guild or others), filtered by that; a **By person** view with the best tippers on top and those who never tipped at the bottom; tips for water and for ports; and totals for this session, today and the last 7 days. Chat says when the group goal moves (Basic).
+- **Trim extras:** delete one stack of conjured water or food beyond your loadout per press: the **Trim** button (Loadouts tab), `/wbr trim`, a **Waterboy Trim** macro (the **Trim macro** button) and its keybinding, or the Waterboy macro itself with **Trim extras on macro press** on (General tab). Never below the loadout, never a mana gem.
+- **Served players:** once a trade gave someone your water or food, the party and raid loadouts' + group's trades leave their share out for 90 minutes, so the macro doesn't conjure it again. `/wbr served` lists them, `/wbr served clear` forgets them.
 - **Profiles:** named profiles like Bartender's. **Max level** is your Default profile, **Levelling** gives one stack per class and keeps 2 water, 1 food and your top gem for yourself, and you can make your own. Each mage uses one (Automatic: Levelling below 60), with its own changes on top. A new **Profiles** tab has **Reset to** (a profile, or the same setup as another character) and **Save**, **Save as...** and **Cancel**. Upgrading from 1.0.0, Levelling starts as a copy of your Default, so no mage's trades change until you reset it.
 - **Test a trade:** a **Test** button on the Trades tab says what a trade with the selected class or player gets, and whether your bags have it right now; `/wbr test` says the same.
 - **Leave a slot out:** Shift-click a slot or click its **x** to leave it out of the trade (right-click still works).
@@ -313,14 +316,6 @@ Planned, in no particular order:
 - **Conjure now:** buttons beside the config window for your highest and 2nd highest water and food, one cast per click. Ranks you haven't learned yet are greyed out.
 - **Minimap button:** left-click opens the window, right-click the Loadouts tab, hover for your loadout; drag it around the minimap, or hide it (General tab, `/wbr minimap`).
 - **WoW Forever names:** mages and players go by their full name (first name and surname), and mages show their ruleset and faction instead of the realm's long name.
-
-### In Beta
-
-In the Beta version. To get Betas in the CurseForge app, right-click the addon and set its release type to Beta.
-
-- **Ledger:** a new tab (and `/wbr ledger`) with who you handed water and food, their tip, and where they stood (your group, raid, Real ID friend, friend, guild or others), filtered by that; a **By person** view with the best tippers on top and those who never tipped at the bottom; tips for water and for ports; and totals for this session, today and the last 7 days. Chat says when the group goal moves (Basic).
-- **Trim extras:** delete one stack of conjured water or food beyond your loadout per press: the **Trim** button (Loadouts tab), `/wbr trim`, a **Waterboy Trim** macro (the **Trim macro** button) and its keybinding, or the Waterboy macro itself with **Trim extras on macro press** on (General tab). Never below the loadout, never a mana gem.
-- **Served players:** once a trade gave someone your water or food, the party and raid loadouts' + group's trades leave their share out for 90 minutes, so the macro doesn't conjure it again. `/wbr served` lists them, `/wbr served clear` forgets them.
 
 <!-- feature-status:end -->
 
