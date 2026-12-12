@@ -5,7 +5,7 @@ happens: each change gets its own group under 2.2 when the work starts, so you c
 release when it gets too long. Claude keeps it on the Waterboy Release Checklist page, where you tick rows and
 note problems. Every in-game action here is a click or key press of yours: nothing is automated.
 
-**Waiting since 1.0.0:** 23 changes, 73 rows (the page counts them for you).
+**Waiting since 1.0.0:** 25 changes, 78 rows (the page counts them for you).
 
 **Build under test:** `<commit>` (`<git describe>`), stamped `<date>`. A fix restamps it: untick stage 1, the
 smoke rows and every row the fix touches, and start again from stage 1.
@@ -356,6 +356,21 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 - [ ] 2.2.56.3 `[release]` Someone outside your party or raid opens a trade: the trade panel, not filled
 - [ ] 2.2.56.4 `[backlog]` Set the limit to 2, or untick it: a member's second trade fills itself again; a /reload
       keeps the count, logging in starts it over
+
+</details>
+
+<details open>
+<summary><b>2.2.57 Tour and What's new (#57)</b> · open PR</summary>
+
+- [ ] 2.2.57.1 `[beta]` `/wbr demo`: click Next through all 8 steps. Each shows its window with DEMO, the panel
+      sits beside it, chat repeats the lines; on the trade panel step, Add to trade says "Not during the tour"
+- [ ] 2.2.57.2 `[beta]` During the tour, press the Waterboy macro, a Conjure now button and `/wbr trim`: nothing is
+      cast or deleted. End tour: your own settings, players and Ledger are back
+- [ ] 2.2.57.3 `[beta]` `/wbr whatsnew`: the window lists 1.3.0's highlights; Take the tour starts the tour
+- [ ] 2.2.57.4 `[release]` After installing the 1.3.0 Beta over 1.2.0, the What's new window shows once a few
+      seconds after login; it doesn't show again after `/reload`
+- [ ] 2.2.57.5 `[release]` `/wbr test` (or Mechanic's Tests tab) passes "Tour: nothing is traded, conjured or
+      deleted" and "What's new highlights" `auto validated`
 
 </details>
 
