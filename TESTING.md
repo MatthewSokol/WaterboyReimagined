@@ -5,7 +5,7 @@ happens: each change gets its own group under 2.2 when the work starts, so you c
 release when it gets too long. Claude keeps it on the Waterboy Release Checklist page, where you tick rows and
 note problems. Every in-game action here is a click or key press of yours: nothing is automated.
 
-**Waiting since 1.0.0:** 22 changes, 69 rows (the page counts them for you).
+**Waiting since 1.0.0:** 23 changes, 73 rows (the page counts them for you).
 
 **Build under test:** `<commit>` (`<git describe>`), stamped `<date>`. A fix restamps it: untick stage 1, the
 smoke rows and every row the fix touches, and start again from stage 1.
@@ -343,6 +343,19 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 - [ ] 2.2.48.5 `[release]` Trade a guildie, a friend and someone in a group of 4 or more: their rows say Guild,
       Friend and Group
 - [ ] 2.2.48.4 `[backlog]` A tip with nothing conjured, then a Portal within 2 minutes: it counts as a port tip
+
+</details>
+
+<details open>
+<summary><b>2.2.56 Auto-trade limits (#56)</b> · open PR</summary>
+
+- [ ] 2.2.56.1 `[beta]` General tab: **Only for party and raid members** and **Limit automatic trades per session to
+      [1] per player** sit under Fill trades automatically, both ticked; untick Fill and they grey out
+- [ ] 2.2.56.2 `[release]` In a party: a member's first trade fills itself; after it completes, their next trade shows
+      the trade panel and chat says "already traded 1 time this session" (Basic) `[auto validated · journal: trade-held]`
+- [ ] 2.2.56.3 `[release]` Someone outside your party or raid opens a trade: the trade panel, not filled
+- [ ] 2.2.56.4 `[backlog]` Set the limit to 2, or untick it: a member's second trade fills itself again; a /reload
+      keeps the count, logging in starts it over
 
 </details>
 
