@@ -597,7 +597,8 @@ local function AddToTrade(entry, label)
     return #queue, missing
 end
 
--- Trade opened: fill it right away, or (with "Fill trades automatically" off) show the trade popup.
+-- Trade opened: fill it right away, or show the trade popup: with "Fill trades automatically" off, or when its
+-- limits hold this one back (AutoTrade.lua: not in your group, or already traded this session).
 local function OnTradeShow()
     tradeToken = tradeToken + 1
     if not isMage then Dbg("not a mage, trade left alone"); return end
@@ -605,12 +606,18 @@ local function OnTradeShow()
     local _, class = UnitClass("NPC")
     if not name or not class then Dbg("no trade partner info"); return end
     local want, src = Want(name, class)
-    if db.enabled then
+    local held = db.enabled and ns.AutoTradeHeldBack and ns.AutoTradeHeldBack("NPC", name)
+    if db.enabled and not held then
         local placed, short = AddToTrade(want, string.format("%s (%s) [%s]", name, class:lower(), src))
         local info = string.format("%s, %d stacks, %d short", class:lower(), placed, short)
         ns.Journal(src:find(", player ", 1, true) and "trade-override" or "trade-auto", true, info)
     else
-        Dbg("auto-fill off, showing the trade popup")
+        if held then
+            Log("basic", string.format("%s: not filled automatically (%s); the trade panel has Add to trade.", name, held))
+            ns.Journal("trade-held", true, held:find("group", 1, true) and "not in group" or "limit")
+        else
+            Dbg("auto-fill off, showing the trade popup")
+        end
         ns.ShowTradePopup(name, class, want, src)
     end
 end

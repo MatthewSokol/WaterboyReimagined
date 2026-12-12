@@ -77,7 +77,7 @@ local TESTS = {
                 ["Config.lua"] = ns.ToggleConfig ~= nil, ["TradePopup.lua"] = ns.ShowTradePopup ~= nil,
                 ["Journal.lua"] = ns.Journal ~= nil, ["Profiles.lua"] = ns.ProfilesSlash ~= nil,
                 ["Served.lua"] = ns.ServedSlash ~= nil, ["Trim.lua"] = ns.TrimSlash ~= nil,
-                ["Ledger.lua"] = ns.LedgerSlash ~= nil, ["LedgerTab.lua"] = ns.BuildLedgerPage ~= nil,
+                ["Ledger.lua"] = ns.LedgerSlash ~= nil, ["AutoTrade.lua"] = ns.AutoTradeHeldBack ~= nil, ["LedgerTab.lua"] = ns.BuildLedgerPage ~= nil,
             }
             for file, ok in pairs(parts) do Detail(d, file, ok and "loaded" or "didn't finish loading", ok and "pass" or "fail") end
             local slash = SlashCmdList.WATERBOYREIMAGINED ~= nil and SLASH_WATERBOYREIMAGINED1 == "/wbr"

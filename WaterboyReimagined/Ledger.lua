@@ -154,6 +154,7 @@ local function InMyGroup(unit)
     end
     return false
 end
+ns.InMyGroup = InMyGroup
 
 local function IsBNetFriend(name)
     if not (name and BNGetNumFriends and C_BattleNet and C_BattleNet.GetFriendNumGameAccounts) then return false end
@@ -288,6 +289,9 @@ function ns.LedgerPeriods()
 end
 
 -- The entries, oldest first: all, or one category's.
+-- When this session (login) started; a /reload keeps it.
+function ns.LedgerSession() return Ledger().session end
+
 function ns.LedgerEntries(cat)
     if not cat then return Ledger().entries end
     local list = {}

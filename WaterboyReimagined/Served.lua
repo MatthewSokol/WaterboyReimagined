@@ -112,6 +112,7 @@ local function Complete(t, how)
         -- the ledger first: it notes the group goal going down while they still count
         if ns.LedgerTrade then ns.LedgerTrade(t) end
         ns.MarkServed(t.name)
+        if ns.CountAutoTrade then ns.CountAutoTrade(t.name) end -- the per-session limit (AutoTrade.lua)
         ns.Journal("served", true, (t.water + t.food) .. " items, " .. how)
         ns.Log("basic", string.format("%s is served: left out of your group loadouts for %d minutes.",
             t.name, SERVED_FOR / 60))

@@ -321,6 +321,48 @@ local function BuildGeneralPage()
         "On a mage, when someone opens a trade, put in their stacks right away. When off, a panel next to "
             .. "the trade window shows what they'd get, with Add to trade.",
         function() return ns.DB().enabled end, function(v) ns.DB().enabled = v end)
+    -- its two limits, indented under it (AutoTrade.lua); greyed out while it is off
+    page.subs = {}
+    local function SubCheck(y, text, tip, get, set)
+        local cb = CreateFrame("CheckButton", nil, page, "UICheckButtonTemplate")
+        cb:SetSize(22, 22)
+        cb:SetPoint("TOPLEFT", 38, y)
+        cb.label = Label(cb, text, "GameFontHighlightSmall")
+        cb.label:SetPoint("LEFT", cb, "RIGHT", 2, 0)
+        cb.get = get
+        cb:SetScript("OnClick", function(self) set(self:GetChecked() and true or false); Refresh() end)
+        cb:SetScript("OnEnter", function(self)
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            GameTooltip:SetText(text)
+            GameTooltip:AddLine(tip, 1, 1, 1, true)
+            GameTooltip:Show()
+        end)
+        cb:SetScript("OnLeave", GameTooltip_Hide)
+        page.checks[#page.checks + 1] = cb
+        page.subs[#page.subs + 1] = cb
+        return cb
+    end
+    SubCheck(-92, "Only for party and raid members",
+        "Anyone else who opens a trade gets the trade panel (Add to trade) instead of being filled right away.",
+        function() return ns.AutoGroupOnly() end, function(v) ns.SetAutoGroupOnly(v) end)
+    local limit = SubCheck(-114, "Limit automatic trades per session to",
+        "Once you've given a player water or food this many times since you logged in, their next trades show the "
+            .. "trade panel instead. A /reload keeps the count; logging in starts it over.",
+        function() return ns.AutoLimitOn() end, function(v) ns.SetAutoLimitOn(v) end)
+    local box = CreateFrame("EditBox", nil, page, "InputBoxTemplate")
+    box:SetSize(26, 18)
+    box:SetPoint("LEFT", limit.label, "RIGHT", 8, 0)
+    box:SetAutoFocus(false)
+    box:SetNumeric(true)
+    box:SetMaxLetters(2)
+    box:SetJustifyH("CENTER")
+    box:SetScript("OnTextChanged", function(self, userInput)
+        if userInput and tonumber(self:GetText()) then ns.SetAutoLimitCount(self:GetText()) end
+    end)
+    box:SetScript("OnEnterPressed", box.ClearFocus)
+    box:SetScript("OnEditFocusLost", function(self) self:SetText(tostring(ns.AutoLimitCount())) end)
+    page.limitBox = box
+    Label(page, "per player", "GameFontHighlightSmall"):SetPoint("LEFT", box, "RIGHT", 4, 0)
     -- chat logging: Off, Basic, plus Verbose on dev builds or once chosen (same as /wbr log)
     local LOG_TIPS = {
         off = "Only what you need: warnings, a short trade, a finished loadout and replies to your commands.",
@@ -328,7 +370,7 @@ local function BuildGeneralPage()
         verbose = "Also the addon's debugging detail (same as /wbr debug). For developers.",
     }
     local logLabel = Label(page, "Chat logging", "GameFontHighlight")
-    logLabel:SetPoint("TOPLEFT", 18, -98)
+    logLabel:SetPoint("TOPLEFT", 18, -144)
     page.chatLog = ChoiceDropDown("WaterboyReimaginedChatLogDropDown", page, 90, function()
         local list = {}
         for _, l in ipairs({ "off", "basic", "verbose" }) do
@@ -341,28 +383,28 @@ local function BuildGeneralPage()
     page.chatLog:SetPoint("LEFT", logLabel, "RIGHT", -8, -2)
     local logHelp = Label(page, "Warnings and replies to your commands always show. Default: Off. Updates keep "
         .. "your choice (/wbr log).", "GameFontDisableSmall")
-    logHelp:SetPoint("TOPLEFT", 42, -122)
+    logHelp:SetPoint("TOPLEFT", 42, -168)
     logHelp:SetWidth(470)
     logHelp:SetJustifyH("LEFT")
-    Check(-140, "Minimap button",
+    Check(-186, "Minimap button",
         "Show the Waterboy button around the minimap (same as /wbr minimap). Drag it to move it.",
         function() return ns.MinimapButtonShown() end, function(v) ns.SetMinimapButtonShown(v) end)
 
-    Check(-194, "Trim extras on macro press",
+    Check(-240, "Trim extras on macro press",
         "Once your loadout is complete, each Waterboy macro press deletes one stack of water or food beyond it "
             .. "(never a mana gem). The Trim button on the Loadouts tab, its macro and /wbr trim work anyway.",
         function() return ns.TrimOnPress() end, function(v) ns.SetTrimOnPress(v) end)
 
-    Label(page, "This character"):SetPoint("TOPLEFT", 14, -248)
+    Label(page, "This character"):SetPoint("TOPLEFT", 14, -294)
     page.me = Label(page, "", "GameFontHighlightSmall")
-    page.me:SetPoint("TOPLEFT", 18, -266)
+    page.me:SetPoint("TOPLEFT", 18, -312)
     page.me:SetWidth(490)
     page.me:SetJustifyH("LEFT")
 
     -- the account's mages scroll in a fixed box, so a long list never runs into Commands below
-    Label(page, "Mages on this account"):SetPoint("TOPLEFT", 14, -290)
+    Label(page, "Mages on this account"):SetPoint("TOPLEFT", 14, -336)
     local scroll = CreateFrame("ScrollFrame", "WaterboyReimaginedMagesScroll", page, "UIPanelScrollFrameTemplate")
-    scroll:SetPoint("TOPLEFT", 18, -308)
+    scroll:SetPoint("TOPLEFT", 18, -354)
     scroll:SetSize(466, MAGES_BOX)
     local child = CreateFrame("Frame", nil, scroll)
     child:SetSize(466, MAGES_BOX)
@@ -374,10 +416,10 @@ local function BuildGeneralPage()
     page.mages:SetSpacing(2)
     page.magesScroll, page.magesChild = scroll, child
 
-    Label(page, "Commands"):SetPoint("TOPLEFT", 14, -352)
+    Label(page, "Commands"):SetPoint("TOPLEFT", 14, -398)
     local cmds = Label(page, "/wbr or /wb opens this window. /wbr help lists the rest, "
         .. "e.g. /wbr set Grimbold 1 1.", "GameFontHighlightSmall")
-    cmds:SetPoint("TOPLEFT", 18, -370)
+    cmds:SetPoint("TOPLEFT", 18, -414)
     cmds:SetWidth(490)
     cmds:SetJustifyH("LEFT")
 
@@ -394,6 +436,13 @@ end
 local function RefreshGeneralPage()
     local page = frame.general
     for _, cb in ipairs(page.checks) do cb:SetChecked(cb.get()) end
+    local filling = ns.DB().enabled and true or false
+    for _, cb in ipairs(page.subs) do
+        cb:SetEnabled(filling)
+        cb.label:SetFontObject(filling and "GameFontHighlightSmall" or "GameFontDisableSmall")
+    end
+    if not page.limitBox:HasFocus() then page.limitBox:SetText(tostring(ns.AutoLimitCount())) end
+    page.limitBox:SetEnabled(filling and ns.AutoLimitOn())
     UIDropDownMenu_SetText(page.chatLog, ns.ChatLevel():sub(1, 1):upper() .. ns.ChatLevel():sub(2))
     if ns.IsMage() then
         page.me:SetText(MageLine(ns.CharKey()))
