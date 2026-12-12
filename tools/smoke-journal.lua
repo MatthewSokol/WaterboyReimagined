@@ -5,6 +5,7 @@ FIRE("PLAYER_LOGIN")
 for _, g in ipairs(NS.LOADOUT_GROUPS) do NS.Profile("default").loadouts[g].counts.gem1 = 0; NS.Profile("default").loadouts[g].counts.gem2 = 0 end
 FIRE("SPELLS_CHANGED")
 FIRE("PLAYER_ENTERING_WORLD")
+NS.SetAutoGroupOnly(false)                            -- these trades are with someone outside your group
 FIRE("TRADE_SHOW")                                   -- auto-fill on: trade-auto
 FIRE("TRADE_CLOSED")
 CALL("/wbr set", SlashCmdList.WATERBOYREIMAGINED, "set Grimbold 1 1")

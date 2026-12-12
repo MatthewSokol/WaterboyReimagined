@@ -52,6 +52,7 @@ if (!fs.existsSync(path.join(__dirname, "node_modules", "fengari"))) {
     ["served", "", "smoke-served.lua"],
     ["trim", "", "smoke-trim.lua"],
     ["ledger", "", "smoke-ledger.lua"],
+    ["auto-trade limits", "", "smoke-autotrade.lua"],
     ["upgrade from 1.0.0", path.join("tools", "fixtures", "sv-1.0.0.lua"), "smoke-upgrade.lua"],
     ["profiles", "", "smoke-profiles.lua"],
     ["profiles with Mechanic", path.join("tools", "stub-mechanic.lua"), "smoke-profiles.lua"],
