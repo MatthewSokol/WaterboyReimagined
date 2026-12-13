@@ -151,7 +151,9 @@ check(pop().sub:GetText():find("1.3.0", 1, true) and not pop().sub:GetText():fin
 -- screenshot mode hides the DEMO marker and the tour panel; next still steps
 CALL("demo limits", SlashCmdList.WATERBOYREIMAGINED, "demo limits")
 CALL("demo shots", SlashCmdList.WATERBOYREIMAGINED, "demo shots")
-check(not WaterboyReimaginedTourPanel:IsShown() and not WaterboyReimaginedConfig.wbrDemoMark:IsShown(), "screenshot mode hides the marker and the tour panel")
+check(WaterboyReimaginedTourPanel:IsShown() and not WaterboyReimaginedConfig.wbrDemoMark:IsShown() and not (rawget(WaterboyReimaginedConfig.general, "versionLabel") and WaterboyReimaginedConfig.general.versionLabel:IsShown()), "/wbr demo shots hides the marker and the version line, keeps the tour panel")
+CALL("demo shots clean", SlashCmdList.WATERBOYREIMAGINED, "demo shots clean")
+check(not WaterboyReimaginedTourPanel:IsShown() and not WaterboyReimaginedConfig.wbrDemoMark:IsShown(), "/wbr demo shots clean hides the marker and the tour panel")
 CALL("demo next", SlashCmdList.WATERBOYREIMAGINED, "demo next")
 check(NS.demo.step == 4 and not WaterboyReimaginedTourPanel:IsShown(), "  /wbr demo next still steps, panel still hidden")
 CALL("demo off", SlashCmdList.WATERBOYREIMAGINED, "demo off")
@@ -177,3 +179,11 @@ for _, key in ipairs({ "trades-default", "loadouts-default" }) do
   check(NS.demo and not NS.demo.extra and NS.demo.step == 1, "  Next from it goes to the tour's first step")
   CALL("demo off", SlashCmdList.WATERBOYREIMAGINED, "demo off")
 end
+
+-- the Trades step shows Sample Priest on the profile it opens (this character's base, e.g. Levelling)
+CALL("demo settings", SlashCmdList.WATERBOYREIMAGINED, "demo settings")
+local want, src = NS.Want("Sample Priest", "PRIEST")
+check(src:find("player Sample Priest", 1, true) and #want.slots == 4, "Sample Priest has a player setting in the tour (" .. src .. ")")
+check(NS.Profile("default").players["sample priest"] and NS.Profile(NS.BaseKey()).players["sample priest"], "  on Max level and on this character's base profile")
+CALL("demo off", SlashCmdList.WATERBOYREIMAGINED, "demo off")
+check(not NS.Profile("default").players["sample priest"], "  and gone after the tour")

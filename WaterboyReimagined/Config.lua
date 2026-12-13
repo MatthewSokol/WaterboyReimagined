@@ -424,7 +424,11 @@ local function BuildGeneralPage()
     cmds:SetJustifyH("LEFT")
 
     local version = GetMeta and GetMeta(ADDON_NAME, "Version")
-    if version then Label(page, "Version " .. version, "GameFontDisableSmall"):SetPoint("BOTTOMRIGHT", -10, 10) end
+    -- on the Commands heading's line, right-aligned: clear of the commands text however long the version is
+    if version then
+        page.versionLabel = Label(page, "Version " .. version, "GameFontDisableSmall")
+        page.versionLabel:SetPoint("TOPRIGHT", -14, -400)
+    end
 end
 
 local function MageLine(key)

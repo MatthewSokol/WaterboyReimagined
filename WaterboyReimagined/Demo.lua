@@ -39,8 +39,14 @@ end
 
 local function UpdateMarks()
     for _, f in ipairs(marked) do ns.DemoMark(f) end
-    -- screenshot mode: the tour panel hides too; /wbr demo next and back still step
-    if panel and ns.demo then panel:SetShown(not ns.demo.shots) end
+    -- screenshot mode "clean" hides the tour panel too (plain "shots" keeps it, for a GIF of the tour);
+    -- /wbr demo next and back still step
+    if panel and ns.demo then panel:SetShown(ns.demo.shots ~= "clean") end
+    -- the General tab's version line: a test build's long version has no place in a listing screenshot
+    local cfg = _G.WaterboyReimaginedConfig
+    local general = cfg and rawget(cfg, "general")
+    local v = general and rawget(general, "versionLabel")
+    if v then v:SetShown(not (ns.demo and ns.demo.shots)) end
 end
 ns.DemoUpdateMarks = UpdateMarks
 
@@ -80,7 +86,10 @@ local function Stage(db)
     db.autoGroupOnly, db.autoLimit, db.autoLimitCount, db.autoCounts = true, true, 1, nil
     -- a player override on the profile this character builds on: Sample Priest gets 3 water and a rank lower
     local base = ns.Profile(ns.BaseKey())
-    if base then base.players["sample priest"] = { slots = { "water1", "water1", "water1", "water2" } } end
+    -- on Max level and on the one this character builds on, so the Trades step shows it on either
+    local priest = { slots = { "water1", "water1", "water1", "water2" } }
+    db.profiles.default.players["sample priest"] = priest
+    if base then base.players["sample priest"] = ns.CopyEntry(priest) end
     db.served = nil
     db.ledger = { session = now - 2 * HOUR, entries = {
         { k = "trade", who = "Sample Hunter", class = "HUNTER", cat = "other", water = 40, food = 40, money = 0, t = now - 3 * DAY },
@@ -125,6 +134,10 @@ ns.DEMO_STEPS = {
             if c then c:Hide() end
             local want, src = ns.Want("Sample Warrior", "WARRIOR")
             ns.ShowTradePopup("Sample Warrior", "WARRIOR", want, src)
+            -- left of the screen's center, clear of your character (there's no trade window to sit beside)
+            local p = Popup()
+            p:ClearAllPoints()
+            p:SetPoint("RIGHT", UIParent, "CENTER", -160, 40)
             ns.DemoMark(Popup(), "TOPLEFT", 12, -6)
         end,
         lines = { "When someone opens a trade with your mage, the stacks their class wants go in by themselves. You check them and press Trade.",
@@ -136,7 +149,7 @@ ns.DEMO_STEPS = {
             "Only for party and raid members: strangers get the panel instead. Limit automatic trades per session: 1 per player, then the panel.",
             "Chat logging (Basic) says why a trade wasn't filled." } },
     { key = "settings", frame = ConfigEdge,
-        enter = function() ns.OpenConfig("players", "sample priest"); MarkConfig() end,
+        enter = function() ns.OpenConfig("players", "sample priest"); ns.ShowProfileInConfig(ns.BaseKey()); MarkConfig() end,
         lines = { "Trades tab: what each class gets, and overrides for players by name. Sample Priest gets 3 top water and 1 a rank lower.",
             "Drag water and food onto the 6 slots. Ranks are relative (top, -1), so they move up as you learn new ones." } },
     { key = "loadouts", frame = ConfigEdge,
@@ -329,8 +342,8 @@ function ns.DemoCommand(rest)
         return ns.Print("Tour steps: " .. table.concat(names, ", ") .. "; outside the tour: " .. table.concat(extras, ", ")
             .. " (/wbr demo <name>).")
     end
-    if rest == "shots" then
-        if ns.DemoShots then return ns.DemoShots() end
+    if rest == "shots" or rest == "shots clean" then
+        if ns.DemoShots then return ns.DemoShots(rest == "shots clean") end
         return ns.Print("Unknown tour step 'shots': /wbr demo list names them.")
     end
     ns.StartDemo(rest)
