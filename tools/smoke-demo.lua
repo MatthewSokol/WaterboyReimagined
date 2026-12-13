@@ -10,8 +10,28 @@ local function Count(t) local n = 0 for _ in pairs(t or {}) do n = n + 1 end ret
 local real = WaterboyReimaginedDB
 real.ledger = { session = 1, entries = { { k = "trade", who = "x", class = "MAGE", cat = "other", water = 20, food = 0, money = 0, t = 1 } } }
 local realPlayers = Count(NS.Profile(NS.BaseKey()).players)
+local stubUnitName = UnitName
+UnitName = function(u, ...) if u == "player" then return "Realme", "Realsur" end return stubUnitName(u, ...) end
 local realEnabled = real.enabled
+local realMe = NS.CharInfo(NS.CharKey())
 real.chatLog = "basic"
+-- real names that must never show in the tour: an alt, its profile, a friend's player setting
+real.mages["Realalt Surname-Realrealm"] = { name = "Realalt Surname", where = "PvP Horde", level = 50 }
+real.profiles["Realalt Surname-Realrealm"] = { classes = {}, players = {} }
+NS.Profile("default").players["realfriend"] = { slots = { "water1" } }
+local function Leaks()
+  local names = {}
+  local me = NS.CharInfo(NS.CharKey())
+  if me ~= "Aldren Brightwater" then names[#names + 1] = "this character: " .. tostring(me) end
+  for _, key in ipairs(NS.KnownMages()) do
+    local n = NS.CharInfo(key)
+    if tostring(n):find("Real", 1, true) or tostring(key):find("Real", 1, true) then names[#names + 1] = key end
+  end
+  for _, prof in pairs(NS.DB().profiles) do
+    for k in pairs(prof.players or {}) do if k:find("real", 1, true) then names[#names + 1] = "player " .. k end end
+  end
+  return names
+end
 
 -- action counters: none of these may happen during the tour
 local made, deleted, clicked = 0, 0, 0
@@ -24,6 +44,9 @@ CALL("demo", SlashCmdList.WATERBOYREIMAGINED, "demo")
 check(NS.demo ~= nil and NS.demo.step == 1, "/wbr demo starts the tour at step 1")
 check(WaterboyReimaginedDB ~= real and NS.DB() ~= real, "the tour works on a copy of the saved settings")
 check(#NS.DB().ledger.entries >= 5, "the copy has made-up ledger rows")
+local leaks = Leaks()
+check(#leaks == 0, "no real character or player names in the tour (" .. table.concat(leaks, ", ") .. ")")
+check(#NS.KnownMages() == 3, "the tour lists 3 made-up mages")
 local panel = WaterboyReimaginedTourPanel
 check(panel and panel:IsShown(), "the tour panel shows")
 
@@ -59,7 +82,10 @@ CALL("done", panel.next:GetScript("OnClick"), panel.next)
 check(NS.demo == nil and not panel:IsShown(), "Done on the last step ends the tour")
 check(WaterboyReimaginedDB == real and NS.DB() == real, "the real settings are back")
 check(real.enabled == realEnabled and real.chatLog == "basic", "settings changed in the tour aren't kept")
-check(#real.ledger.entries == 1 and Count(NS.Profile(NS.BaseKey()).players) == realPlayers, "the real ledger and players are untouched")
+check(real.mages["Realalt Surname-Realrealm"] and real.profiles["Realalt Surname-Realrealm"] and NS.Profile("default").players["realfriend"],
+  "the real mages, profiles and players are back after the tour")
+check(NS.CharInfo(NS.CharKey()) == realMe, "this character goes by its real name again")
+check(#real.ledger.entries == 1 and Count(NS.Profile(NS.BaseKey()).players) == realPlayers + 1, "the real ledger and players are untouched")
 
 -- ending ways: a real trade, combat, logout
 CALL("demo ledger", SlashCmdList.WATERBOYREIMAGINED, "demo ledger")
@@ -117,3 +143,15 @@ NS.WhatsNewDecide()
 check(not pop():IsShown(), "a dev build of the same X.Y.Z doesn't pop up")
 CALL("whatsnew", SlashCmdList.WATERBOYREIMAGINED, "whatsnew")
 check(pop():IsShown(), "/wbr whatsnew shows it again")
+check(pop().sub:GetText():find("1.3.0", 1, true), "a test build's title says the version its notes are for (" .. tostring(pop().sub:GetText()) .. ")")
+version = "v1.2.0-13-g04cce46"
+CALL("whatsnew", SlashCmdList.WATERBOYREIMAGINED, "whatsnew")
+check(pop().sub:GetText():find("1.3.0", 1, true) and not pop().sub:GetText():find("1.2.0", 1, true),
+  "a 1.2.0 test build showing 1.3.0's notes says 1.3.0 (" .. tostring(pop().sub:GetText()) .. ")")
+-- screenshot mode hides the DEMO marker and the tour panel; next still steps
+CALL("demo limits", SlashCmdList.WATERBOYREIMAGINED, "demo limits")
+CALL("demo shots", SlashCmdList.WATERBOYREIMAGINED, "demo shots")
+check(not WaterboyReimaginedTourPanel:IsShown() and not WaterboyReimaginedConfig.wbrDemoMark:IsShown(), "screenshot mode hides the marker and the tour panel")
+CALL("demo next", SlashCmdList.WATERBOYREIMAGINED, "demo next")
+check(NS.demo.step == 4 and not WaterboyReimaginedTourPanel:IsShown(), "  /wbr demo next still steps, panel still hidden")
+CALL("demo off", SlashCmdList.WATERBOYREIMAGINED, "demo off")
