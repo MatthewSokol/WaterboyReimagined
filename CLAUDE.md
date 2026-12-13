@@ -68,8 +68,13 @@ dev-only) hides the DEMO marker. Tests: `tools/smoke-demo.lua`, and the `demo` a
 | settings | Trades tab on the player override Sample Priest | trades-profile.png |
 | loadouts | Loadouts tab and the Conjure now panel | loadouts-profile.png |
 | mages | Profiles tab (or the General tab's mage list) | none |
-| ledger | Ledger tab with made-up trades and tips in every category | ledger.png (new) |
+| ledger | Ledger tab with made-up trades and tips in every category | ledger.png |
+| (any step) | `/wbr demo <step>`, then `/wbr demo shots`: no marker, no tour panel | |
 | done | how to start for real, how to replay | none |
+| trades-default (outside the tour) | Trades tab on the Max level profile | trades-default.png |
+| loadouts-default (outside the tour) | Loadouts tab on the Max level profile | loadouts-default.png |
+
+Item tooltips go through `ns.ItemTooltip`: during the tour they are built by hand (SetText and AddLine), never set from an item, so other addons cannot add the player's data to them (the `demo` self-test checks it).
 
 ## Notes
 

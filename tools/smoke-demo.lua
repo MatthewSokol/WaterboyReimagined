@@ -155,3 +155,25 @@ check(not WaterboyReimaginedTourPanel:IsShown() and not WaterboyReimaginedConfig
 CALL("demo next", SlashCmdList.WATERBOYREIMAGINED, "demo next")
 check(NS.demo.step == 4 and not WaterboyReimaginedTourPanel:IsShown(), "  /wbr demo next still steps, panel still hidden")
 CALL("demo off", SlashCmdList.WATERBOYREIMAGINED, "demo off")
+
+-- tooltips in the tour are built by hand: never from an item, which other addons add the player's data to
+local links = 0
+rawset(GameTooltip, "SetHyperlink", function() links = links + 1 end)
+CALL("demo fill", SlashCmdList.WATERBOYREIMAGINED, "demo fill")
+local slot = WaterboyReimaginedTradePopup.slots[1]
+CALL("hover a slot", slot:GetScript("OnEnter"), slot)
+check(links == 0 and STUB_TT and #STUB_TT > 0, "a trade panel slot's tooltip in the tour is built by hand")
+check(NS.DemoBlocked("x", true), "  (the tour is running)")
+CALL("demo off", SlashCmdList.WATERBOYREIMAGINED, "demo off")
+CALL("hover after", slot:GetScript("OnEnter"), slot)
+-- the popup hid with the tour; hovering after uses the real item tooltip again
+check(links == 1, "after the tour, item tooltips are the game's own again")
+
+-- scenarios outside the tour, for the Max level screenshots
+for _, key in ipairs({ "trades-default", "loadouts-default" }) do
+  CALL("demo " .. key, SlashCmdList.WATERBOYREIMAGINED, "demo " .. key)
+  check(NS.demo and NS.demo.extra and NS.demo.extra.key == key and WaterboyReimaginedConfig:IsShown(), "/wbr demo " .. key .. " stages its scenario")
+  CALL("next", WaterboyReimaginedTourPanel.next:GetScript("OnClick"), WaterboyReimaginedTourPanel.next)
+  check(NS.demo and not NS.demo.extra and NS.demo.step == 1, "  Next from it goes to the tour's first step")
+  CALL("demo off", SlashCmdList.WATERBOYREIMAGINED, "demo off")
+end
