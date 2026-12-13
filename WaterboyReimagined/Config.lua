@@ -228,7 +228,7 @@ local function ItemTooltip(self, id, ...)
         GameTooltip:AddLine("The highest ranks the mage knows, counting down.", 1, 1, 1, true)
         GameTooltip:AddLine("Now: " .. ns.NAMES[item] .. " (rank " .. ns.ITEMS[item].rank .. ")", 1, 1, 1)
     elseif id then
-        GameTooltip:SetHyperlink("item:" .. id)
+        ns.ItemTooltip(GameTooltip, id)
     end
     for _, line in ipairs({ ... }) do GameTooltip:AddLine(line, 0.6, 0.8, 1) end
     GameTooltip:Show()
@@ -1435,6 +1435,13 @@ function ns.OpenConfig(field, key)
     if not frame then Build() end
     state.page, state.field, state.key = "trades", field, key
     frame:Show()
+    Refresh()
+end
+
+-- Show profile `key` on the open tab (the tour's Max level screenshots).
+function ns.ShowProfileInConfig(key)
+    if not frame then Build() end
+    state.profile = key
     Refresh()
 end
 

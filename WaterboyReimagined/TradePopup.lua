@@ -86,7 +86,7 @@ local function Build()
         b:SetScript("OnEnter", function(self)
             if not self.slot then return end
             GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-            GameTooltip:SetHyperlink("item:" .. ns.Resolve(self.slot))
+            ns.ItemTooltip(GameTooltip, ns.Resolve(self.slot))
             GameTooltip:AddLine("Right-click, Shift-click or x: leave out of this trade", 0.6, 0.8, 1)
             GameTooltip:Show()
         end)

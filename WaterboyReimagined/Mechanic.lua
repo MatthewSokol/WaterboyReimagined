@@ -314,6 +314,14 @@ local TESTS = {
                 Detail(d, "Trim", trimmed and "NOT refused" or "refused", trimmed and "fail" or "pass")
                 Detail(d, "Conjure, macros", ns.DemoBlocked("test", true) and "refused" or "NOT refused",
                     ns.DemoBlocked("test", true) and "pass" or "fail")
+                -- a tour tooltip is built by hand: no real item in it for other addons to add the player's data to
+                local tip = _G.WaterboyReimaginedTestTip
+                    or CreateFrame("GameTooltip", "WaterboyReimaginedTestTip", nil, "GameTooltipTemplate")
+                tip:SetOwner(WorldFrame, "ANCHOR_NONE")
+                ns.ItemTooltip(tip, ns.WATER[#ns.WATER])
+                local _, link = tip:GetItem()
+                tip:Hide()
+                Detail(d, "Tour tooltips", link and "hold a real item" or "built by hand", link and "fail" or "pass")
             end)
             ns.demo = nil
             if not ok then Detail(d, "Error", Plain(err), "fail") end

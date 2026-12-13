@@ -642,6 +642,20 @@ ns.Resolve, ns.SlotName, ns.ParseRelative, ns.TopRank = Resolve, SlotName, Parse
 ns.RELATIVE_COUNT, ns.NAMES, ns.AddToTrade = RELATIVE_COUNT, NAMES, AddToTrade
 function ns.DB() return db end
 
+-- An item's tooltip. During the tour it's built by hand (name, kind, rank): other addons add the player's own
+-- data (bag counts on alts, character names) to tooltips set from an item, and the tour must never show those.
+function ns.ItemTooltip(tt, id)
+    if not ns.demo then return tt:SetHyperlink("item:" .. id) end
+    local item = ns.ITEMS[id]
+    local name = (C_Item and C_Item.GetItemNameByID and C_Item.GetItemNameByID(id)) or ns.NAMES[id] or ("Item " .. id)
+    tt:SetText(name, 1, 1, 1)
+    if item then
+        local kind = item.kind == "gem" and "Mana gem" or item.kind == "water" and "Conjured water" or "Conjured food"
+        tt:AddLine(kind .. ", rank " .. item.rank, 1, 1, 1)
+    end
+    tt:AddLine("Tour: an example; your own items show after the tour.", 1, 0.3, 0.3, true)
+end
+
 -- The demo tour (Demo.lua) swaps the saved settings for an in-memory copy, and puts them back when it ends.
 function ns.SetDB(t)
     db = t

@@ -169,6 +169,17 @@ ns.DEMO_STEPS = {
             "/wbr demo replays the tour; /wbr help lists every command." } },
 }
 
+-- Scenarios outside the tour, for the listing's screenshots: the Trades and Loadouts tabs on the Max level
+-- (default) profile, which every mage builds on.
+ns.DEMO_EXTRAS = {
+    { key = "trades-default", frame = ConfigEdge,
+        enter = function() ns.OpenConfig("classes", "PRIEST"); ns.ShowProfileInConfig("default"); MarkConfig() end,
+        lines = { "Trades tab on the Max level profile: what each class gets on every mage that builds on it." } },
+    { key = "loadouts-default", frame = ConfigEdge,
+        enter = function() ns.OpenLoadouts("default"); MarkConfig() end,
+        lines = { "Loadouts tab on the Max level profile: the stacks every mage on it keeps solo, in a party and in a raid." } },
+}
+
 ---------------------------------------------------------------------------------------------------
 -- The tour panel: beside the right edge of the frame the step shows, or at the top center; draggable.
 ---------------------------------------------------------------------------------------------------
@@ -233,21 +244,23 @@ end
 
 local function Lines(s) return type(s.lines) == "function" and s.lines() or s.lines or {} end
 
-local function Show(i)
+-- `extra`: a scenario outside the tour (ns.DEMO_EXTRAS); Next from it goes to the tour's first step.
+local function Show(i, extra)
     local d, steps = ns.demo, ns.DEMO_STEPS
     i = math.max(1, math.min(i, #steps))
-    d.step = i
-    local s = steps[i]
+    d.step, d.extra = i, extra
+    local s = extra or steps[i]
     if s.enter then s.enter() end
     local lines = Lines(s)
+    local count = extra and "extra" or (i .. "/" .. #steps)
     -- The tour's lines always print, whatever the chat-logging level: the player asked for them.
-    for n, l in ipairs(lines) do ns.Print((n == 1 and ("Tour " .. i .. "/" .. #steps .. ": ") or "") .. l) end
+    for n, l in ipairs(lines) do ns.Print((n == 1 and ("Tour " .. count .. ": ") or "") .. l) end
     local p = Panel()
     p.text:SetText(table.concat(lines, "\n\n"))
     p:SetHeight(28 + (p.text:GetStringHeight() or 60) + 44)
-    p.count:SetText(i .. "/" .. #steps)
-    p.back:SetEnabled(i > 1)
-    p.next:SetText(i == #steps and "Done" or "Next")
+    p.count:SetText(count)
+    p.back:SetEnabled(not extra and i > 1)
+    p.next:SetText((not extra and i == #steps) and "Done" or "Next")
     p:Show()
     Place(s.frame and s.frame())
     UpdateMarks()
@@ -256,17 +269,21 @@ end
 function ns.DemoStep(delta)
     local d = ns.demo
     if not d then return ns.Print("The tour isn't running: /wbr demo starts it.") end
+    if d.extra then return Show(1) end
     if delta > 0 and d.step >= #ns.DEMO_STEPS then return ns.EndDemo() end
     Show(d.step + delta)
 end
 
+-- A tour step's index, or (nil, the scenario) for an extra one.
 local function Find(name)
     for i, s in ipairs(ns.DEMO_STEPS) do if s.key == name then return i end end
+    for _, s in ipairs(ns.DEMO_EXTRAS) do if s.key == name then return nil, s end end
 end
 
 function ns.StartDemo(name)
-    local at = name and Find(name)
-    if name and not at then return ns.Print("No tour step '" .. name .. "': /wbr demo list names them.") end
+    local at, extra
+    if name then at, extra = Find(name) end
+    if name and not (at or extra) then return ns.Print("No tour step '" .. name .. "': /wbr demo list names them.") end
     if InCombatLockdown() then return ns.Print("The tour can't start in combat.") end
     if TradeFrame and TradeFrame:IsShown() then return ns.Print("Close the trade window first, then /wbr demo.") end
     if ns.demo then ns.EndDemo(true) end
@@ -277,7 +294,7 @@ function ns.StartDemo(name)
     Stage(ns.DB())
     if ns.RearmConjure then ns.RearmConjure() end
     ns.Print("Tour: everything shown is made up, and nothing is traded, conjured or deleted. End tour (or /wbr demo off) ends it.")
-    Show(at or 1)
+    Show(at or 1, extra)
 end
 
 function ns.EndDemo(quiet)
@@ -307,7 +324,10 @@ function ns.DemoCommand(rest)
     if rest == "list" then
         local names = {}
         for _, s in ipairs(ns.DEMO_STEPS) do names[#names + 1] = s.key end
-        return ns.Print("Tour steps: " .. table.concat(names, ", ") .. " (/wbr demo <step>).")
+        local extras = {}
+        for _, s in ipairs(ns.DEMO_EXTRAS) do extras[#extras + 1] = s.key end
+        return ns.Print("Tour steps: " .. table.concat(names, ", ") .. "; outside the tour: " .. table.concat(extras, ", ")
+            .. " (/wbr demo <name>).")
     end
     if rest == "shots" then
         if ns.DemoShots then return ns.DemoShots() end
