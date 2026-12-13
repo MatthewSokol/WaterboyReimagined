@@ -300,7 +300,10 @@ end
 -- name, where ("PvP Horde") and level for a character key; live for this character, else as last recorded
 -- (older records fall back to the name in the key and the realm when it isn't this one).
 local function CharInfo(key)
-    if key == charKey then return FullName(), WhereLabel(), UnitLevel("player") end
+    -- during the tour this character goes by its made-up record (Demo.lua), never its real name
+    if key == charKey and not (ns.demo and db.mages[key] and db.mages[key].name) then
+        return FullName(), WhereLabel(), UnitLevel("player")
+    end
     local m = db.mages[key] or {}
     if m.name then return m.name, m.where, m.level end
     local name, realm = key:match("^(.-)%-(.*)$")
@@ -319,7 +322,7 @@ end
 -- Remember this character if it's a mage (and the highest ranks it can conjure), so its profile can be
 -- edited from any character.
 local function RecordMage()
-    if not isMage then return end
+    if not isMage or ns.demo then return end -- the tour's copy keeps its made-up names
     local m = db.mages[charKey] or {}
     db.mages[charKey] = m
     m.level = UnitLevel("player")

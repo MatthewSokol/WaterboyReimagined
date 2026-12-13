@@ -37,7 +37,11 @@ function ns.DemoMark(f, point, x, y)
     f.wbrDemoMark:SetShown(ns.demo ~= nil and not ns.demo.shots)
 end
 
-local function UpdateMarks() for _, f in ipairs(marked) do ns.DemoMark(f) end end
+local function UpdateMarks()
+    for _, f in ipairs(marked) do ns.DemoMark(f) end
+    -- screenshot mode: the tour panel hides too; /wbr demo next and back still step
+    if panel and ns.demo then panel:SetShown(not ns.demo.shots) end
+end
 ns.DemoUpdateMarks = UpdateMarks
 
 ---------------------------------------------------------------------------------------------------
@@ -47,8 +51,31 @@ ns.DemoUpdateMarks = UpdateMarks
 local HOUR, DAY = 3600, 86400
 local function Now() return (time and time()) or 0 end
 
+-- Made-up mages for the General tab's list and the profile pickers: this character included, so no real
+-- character or player name shows anywhere in the tour.
+local function StageNames(db)
+    local me = ns.CharKey()
+    local mine = db.mages[me] or {}
+    local level = UnitLevel("player") or 60
+    db.mages = {
+        [me] = { name = "Aldren Brightwater", where = "PvE Alliance", level = level,
+            water = mine.water, food = mine.food, gem = mine.gem },
+        ["Sample Frostmage-Demorealm"] = { name = "Sample Frostmage", where = "PvE Alliance", level = 60, water = 7, food = 7, gem = 4 },
+        ["Demo Arcanist-Demorealm"] = { name = "Demo Arcanist", where = "PvP Horde", level = 34, water = 4, food = 4, gem = 1 },
+    }
+    -- only this character's own profile stays (as the made-up Aldren); other characters' profiles go
+    for key in pairs(db.profiles) do
+        if key ~= "default" and key ~= me then db.profiles[key] = nil end
+    end
+    if db.uses then for key in pairs(db.uses) do if key ~= me then db.uses[key] = nil end end end
+    -- players set up by name are real people: none of them in the tour
+    for _, p in pairs(db.profiles) do p.players = {} end
+    for _, p in pairs(db.named or {}) do p.players = {} end
+end
+
 local function Stage(db)
     local now = Now()
+    StageNames(db)
     db.enabled = true
     db.autoGroupOnly, db.autoLimit, db.autoLimitCount, db.autoCounts = true, true, 1, nil
     -- a player override on the profile this character builds on: Sample Priest gets 3 water and a rank lower
@@ -73,6 +100,12 @@ end
 ---------------------------------------------------------------------------------------------------
 
 local function Config() return _G.WaterboyReimaginedConfig end
+-- The rightmost of the config window and the Conjure now panel beside it: the tour panel goes past both.
+local function ConfigEdge()
+    local m = _G.WaterboyReimaginedManualConjure
+    if m and m:IsShown() then return m end
+    return Config()
+end
 local function Popup() return _G.WaterboyReimaginedTradePopup end
 local function HideAll()
     if ns.HideTradePopup then ns.HideTradePopup() end
@@ -97,19 +130,16 @@ ns.DEMO_STEPS = {
         lines = { "When someone opens a trade with your mage, the stacks their class wants go in by themselves. You check them and press Trade.",
             "When a trade isn't filled for you, this panel shows beside the trade window: Add to trade puts the stacks in; right-click a slot to leave it out.",
             "Here Sample Warrior would get food: warriors don't drink." } },
-    { key = "limits", frame = Config,
+    { key = "limits", frame = ConfigEdge,
         enter = function() ns.HideTradePopup(); ns.OpenGeneral(); MarkConfig() end,
         lines = { "General tab: Fill trades automatically, and its two limits, both on by default.",
             "Only for party and raid members: strangers get the panel instead. Limit automatic trades per session: 1 per player, then the panel.",
             "Chat logging (Basic) says why a trade wasn't filled." } },
-    { key = "settings", frame = Config,
+    { key = "settings", frame = ConfigEdge,
         enter = function() ns.OpenConfig("players", "sample priest"); MarkConfig() end,
         lines = { "Trades tab: what each class gets, and overrides for players by name. Sample Priest gets 3 top water and 1 a rank lower.",
             "Drag water and food onto the 6 slots. Ranks are relative (top, -1), so they move up as you learn new ones." } },
-    { key = "loadouts", frame = function()
-            local m = _G.WaterboyReimaginedManualConjure
-            return (m and m:IsShown()) and m or Config()
-        end,
+    { key = "loadouts", frame = ConfigEdge,
         enter = function()
             ns.OpenLoadouts()
             MarkConfig()
@@ -118,7 +148,7 @@ ns.DEMO_STEPS = {
         lines = { "Loadouts tab: what to keep in your bags solo, in a party and in a raid. Put macro on cursor gives you the Waterboy macro.",
             "Each press of the macro restacks, then conjures one thing your loadout is short of, until chat says Loadout complete.",
             "Conjure now: your top ranks and mana gems, one click each. In the tour nothing is cast." } },
-    { key = "mages", frame = Config,
+    { key = "mages", frame = ConfigEdge,
         enter = function()
             if ns.ProfilesOn() then ns.OpenProfiles() else ns.OpenGeneral() end
             MarkConfig()
@@ -128,7 +158,7 @@ ns.DEMO_STEPS = {
                 ns.ProfilesOn() and "Profiles tab: Max level, Levelling and your own; the picker top left says which one you're editing."
                     or "General tab: the mages on this account. The picker top left of Trades and Loadouts says which profile you're editing." }
         end },
-    { key = "ledger", frame = Config,
+    { key = "ledger", frame = ConfigEdge,
         enter = function() ns.OpenLedger(); MarkConfig() end,
         lines = { "Ledger tab: who you gave water and food to, and their tips, for this session, today and the last 7 days.",
             "Filter by Group, Raid, Guild, Friend or Other; By person shows the generous ones and the ones who never tip.",
@@ -189,6 +219,7 @@ local function Panel()
     p.stop:SetPoint("BOTTOM", 0, 10)
     p.stop:SetScript("OnClick", function() ns.EndDemo() end)
     ns.DemoMark(p, "TOPLEFT", 10, -6)
+    p.wbrNoMark = true -- the panel itself hides in screenshot mode (UpdateMarks)
     panel = p
     return p
 end
