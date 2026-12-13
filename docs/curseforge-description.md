@@ -53,14 +53,18 @@ panel beside the trade window shows what they'd get, and **Add to trade** puts i
 
 | | |
 |---|---|
-| ![General tab](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/general.png) | ![Loadouts tab on a mage's profile](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/loadouts-profile.png) |
-| General tab | Loadouts: the macro, Trim and Make extra, with the Conjure now panel beside it |
-| ![Loadouts tab on the default profile](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/loadouts-default.png) | ![Trades tab on a mage's profile](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/trades-profile.png) |
-| Loadouts on the default profile | Trades: a class setting on a mage's profile |
-| ![Trades tab on the default profile](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/trades-default.png) | ![Trade panel next to the trade window](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/trade-panel.png) |
-| Trades: the same class on the default profile | With auto-fill off: the panel beside the trade window |
+| ![General tab](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/general.png) | ![Loadouts tab](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/loadouts-profile.png) |
+| General tab: Fill trades automatically and its two limits | Loadouts: the macro, Trim and Make extra, with the Conjure now panel beside it |
+| ![Ledger tab](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/ledger.png) | ![Profiles tab](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/profiles.png) |
+| Ledger: who got water and food, and who tipped | Profiles: which one a mage uses, Save as and Reset to |
+| ![Trades tab on a player setting](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/trades-profile.png) | ![Trade panel](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/trade-panel.png) |
+| Trades: a player's own setting | The trade panel, when a trade isn't filled automatically |
+| ![Trades tab on the default profile](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/trades-default.png) | ![Loadouts tab on the default profile](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/loadouts-default.png) |
+| Trades on the Max level profile | Loadouts on the Max level profile |
+| ![What's new window](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/whats-new.png) | |
+| What's new, after an update | |
 
-Every character, player and realm name in these screenshots is blurred. "Grimbold" is the addon's own made-up
+Every name in these screenshots is made up (the `/wbr demo` tour's), or blurred. "Grimbold" is the addon's own made-up
 example.
 
 ## Conjuring
