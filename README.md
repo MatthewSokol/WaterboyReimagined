@@ -55,7 +55,7 @@ panel beside the trade window shows what they'd get, and **Add to trade** puts i
 | | |
 |---|---|
 | ![General tab](docs/screenshots/general.png) | ![Loadouts tab on a mage's profile](docs/screenshots/loadouts-profile.png) |
-| General tab | Loadouts on a mage's profile, with the macro and its icon picker |
+| General tab | Loadouts: the macro, Trim and Make extra, with the Conjure now panel beside it |
 | ![Loadouts tab on the default profile](docs/screenshots/loadouts-default.png) | ![Trades tab on a mage's profile](docs/screenshots/trades-profile.png) |
 | Loadouts on the default profile | Trades: a class setting on a mage's profile |
 | ![Trades tab on the default profile](docs/screenshots/trades-default.png) | ![Trade panel next to the trade window](docs/screenshots/trade-panel.png) |
