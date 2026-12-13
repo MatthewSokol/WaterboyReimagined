@@ -80,6 +80,20 @@ function ns.WhatsNewProblems()
     return problems
 end
 
+-- The version a What's new window's title shows: the running X.Y.Z, or the newest version its lines list when
+-- that's newer (a test build of the next version shows the next version's notes).
+function ns.WhatsNewTitleVersion(lines)
+    local v = ns.RunningVersion()
+    for _, l in ipairs(lines or {}) do
+        local listed = l:match("^|cffffd200(%d+%.%d+%.%d+)|r$")
+        if listed then
+            if not v or ns.CompareVersions(listed, v) > 0 then v = listed end
+            break
+        end
+    end
+    return v
+end
+
 local popup
 
 local function Popup()
@@ -135,7 +149,8 @@ end
 -- the upcoming version's lines too).
 function ns.ShowWhatsNew(kind, lines)
     local f = Popup()
-    local v = ns.RunningVersion()
+    if kind ~= "welcome" then lines = lines or ns.WhatsNewLines(nil, (not ns.IsDevBuild()) and ns.RunningVersion() or nil) end
+    local v = kind == "welcome" and ns.RunningVersion() or ns.WhatsNewTitleVersion(lines)
     f.title:SetText(kind == "welcome" and "Welcome to Waterboy Reimagined" or "Waterboy Reimagined: what's new")
     f.sub:SetText(v and ("Version " .. v .. (ns.IsDevBuild() and " (test build)" or "")) or "")
     local body
@@ -143,7 +158,6 @@ function ns.ShowWhatsNew(kind, lines)
         body = "On your mage, trades fill themselves with the water and food each class wants, and one macro "
             .. "conjures your stock.\n\nType /wbr or click the minimap button to set it up. /wbr help lists the commands."
     else
-        lines = lines or ns.WhatsNewLines(nil, (not ns.IsDevBuild()) and v or nil)
         body = table.concat(lines, "\n")
     end
     f.text:SetText(body .. "\n\nNew here? Take the tour: about two minutes, nothing is traded or conjured.")
