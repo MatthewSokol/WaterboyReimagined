@@ -52,6 +52,8 @@ panel beside the trade window shows what they'd get, and **Add to trade** puts i
 
 ## Screenshots
 
+![The tour, /wbr demo: General, Trades, Loadouts, Profiles and Ledger](docs/screenshots/tour.gif)
+
 | | |
 |---|---|
 | ![General tab](docs/screenshots/general.png) | ![Loadouts tab](docs/screenshots/loadouts-profile.png) |
