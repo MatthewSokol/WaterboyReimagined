@@ -35,6 +35,10 @@ docs/logo.png
 - docs/screenshots/loadouts-default.png | Stacks to keep solo, in a party and in a raid, and the one macro that conjures them.
 - docs/screenshots/loadouts-profile.png | A mage's own loadout, with the macro icon picker and what's missing right now.
 - docs/screenshots/general.png | General settings, the mages on your account, and Conjure now buttons.
+- docs/screenshots/ledger.png | The Ledger: who got your water and food, and who tipped, by group, raid, guild, friend or stranger.
+- docs/screenshots/profiles.png | Profiles: Max level, Levelling or your own, and which one each mage uses.
+- docs/screenshots/whats-new.png | What's new after each update, with a button to take the tour.
+- docs/screenshots/tour.gif | The two-minute tour (/wbr demo) steps through every tab with made-up players and trades.
 
 ## Description
 README.md
