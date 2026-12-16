@@ -5,7 +5,7 @@ Fills the trade window with the water and food each class or friend wants, and c
 macro press at a time. Mage water and food, handed out and kept in stock, on WoW Forever, inspired by
 Gello's original Waterboy from 2005.
 
-![The trade panel beside the trade window: the stacks a warlock gets, with Add to trade](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/trade-panel.png)
+![The trade panel: the stacks a warrior gets, with Add to trade](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/trade-panel.png)
 
 ## What makes this Waterboy different
 
@@ -51,7 +51,7 @@ panel beside the trade window shows what they'd get, and **Add to trade** puts i
 
 ## Screenshots
 
-![The tour, /wbr demo: General, Trades, Loadouts, Profiles and Ledger](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/tour.gif)
+![The config window, tab by tab: General, Trades, Loadouts, Profiles and Ledger, with made-up players](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/tour.gif)
 
 | | |
 |---|---|
