@@ -393,12 +393,24 @@ local function WatchExtraIdle()
     C_Timer.After(EXTRA_IDLE + 1, function() EndExtraIfIdle() end)
 end
 
+-- Other addons' temporary orders (Orders.lua) on top, never scaled by extra rounds; each one is a share
+-- after the group's for the "by character" order.
+local function WithOrders(ctx)
+    for _, o in ipairs(ns.Orders and ns.Orders() or {}) do
+        local share = { role = "ORDER", need = {} }
+        for _, slot in ipairs(o.entry.slots) do AddItems(ctx.need, slot, 1); AddItems(share.need, slot, 1) end
+        ctx.shares[#ctx.shares + 1] = share
+    end
+    return ctx
+end
+
 -- What to keep right now, scaled for extra rounds. With `advance`, a finished extra round starts the next.
 -- Returns need, group, members, rounds (0 = no extra), ctx (for NextConjure: need, shares, order).
 local function CurrentNeed(advance)
     local need, group, members, shares, order, gemOrder = Targets()
     if not extra then
-        return need, group, members, 0, { need = need, shares = shares, order = order, gemOrder = gemOrder }
+        local ctx = WithOrders({ need = need, shares = shares, order = order, gemOrder = gemOrder })
+        return ctx.need, group, members, 0, ctx
     end
     local function scale(t) -- extra rounds make more water and food; you still only carry one of each gem
         local s = {}
@@ -408,7 +420,7 @@ local function CurrentNeed(advance)
     local function scaled()
         local sh = {}
         for i, share in ipairs(shares) do sh[i] = { role = share.role, need = scale(share.need) } end
-        return { need = scale(need), shares = sh, order = order, gemOrder = gemOrder }
+        return WithOrders({ need = scale(need), shares = sh, order = order, gemOrder = gemOrder })
     end
     local ctx = scaled()
     if advance and next(ctx.need) and not NextConjure(ctx) then
@@ -744,6 +756,9 @@ end
 
 function ns.MacroText() return MACRO_BODY end -- the copyable part; the made macro adds #showtooltip
 
+-- Re-aim the button and the macro's tooltip now (an order came or went). No-op in combat; never casts.
+function ns.UpdateConjure() Update() end
+
 -- What the next macro press would conjure right now (itemID, have, need), without pressing it. For tests.
 function ns.NextConjureNow()
     local _, _, _, _, ctx = CurrentNeed(false)
@@ -757,6 +772,10 @@ function ns.LoadoutStatus()
         .. (ctx.gemOrder == "last" and "last" or "first")
         .. (members > 0 and (" (" .. members .. " players' trade settings added)") or "")
         .. (servedCount > 0 and (" (" .. servedCount .. " already served: /wbr served)") or "") }
+    for _, o in ipairs(ns.Orders and ns.Orders() or {}) do
+        lines[#lines + 1] = string.format("|cff69ccf0Order: %s, %d water + %d food stacks (from %s), %d min left|r",
+            o.name, o.water, o.food, o.source, math.ceil(ns.OrderLeft(o) / 60))
+    end
     if rounds > 0 then
         lines[#lines + 1] = string.format("|cff69ccf0Making extra: round %d, ends in %ds without a conjure|r",
             rounds, math.ceil(ExtraLeft()))

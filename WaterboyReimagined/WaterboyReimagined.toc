@@ -27,6 +27,7 @@ Conjure.lua
 Served.lua
 Trim.lua
 Ledger.lua
+Orders.lua
 Profiles.lua
 LedgerTab.lua
 Config.lua
