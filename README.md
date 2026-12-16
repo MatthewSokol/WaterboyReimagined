@@ -305,8 +305,8 @@ Planned, in no particular order:
 - **Vending machine:** a Vend mode with a minimum tip per stack. While the tip is too low, a stack comes back
   out of the trade every 3 seconds.
 - **Water expiration timer (hopefully):** how long your conjured water has left.
-- **Your requests (maybe):** ideas are welcome as
-  [GitHub issues](https://github.com/MatthewSokol/WaterboyReimagined/issues). No promises.
+- **Your requests (maybe):** ideas are welcome in the comments on
+  [CurseForge](https://www.curseforge.com/wow/addons/waterboy-reimagined). No promises.
 
 <!-- feature-status:start -->
 ## Feature status
@@ -347,7 +347,7 @@ Done, not released yet.
 
 ## Support
 
-Bugs and ideas: [GitHub issues](https://github.com/MatthewSokol/WaterboyReimagined/issues) or the comments on
+Bugs and ideas: the comments on
 [CurseForge](https://www.curseforge.com/wow/addons/waterboy-reimagined).
 
 ## Credits
