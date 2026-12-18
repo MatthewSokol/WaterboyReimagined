@@ -14,4 +14,7 @@ Work to pick from. One line per item: `- [ ] **Title:** what and why (source; le
 
 ## Later
 
+- [ ] **Screenshot retakes** #screenshot-retake: 1 minor shot from the 2026-12-18 listing sweep. Do it while working on this mod, or in the next broad screenshot sweep (screenshot sweep 2026-12-18; level: none)
+  - [ ] `docs/screenshots/loadouts-profile.png`: bright orange-red world shows around and below the Conjure now panel, between the tabs and beside the close button. Staging: WaterboyReimagined only, on a mage out of combat in a dark indoor spot; `/wbr demo loadouts`, then `/wbr demo shots clean`; Conjure now panel docked right of the window; capture the window plus the panel with the cursor off it; `/wbr demo off` after.
+
 ## Done
