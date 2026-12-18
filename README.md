@@ -56,16 +56,14 @@ panel beside the trade window shows what they'd get, and **Add to trade** puts i
 
 | | |
 |---|---|
-| ![General tab](docs/screenshots/general.png) | ![Loadouts tab](docs/screenshots/loadouts-profile.png) |
-| General tab: Fill trades automatically and its two limits | Loadouts: the macro, Trim and Make extra, with the Conjure now panel beside it |
-| ![Ledger tab](docs/screenshots/ledger.png) | ![Profiles tab](docs/screenshots/profiles.png) |
-| Ledger: who got water and food, and who tipped | Profiles: which one a mage uses, Save as and Reset to |
 | ![Trades tab on a player setting](docs/screenshots/trades-profile.png) | ![Trade panel](docs/screenshots/trade-panel.png) |
 | Trades: a player's own setting | The trade panel, when a trade isn't filled automatically |
 | ![Trades tab on the default profile](docs/screenshots/trades-default.png) | ![Loadouts tab on the default profile](docs/screenshots/loadouts-default.png) |
 | Trades on the Max level profile | Loadouts on the Max level profile |
-| ![What's new window](docs/screenshots/whats-new.png) | |
-| What's new, after an update | |
+| ![Loadouts tab](docs/screenshots/loadouts-profile.png) | ![Ledger tab](docs/screenshots/ledger.png) |
+| Loadouts: the macro, Trim and Make extra, with the Conjure now panel beside it | Ledger: who got water and food, and who tipped |
+| ![Profiles tab](docs/screenshots/profiles.png) | |
+| Profiles: which one a mage uses, Save as and Reset to | |
 
 Every name in these screenshots is made up (the `/wbr demo` tour's), or blurred. "Grimbold" is the addon's own made-up
 example.
