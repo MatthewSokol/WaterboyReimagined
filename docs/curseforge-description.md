@@ -310,6 +310,9 @@ Planned, in no particular order:
 
 ### Released
 
+- **Tour:** `/wbr demo` walks you through every feature in the real windows, with made-up players, trades and tips. A small panel has Back, Next and End tour; nothing is traded, conjured or deleted, and your settings and ledger aren't touched. Every window shows DEMO while it runs.
+- **Welcome and What's new:** a small window once after a fresh install, or after an update with the highlights since the version you last saw, with a **Take the tour** button. `/wbr whatsnew` shows it again.
+- **Auto-trade limits:** two options under **Fill trades automatically**, both on by default: **Only for party and raid members**, and **Limit automatic trades per session** (1 per player by default). A trade they hold back shows the trade panel (Add to trade) instead, and chat says why (Basic).
 - **Ledger:** a new tab (and `/wbr ledger`) with who you handed water and food, their tip, and where they stood (your group, raid, Real ID friend, friend, guild or others), filtered by that; a **By person** view with the best tippers on top and those who never tipped at the bottom; tips for water and for ports; and totals for this session, today and the last 7 days. Chat says when the group goal moves (Basic).
 - **Trim extras:** delete one stack of conjured water or food beyond your loadout per press: the **Trim** button (Loadouts tab), `/wbr trim`, a **Waterboy Trim** macro (the **Trim macro** button) and its keybinding, or the Waterboy macro itself with **Trim extras on macro press** on (General tab). Never below the loadout, never a mana gem.
 - **Served players:** once a trade gave someone your water or food, the party and raid loadouts' + group's trades leave their share out for 90 minutes, so the macro doesn't conjure it again. `/wbr served` lists them, `/wbr served clear` forgets them.
@@ -331,14 +334,6 @@ Planned, in no particular order:
 - **Conjure now:** buttons beside the config window for your highest and 2nd highest water and food, one cast per click. Ranks you haven't learned yet are greyed out.
 - **Minimap button:** left-click opens the window, right-click the Loadouts tab, hover for your loadout; drag it around the minimap, or hide it (General tab, `/wbr minimap`).
 - **WoW Forever names:** mages and players go by their full name (first name and surname), and mages show their ruleset and faction instead of the realm's long name.
-
-### In development
-
-Done, not released yet.
-
-- **Tour:** `/wbr demo` walks you through every feature in the real windows, with made-up players, trades and tips. A small panel has Back, Next and End tour; nothing is traded, conjured or deleted, and your settings and ledger aren't touched. Every window shows DEMO while it runs.
-- **Welcome and What's new:** a small window once after a fresh install, or after an update with the highlights since the version you last saw, with a **Take the tour** button. `/wbr whatsnew` shows it again.
-- **Auto-trade limits:** two options under **Fill trades automatically**, both on by default: **Only for party and raid members**, and **Limit automatic trades per session** (1 per player by default). A trade they hold back shows the trade panel (Add to trade) instead, and chat says why (Basic).
 
 <!-- feature-status:end -->
 

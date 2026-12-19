@@ -347,29 +347,29 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 </details>
 
 <details open>
-<summary><b>2.2.56 Auto-trade limits (#56)</b> · open PR</summary>
+<summary><b>2.2.56 Auto-trade limits (#56)</b> · released in 1.3.0 (unplayed rows: known issues, queued in Mod Todo)</summary>
 
-- [ ] 2.2.56.1 `[beta]` General tab: **Only for party and raid members** and **Limit automatic trades per session to
+- [ ] 2.2.56.1 `[backlog]` General tab: **Only for party and raid members** and **Limit automatic trades per session to
       [1] per player** sit under Fill trades automatically, both ticked; untick Fill and they grey out
-- [ ] 2.2.56.2 `[release]` In a party: a member's first trade fills itself; after it completes, their next trade shows
+- [ ] 2.2.56.2 `[backlog]` In a party: a member's first trade fills itself; after it completes, their next trade shows
       the trade panel and chat says "already traded 1 time this session" (Basic) `[auto validated · journal: trade-held]`
-- [ ] 2.2.56.3 `[release]` Someone outside your party or raid opens a trade: the trade panel, not filled
+- [ ] 2.2.56.3 `[backlog]` Someone outside your party or raid opens a trade: the trade panel, not filled
 - [ ] 2.2.56.4 `[backlog]` Set the limit to 2, or untick it: a member's second trade fills itself again; a /reload
       keeps the count, logging in starts it over
 
 </details>
 
 <details open>
-<summary><b>2.2.57 Tour and What's new (#57)</b> · open PR</summary>
+<summary><b>2.2.57 Tour and What's new (#57)</b> · released in 1.3.0 (unplayed rows: known issues, queued in Mod Todo)</summary>
 
-- [ ] 2.2.57.1 `[beta]` `/wbr demo`: click Next through all 8 steps. Each shows its window with DEMO, the panel
+- [ ] 2.2.57.1 `[backlog]` `/wbr demo`: click Next through all 8 steps. Each shows its window with DEMO, the panel
       sits beside it, chat repeats the lines; on the trade panel step, Add to trade says "Not during the tour"
-- [ ] 2.2.57.2 `[beta]` During the tour, press the Waterboy macro, a Conjure now button and `/wbr trim`: nothing is
+- [ ] 2.2.57.2 `[backlog]` During the tour, press the Waterboy macro, a Conjure now button and `/wbr trim`: nothing is
       cast or deleted. End tour: your own settings, players and Ledger are back
-- [ ] 2.2.57.3 `[beta]` `/wbr whatsnew`: the window lists 1.3.0's highlights; Take the tour starts the tour
-- [ ] 2.2.57.4 `[release]` After installing the 1.3.0 Beta over 1.2.0, the What's new window shows once a few
+- [ ] 2.2.57.3 `[backlog]` `/wbr whatsnew`: the window lists 1.3.0's highlights; Take the tour starts the tour
+- [ ] 2.2.57.4 `[backlog]` After installing the 1.3.0 Beta over 1.2.0, the What's new window shows once a few
       seconds after login; it doesn't show again after `/reload`
-- [ ] 2.2.57.5 `[release]` `/wbr test` (or Mechanic's Tests tab) passes "Tour: nothing is traded, conjured or
+- [ ] 2.2.57.5 `[backlog]` `/wbr test` (or Mechanic's Tests tab) passes "Tour: nothing is traded, conjured or
       deleted" and "What's new highlights" `auto validated`
 
 </details>
