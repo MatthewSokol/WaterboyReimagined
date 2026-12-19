@@ -4,6 +4,8 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-19
+
 ### Added
 
 - **Tour:** `/wbr demo` walks you through every feature in the real windows, with made-up players, trades and
