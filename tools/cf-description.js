@@ -10,13 +10,16 @@ const args = process.argv.slice(2);
 const at = args.indexOf("--images");
 const RAW = at >= 0 ? args[at + 1].replace(/\/$/, "")
   : "https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main";
+// docs/curseforge-images.json maps repo image paths to their CurseForge gallery URLs (so the page shows no GitHub links).
+const IMAGES_JSON = path.join(root, "docs", "curseforge-images.json");
+const CF = at < 0 && fs.existsSync(IMAGES_JSON) ? JSON.parse(fs.readFileSync(IMAGES_JSON, "utf8")) : {};
 const BLOB = "https://github.com/MatthewSokol/WaterboyReimagined/blob/main";
 
 let md = fs.readFileSync(path.join(root, "README.md"), "utf8").replace(/\r\n/g, "\n");
 md = md.replace(/^# .*\n+/, "");                                  // CurseForge shows the name as the page title
 md = md.replace(/^<img src="docs\/logo\.png"[^>]*>\n+/m, "");     // and the logo as the avatar
 md = md.replace(/\n## Development\n[\s\S]*?(?=\n## |$)/, "\n");   // repo-only
-md = md.replace(/(!\[[^\]]*\]\()(docs\/[^)\s]+)\)/g, (m, a, p) => `${a}${RAW}/${p})`);
+md = md.replace(/(!\[[^\]]*\]\()(docs\/[^)\s]+)\)/g, (m, a, p) => `${a}${CF[p] || RAW + "/" + p})`);
 md = md.replace(/(\]\()((?:RELEASING|TESTING|CHANGELOG|LICENSE)[^)\s]*)\)/g, (m, a, p) => `${a}${BLOB}/${p})`);
 md = md.replace(/\[([^\]]+)\]\(#[a-z0-9-]+\)/g, "$1");                // in-page links may not work there
 md = md.replace(/\n{3,}/g, "\n\n").trim() + "\n";

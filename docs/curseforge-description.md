@@ -5,7 +5,7 @@ Fills the trade window with the water and food each class or friend wants, and c
 macro press at a time. Mage water and food, handed out and kept in stock, on WoW Forever, inspired by
 Gello's original Waterboy from 2005.
 
-![The trade panel: the stacks a warrior gets, with Add to trade](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/trade-panel.png)
+![The trade panel: the stacks a warrior gets, with Add to trade](https://media.forgecdn.net/attachments/2437/700/01-trade-panel-png.png)
 
 ## What makes this Waterboy different
 
@@ -51,17 +51,17 @@ panel beside the trade window shows what they'd get, and **Add to trade** puts i
 
 ## Screenshots
 
-![The config window, tab by tab: General, Trades, Loadouts, Profiles and Ledger, with made-up players](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/tour.gif)
+![The config window, tab by tab: General, Trades, Loadouts, Profiles and Ledger, with made-up players](https://media.forgecdn.net/attachments/2437/699/08-tour-gif.gif)
 
 | | |
 |---|---|
-| ![Trades tab on a player setting](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/trades-profile.png) | ![Trade panel](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/trade-panel.png) |
+| ![Trades tab on a player setting](https://media.forgecdn.net/attachments/2437/702/03-trades-profile-png.png) | ![Trade panel](https://media.forgecdn.net/attachments/2437/700/01-trade-panel-png.png) |
 | Trades: a player's own setting | The trade panel, when a trade isn't filled automatically |
-| ![Trades tab on the default profile](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/trades-default.png) | ![Loadouts tab on the default profile](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/loadouts-default.png) |
+| ![Trades tab on the default profile](https://media.forgecdn.net/attachments/2437/701/02-trades-default-png.png) | ![Loadouts tab on the default profile](https://media.forgecdn.net/attachments/2437/703/04-loadouts-default-png.png) |
 | Trades on the Max level profile | Loadouts on the Max level profile |
-| ![Loadouts tab](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/loadouts-profile.png) | ![Ledger tab](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/ledger.png) |
+| ![Loadouts tab](https://media.forgecdn.net/attachments/2437/704/05-loadouts-profile-png.png) | ![Ledger tab](https://media.forgecdn.net/attachments/2437/705/06-ledger-png.png) |
 | Loadouts: the macro, Trim and Make extra, with the Conjure now panel beside it | Ledger: who got water and food, and who tipped |
-| ![Profiles tab](https://raw.githubusercontent.com/MatthewSokol/WaterboyReimagined/main/docs/screenshots/profiles.png) | |
+| ![Profiles tab](https://media.forgecdn.net/attachments/2437/698/07-profiles-png.png) | |
 | Profiles: which one a mage uses, Save as and Reset to | |
 
 Every name in these screenshots is made up (the `/wbr demo` tour's), or blurred. "Grimbold" is the addon's own made-up
