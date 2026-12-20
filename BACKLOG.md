@@ -1,20 +1,20 @@
 # Backlog
 
-Work to pick from. One line per item: `- [ ] **Title:** what and why (source; level)`.
+Work to pick from. One line per item: `- [ ] P3 **Title:** what and why (source; level)`.
 
 ## Inbox
 
 ## Next
 
-- [ ] **Trades fit the recipient's level:** "highest water" and "2nd highest" mean the highest the person you trade can use, by default (today a lowbie can get water they can't drink yet). Trades with anyone, plus the + group's trades count in party loadouts. A fix: 1.1.1 (user, 2026-11-30; level: small)
-- [ ] **Raids: summoners, not clickers:** with + group's trades in a raid, low-level warlocks (summoners) get water they can use; other low-level members (clickers on alts) get nothing, by default. Open: what counts as low level (below the mage, below the raid's usual level?), and a setting to turn it off. A feature: 1.2.0 (user, 2026-11-30; level: medium)
+- [ ] P2 **Trades fit the recipient's level:** "highest water" and "2nd highest" mean the highest the person you trade can use, by default (today a lowbie can get water they can't drink yet). Trades with anyone, plus the + group's trades count in party loadouts. A fix: 1.1.1 (user, 2026-11-30; level: small)
+- [ ] P3 **Raids: summoners, not clickers:** with + group's trades in a raid, low-level warlocks (summoners) get water they can use; other low-level members (clickers on alts) get nothing, by default. Open: what counts as low level (below the mage, below the raid's usual level?), and a setting to turn it off. A feature: 1.2.0 (user, 2026-11-30; level: medium)
 
-- [ ] **Auto-trade by who it is:** separate switches in the settings to fill trades automatically for guild members, friends, and party or raid members (anyone else: the trade panel). Next release (user, 2026-11-30; level: small)
-- [ ] **Auto-trade backoff:** after a trade with someone that included water or food, don't auto-fill their trades again for a while (default about 90 minutes to 2 hours, adjustable); the trade panel still offers Add to trade. Next release (user, 2026-11-30; level: small)
+- [ ] P3 **Auto-trade by who it is:** separate switches in the settings to fill trades automatically for guild members, friends, and party or raid members (anyone else: the trade panel). Next release (user, 2026-11-30; level: small)
+- [ ] P4 **Auto-trade backoff:** after a trade with someone that included water or food, don't auto-fill their trades again for a while (default about 90 minutes to 2 hours, adjustable); the trade panel still offers Add to trade. Next release (user, 2026-11-30; level: small)
 
 ## Later
 
-- [ ] **Screenshot retakes** #screenshot-retake: 1 minor shot from the 2026-12-18 listing sweep. Do it while working on this mod, or in the next broad screenshot sweep (screenshot sweep 2026-12-18; level: none)
+- [ ] P3 **Screenshot retakes** #screenshot-retake: 1 minor shot from the 2026-12-18 listing sweep. Do it while working on this mod, or in the next broad screenshot sweep (screenshot sweep 2026-12-18; level: none)
   - [ ] `docs/screenshots/loadouts-profile.png`: bright orange-red world shows around and below the Conjure now panel, between the tabs and beside the close button. Staging: WaterboyReimagined only, on a mage out of combat in a dark indoor spot; `/wbr demo loadouts`, then `/wbr demo shots clean`; Conjure now panel docked right of the window; capture the window plus the panel with the cursor off it; `/wbr demo off` after.
 
 ## Done
