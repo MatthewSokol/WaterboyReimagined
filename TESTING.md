@@ -90,7 +90,7 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 <details open>
 <summary><b>2.1 Smoke</b> (standing)</summary>
 
-- [ ] 2.1.1 `[beta]` `[P2]` **Clean install:** `wow-env profile clean --addon WaterboyReimagined` (Claude, game closed); start the
+- [ ] 2.1.1 `[release]` `[P2]` **Clean install:** `wow-env profile clean --addon WaterboyReimagined` (Claude, game closed); start the
       game, log in on the mage: no Lua errors, the minimap button is there `[auto validated · journal: install-clean]`
 - [ ] 2.1.2 `[backlog]` `[P3]` Self-tests pass at login `[auto validated · journal: selftest]`
 - [ ] 2.1.3 `[backlog]` `[P3]` `/wbr list` shows the default class settings; `/wbr test priest` says what a priest gets
@@ -98,7 +98,7 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
       no Lua errors, spot-check a trade and a macro press `[auto validated · journal: install-no-mechanic]`
 - [ ] 2.1.5 `[backlog]` `[P3]` Gate without Mechanic: `release-check.js --no-mechanic` is GREEN
       `[auto executed · when the game exits]` `[auto validated · gate]`
-- [ ] 2.1.6 `[beta]` `[P2]` **Upgrade:** Claude runs `wow-env restore`, then `wow-env profile upgrade --addon WaterboyReimagined
+- [ ] 2.1.6 `[release]` `[P2]` **Upgrade:** Claude runs `wow-env restore`, then `wow-env profile upgrade --addon WaterboyReimagined
       --from v<previous>`; log in: settings, loadouts and the macro icon are kept `[auto validated · journal: install-upgrade]`
 - [ ] 2.1.7 `[backlog]` `[P3]` `/reload` a few times: no errors
 - [ ] 2.1.8 `[backlog]` `[P3]` **Chat logging:** a fresh install starts at Off; your saved Basic or Verbose stays after updates. On
@@ -256,7 +256,7 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 <details open>
 <summary><b>2.2.15 Profiles (#29, #30, #31, #39)</b> · open PR</summary>
 
-- [ ] 2.2.15.1 `[beta]` `[P1]` Always on: there's a **Profiles** tab, and the Profile dropdown lists Profiles (Max level,
+- [ ] 2.2.15.1 `[release]` `[P2]` Always on: there's a **Profiles** tab, and the Profile dropdown lists Profiles (Max level,
       Levelling), then Characters; Max level has your old Default settings
 - [ ] 2.2.15.2 `[backlog]` `[P3]` `/wbr profiles` lists them and says which one this character uses `[auto validated · journal: profiles]`
 - [ ] 2.2.15.3 `[backlog]` `[P3]` On a mage below 60, the Profiles tab says it uses Levelling (automatic). On a fresh install
@@ -320,7 +320,7 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 <details open>
 <summary><b>2.2.47 Trim extra water and food (#47)</b> · open PR</summary>
 
-- [ ] 2.2.47.1 `[beta]` `[P1]` Solo with more water than the loadout keeps: **Trim** on the Loadouts tab deletes one extra
+- [ ] 2.2.47.1 `[release]` `[P2]` Solo with more water than the loadout keeps: **Trim** on the Loadouts tab deletes one extra
       stack and chat says what; again until it says nothing's beyond the loadout `[auto validated · journal: trim]`
 - [ ] 2.2.47.2 `[release]` `[P2]` **Trim extras on macro press** on (General tab): with the loadout complete and extra water,
       a Waterboy macro press deletes a stack instead of saying Loadout complete
@@ -333,7 +333,7 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 <details open>
 <summary><b>2.2.48 Ledger tab (#48)</b> · open PR</summary>
 
-- [ ] 2.2.48.1 `[beta]` `[P1]` `/wbr` → **Ledger**: trades in columns (When, Where, Who, Water, Food, Tip), newest at the
+- [ ] 2.2.48.1 `[release]` `[P2]` `/wbr` → **Ledger**: trades in columns (When, Where, Who, Water, Food, Tip), newest at the
       bottom, no group goal rows, with Totals for This session, Today and Last 7 days under them; the filter buttons
       narrow the rows and totals; **By person** lists players, best tippers first; `/wbr ledger` prints the totals
 - [ ] 2.2.48.2 `[release]` `[P2]` Trade someone water and food for a tip: a new bottom row shows who, how much and the tip
@@ -416,7 +416,7 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 - [ ] 2.3.3.1.a `[backlog]` `[P3]` Conjure next, way 2: the **Conjure next** keybinding does what a macro press does
 - [ ] 2.3.3.2 `[backlog]` `[P3]` Each press restacks part stacks, then casts one conjure: water before food, highest rank first; chat
       says what it's casting, then your stack counts once the items land `[auto validated · journal: conjure-cast]`
-- [ ] 2.3.3.3 `[beta]` `[P1]` When the loadout is full a press says so `[auto validated · journal: loadout-complete]`
+- [ ] 2.3.3.3 `[release]` `[P2]` When the loadout is full a press says so `[auto validated · journal: loadout-complete]`
 - [ ] 2.3.3.4 `[backlog]` `[P3]` Three more presses ask about making extra: Cancel, Temporary (countdown bar, ends after a minute
       without conjuring, right-click stops it) and Update loadout
 - [ ] 2.3.3.4.a `[backlog]` `[P3]` Make extra, way 2: the **Make extra** button on the Loadouts tab
@@ -460,7 +460,7 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
       self-tests pass `[auto validated · journal: selftest]`
 - [ ] 3.3 `[backlog]` `[P3]` `wow-env restore` `[auto executed · when the game exits after the zip test]`
 - [ ] 3.4 `[backlog]` `[P3]` Record a 5–15 second GIF of a trade filling itself (open a trade, the stacks go in), every name hidden
-- [ ] 3.5 `[beta]` `[P1]` Screenshots and the GIF: every character, player, guild and realm name is hidden, in every frame
+- [ ] 3.5 `[release]` `[P2]` Screenshots and the GIF: every character, player, guild and realm name is hidden, in every frame
       (README Screenshots says so); recheck each image you add
 - [ ] 3.6 `[backlog]` `[P3]` Push the tag: the Release workflow uploads to CurseForge (RELEASING.md)
       `[auto validated · the Release workflow's run]`
