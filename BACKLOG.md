@@ -6,6 +6,7 @@ Work to pick from. One line per item: `- [ ] P3 **Title:** what and why (source;
 
 ## Next
 
+- [ ] P2 **CurseForge relation: LagLens (optional dependency):** add LagLens (project 1888231) as an Optional Dependency on the CurseForge project, through the approval page and a backup (wow-mod-seo curseforge-ui.md). After #59 merges, with the 1.3.1 Beta (LagLens session, 2026-12-21; level: small)
 - [ ] P2 **Trades fit the recipient's level:** "highest water" and "2nd highest" mean the highest the person you trade can use, by default (today a lowbie can get water they can't drink yet). Trades with anyone, plus the + group's trades count in party loadouts. A fix: 1.1.1 (user, 2026-11-30; level: small)
 - [ ] P3 **Raids: summoners, not clickers:** with + group's trades in a raid, low-level warlocks (summoners) get water they can use; other low-level members (clickers on alts) get nothing, by default. Open: what counts as low level (below the mage, below the raid's usual level?), and a setting to turn it off. A feature: 1.2.0 (user, 2026-11-30; level: medium)
 
