@@ -5,7 +5,7 @@ happens: each change gets its own group under 2.2 when the work starts, so you c
 release when it gets too long. Claude keeps it on the Waterboy Release Checklist page, where you tick rows and
 note problems. Every in-game action here is a click or key press of yours: nothing is automated.
 
-**Waiting since 1.3.2:** 0 changes, 0 rows (the page counts them for you).
+**Waiting since 1.3.2:** 1 change, 3 rows (the page counts them for you).
 
 **Build under test:** `<commit>` (`<git describe>`), stamped `<date>`. A fix restamps it: untick stage 1, the
 smoke rows and every row the fix touches, and start again from stage 1.
@@ -392,6 +392,18 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 - [x] 2.2.61.1 `[beta]` `[P1]` With the loadout complete, **Make extra** (or `/wbr extra`) and conjure one or two extra.
       Wait until chat says it stopped making extra, then `/wbr trim`: nothing you made is deleted
 - [ ] 2.2.61.2 `[backlog]` `[P3]` A part stack of an older water or food rank: `/wbr trim` deletes it; a full stack stays
+
+</details>
+
+<details open>
+<summary><b>2.2.59 LagLens reports (#59)</b> · open PR</summary>
+
+- [ ] 2.2.59.1 `[beta]` `[P1]` With LagLens on, log in on a mage: no Lua errors, and `/laglens api` lists
+      WaterboyReimagined with its numbers (mage, casts on the way, ledger rows, auto-fill)
+- [ ] 2.2.59.2 `[release]` `[P2]` After a few days of play, LagLens's saved data shows no slow frames from Waterboy and no
+      Lua errors from it `[auto validated · LagLens.lua and BugGrabber]`
+- [ ] 2.2.59.3 `[backlog]` `[P3]` Press the Waterboy macro and open a trade, then `/laglens snap test` and `/laglens`:
+      the seconds before show WaterboyReimagined:updates (and trades, items_placed)
 
 </details>
 

@@ -4,6 +4,11 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ## [Unreleased]
 
+### Added
+
+- **Works with LagLens:** with LagLens installed, its lag snapshots show what Waterboy was doing in the seconds
+  before (bag updates, trades, restacks), its state and its tooltip time. Optional: nothing changes without it.
+
 ## [1.3.2] - 2026-12-23
 
 ### Fixed
