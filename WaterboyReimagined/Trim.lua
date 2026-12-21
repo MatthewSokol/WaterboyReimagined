@@ -71,6 +71,7 @@ function ns.TrimOne(quiet)
     local kind, cursorID = GetCursorInfo()
     if kind ~= "item" or cursorID ~= p.id then ClearCursor(); return false end -- not what we picked: leave it
     DeleteCursorItem()
+    ns.LagMark("trimmed a stack")
     ns.Print(string.format("Trimmed: deleted %d %s, beyond your %s loadout%s.", p.count, ns.NAMES[p.id] or "?",
         group, p.unused and " (a rank it doesn't use)" or ""))
     ns.Journal("trim", true, string.format("%s rank %d, %d", ns.ITEMS[p.id].kind, ns.ITEMS[p.id].rank, p.count))

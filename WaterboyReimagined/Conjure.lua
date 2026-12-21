@@ -360,6 +360,7 @@ local function Restack()
             end
         end
     end
+    if merged > 0 then ns.LagCount("restacked", merged) end
     return merged
 end
 
@@ -480,6 +481,7 @@ function ns.SetMacroIcon(key)
 end
 
 local function Update(advance)
+    ns.LagCount("updates")
     if InCombatLockdown() then return end
     if not ns.IsMage() then btn:SetAttribute("type", nil); armedID = nil; return end
     EndExtraIfIdle(not advance)
@@ -825,7 +827,16 @@ local function AddMacroTooltip(tooltip, slot)
     tooltip:Show()
 end
 if hooksecurefunc and GameTooltip and GameTooltip.SetAction then
-    hooksecurefunc(GameTooltip, "SetAction", AddMacroTooltip)
+    hooksecurefunc(GameTooltip, "SetAction", function(tooltip, slot)
+        local t0 = ns.LagClock() -- the profiler charges this hook to the game, so LagLens hears it from us
+        AddMacroTooltip(tooltip, slot)
+        ns.LagTime(t0)
+    end)
+end
+
+-- For LagLens.lua: the conjure state at a snapshot.
+function ns.LagConjureState(t)
+    t["casts on the way"], t["extra rounds"], t.armed = #casts, extra and extra.rounds or 0, armedID ~= nil
 end
 
 function ns.PrintLoadout()

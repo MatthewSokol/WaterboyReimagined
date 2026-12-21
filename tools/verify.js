@@ -52,6 +52,7 @@ if (!fs.existsSync(path.join(__dirname, "node_modules", "fengari"))) {
     ["conjure race", "", "smoke-race.lua"],
     ["served", "", "smoke-served.lua"],
     ["trim", "", "smoke-trim.lua"],
+    ["LagLens reports", path.join("tools", "stub-laglens.lua"), "smoke-laglens.lua"],
     ["ledger", "", "smoke-ledger.lua"],
     ["auto-trade limits", "", "smoke-autotrade.lua"],
     ["demo tour and What's new", "", "smoke-demo.lua"],

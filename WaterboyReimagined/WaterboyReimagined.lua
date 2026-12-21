@@ -547,6 +547,7 @@ local function PlaceNext(queue, idx, token)
         Dbg("bag %d slot %d (%s x%d) -> trade slot %d", s.bag, s.slot, NAMES[s.id], info.stackCount, tslot)
         C_Container.PickupContainerItem(s.bag, s.slot)
         ClickTradeButton(tslot)
+        ns.LagCount("items placed")
     else
         Dbg("bag %d slot %d changed, skipped", s.bag, s.slot)
     end
@@ -606,6 +607,7 @@ end
 -- limits hold this one back (AutoTrade.lua: not in your group, or already traded this session).
 local function OnTradeShow()
     tradeToken = tradeToken + 1
+    ns.LagCount("trades")
     -- a real trade: the tour ends first, so this trade uses your real settings (Demo.lua)
     if ns.demo and ns.EndDemo then ns.EndDemo(true); Print("A trade opened, so the tour ended. /wbr demo starts it again.") end
     if not isMage then Dbg("not a mage, trade left alone"); return end

@@ -19,9 +19,10 @@
 ## Category-zhCN: 其它
 ## Category-zhTW: 其他
 ## IconTexture: Interface\AddOns\WaterboyReimagined\Icon
-## OptionalDeps: !Mechanic
+## OptionalDeps: !Mechanic, LagLens
 
 WaterboyReimagined.lua
+LagLens.lua
 Journal.lua
 Conjure.lua
 Served.lua
