@@ -481,9 +481,9 @@ function ns.SetMacroIcon(key)
 end
 
 local function Update(advance)
-    ns.LagCount("updates")
     if InCombatLockdown() then return end
     if not ns.IsMage() then btn:SetAttribute("type", nil); armedID = nil; return end
+    ns.LagCount("updates") -- only a real re-aim
     EndExtraIfIdle(not advance)
     local _, group, members, rounds, ctx = CurrentNeed(advance)
     local id, have, total = NextConjure(ctx)

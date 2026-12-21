@@ -16,6 +16,12 @@
 
 local ADDON_NAME, ns = ...
 
+-- LagLens.lua's helpers do nothing until it loads: after an update and only a /reload, the game still has the old
+-- file list, so it doesn't load until a restart, and the calls in the older files must still be safe.
+local function Nothing() end
+ns.LagCount, ns.LagMark = ns.LagCount or Nothing, ns.LagMark or Nothing
+ns.LagClock, ns.LagTime = ns.LagClock or Nothing, ns.LagTime or Nothing
+
 -- Conjured items by rank, lowest first.
 local WATER = { 5350, 2288, 2136, 3772, 8077, 8078, 8079 }
 local FOOD  = { 5349, 1113, 1114, 1487, 8075, 8076, 22895 }
