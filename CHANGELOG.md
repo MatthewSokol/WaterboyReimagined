@@ -4,6 +4,11 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ## [Unreleased]
 
+### Fixed
+
+- **Trim keeps what you made on purpose:** water and food from Make extra (the temporary extra rounds) is no longer
+  trimmed, also after extra mode ends. Trimming only deletes part-filled stacks now, never a full one.
+
 ## [1.3.1] - 2026-12-23
 
 ### Fixed

@@ -1,5 +1,6 @@
 -- Trim (Trim.lua): delete one stack of extra conjured water or food per press, never below the loadout, never a
--- gem; unused ranks first, then the smallest stack. Bags are modelled here: BAGS[slot] = { id, count } in bag 0.
+-- gem; part stacks only, unused ranks first, then the smallest.
+-- What Make extra made on purpose stays. Bags are modelled here: BAGS[slot] = { id, count } in bag 0.
 FIRE("ADDON_LOADED", "WaterboyReimagined")
 FIRE("PLAYER_LOGIN")
 FIRE("SPELLS_CHANGED")
@@ -33,51 +34,75 @@ DeleteCursorItem = function()
 end
 
 for _, g in ipairs(NS.LOADOUT_GROUPS) do NS.Profile("default").loadouts[g].counts.gem1 = 0; NS.Profile("default").loadouts[g].counts.gem2 = 0 end
--- solo keeps 2 water stacks (40) and 1 food (20). Bags: 3 full water + a part stack of 5, 1 food, a lower water
--- rank, a gem
-fill({ { W, 20 }, { W, 20 }, { W, 20 }, { W, 5 }, { F, 20 }, { W2, 20 }, { GEM, 1 } })
+-- solo keeps 2 water stacks (40) and 1 food (20). Only part stacks ever go: a full one is worth keeping.
+fill({ { W, 20 }, { W, 20 }, { W, 20 }, { W, 5 }, { F, 20 }, { W2, 20 }, { W2, 8 }, { GEM, 1 } })
 local function trim() CALL("/wbr trim", SlashCmdList.WATERBOYREIMAGINED, "trim") end
 trim()
-check(deleted[1] == W2 .. "x20", "first: the rank the loadout doesn't use (" .. tostring(deleted[1]) .. ")")
+check(deleted[1] == W2 .. "x8", "first: the part stack of a rank the loadout doesn't use (" .. tostring(deleted[1]) .. ")")
 trim()
-check(deleted[2] == W .. "x5", "then the smallest extra stack: the part stack of 5 (" .. tostring(deleted[2]) .. ")")
+check(deleted[2] == W .. "x5", "then the part stack of 5 (" .. tostring(deleted[2]) .. ")")
 trim()
-check(deleted[3] == W .. "x20", "then a full extra water stack (" .. tostring(deleted[3]) .. ")")
-trim()
-check(#deleted == 3 and STUB_ITEMS[W] == 40 and STUB_ITEMS[F] == 20 and STUB_ITEMS[GEM] == 1,
-  "then nothing: 40 water and 20 food kept, the gem never touched")
+check(#deleted == 2 and STUB_ITEMS[W] == 60 and STUB_ITEMS[W2] == 20 and STUB_ITEMS[F] == 20 and STUB_ITEMS[GEM] == 1,
+  "then nothing: full stacks stay, extra or not, and the gem is never touched")
 
--- never splits: 50 water with a loadout of 40 has 10 extra, but every stack is 20
+-- never below the loadout
 fill({ { W, 20 }, { W, 20 }, { W, 10 }, { F, 20 } })
 trim()
-check(#deleted == 4 and deleted[4] == W .. "x10", "a part stack of 10 that's all extra goes")
+check(#deleted == 3 and deleted[3] == W .. "x10", "a part stack of 10 that's all extra goes")
 fill({ { W, 20 }, { W, 15 }, { W, 15 }, { F, 20 } })
 trim()
-check(#deleted == 4, "50 water as 20+15+15 with 40 kept: no single stack is all extra, nothing deleted")
+check(#deleted == 3, "50 water as 20+15+15 with 40 kept: no single stack is all extra, nothing deleted")
+
+-- what Make extra made stays, part stacks too, during extra mode and after it ends
+STUB_TIME = 100
+fill({ { W, 20 }, { W, 20 }, { F, 20 } })
+FIRE("BAG_UPDATE_DELAYED")
+CALL("make extra", NS.StartExtra)
+FIRE("UNIT_SPELLCAST_START", "player", "x1", NS.SPELLS.water[NS.ITEMS[W].rank])
+FIRE("UNIT_SPELLCAST_SUCCEEDED", "player", "x1", NS.SPELLS.water[NS.ITEMS[W].rank])
+fill({ { W, 20 }, { W, 20 }, { W, 10 }, { F, 20 } })
+FIRE("BAG_UPDATE_DELAYED")
+trim()
+check(#deleted == 3, "during extra mode: the 10 extra water stay")
+STUB_TIME = STUB_TIME + 120 -- a minute without a conjure ends it
+FIRE("BAG_UPDATE_DELAYED")
+check(NS.CurrentNeed()[W] == 40, "extra mode is over: back to the loadout's 40")
+trim()
+check(#deleted == 3 and STUB_ITEMS[W] == 50, "after extra mode: the 10 extra water still stay")
+fill({ { W, 20 }, { W, 20 }, { W, 10 }, { W, 5 }, { F, 20 } })
+FIRE("BAG_UPDATE_DELAYED")
+trim()
+check(#deleted == 4 and deleted[4] == W .. "x5", "water beyond the loadout and the extra goes")
+fill({ { W, 20 }, { W, 20 }, { F, 20 } }) -- the extra is drunk or handed out
+FIRE("BAG_UPDATE_DELAYED")
+fill({ { W, 20 }, { W, 20 }, { W, 10 }, { F, 20 } })
+FIRE("BAG_UPDATE_DELAYED")
+trim()
+check(#deleted == 5, "once the extra is used up, later leftovers are trimmed again")
 
 -- not with a trade open
-fill({ { W, 20 }, { W, 20 }, { W, 20 }, { F, 20 } })
+fill({ { W, 20 }, { W, 20 }, { W, 10 }, { F, 20 } })
 TradeFrame = CreateFrame("Frame", "TradeFrame"); TradeFrame:Show()
 trim()
-check(#deleted == 4, "a trade open: nothing deleted")
+check(#deleted == 5, "a trade open: nothing deleted")
 TradeFrame:Hide()
 
 -- the Trim button (its macro and keybinding click it)
 CALL("Trim button", rawget(WaterboyReimaginedTrim, "__s_OnClick"), WaterboyReimaginedTrim)
-check(#deleted == 5, "the Trim button deletes one extra stack")
+check(#deleted == 6, "the Trim button deletes one extra stack")
 
 -- Trim extras on macro press: once the loadout is complete, a macro press trims instead
-fill({ { W, 20 }, { W, 20 }, { W, 20 }, { F, 20 } })
+fill({ { W, 20 }, { W, 20 }, { W, 10 }, { F, 20 } })
 STUB_TIME = (STUB_TIME or 100) + 10
 local function press() CALL("press", rawget(WaterboyReimaginedConjure, "__s_PreClick"), WaterboyReimaginedConjure, "LeftButton", false); STUB_TIME = STUB_TIME + 1 end
 press()
-check(#deleted == 5, "trim on press off: a complete press deletes nothing")
+check(#deleted == 6, "trim on press off: a complete press deletes nothing")
 CALL("/wbr trim on", SlashCmdList.WATERBOYREIMAGINED, "trim on")
 check(NS.TrimOnPress(), "/wbr trim on")
 press()
-check(#deleted == 6 and STUB_ITEMS[W] == 40, "trim on press: the press deleted the extra water stack")
+check(#deleted == 7 and STUB_ITEMS[W] == 40, "trim on press: the press deleted the extra part stack")
 press()
-check(#deleted == 6, "nothing extra left: the press says Loadout complete as before")
+check(#deleted == 7, "nothing extra left: the press says Loadout complete as before")
 CALL("/wbr trim off", SlashCmdList.WATERBOYREIMAGINED, "trim off")
 CALL("/wbr trim macro", SlashCmdList.WATERBOYREIMAGINED, "trim macro")
 CALL("open the Loadouts tab", NS.OpenLoadouts, nil)

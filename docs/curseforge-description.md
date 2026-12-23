@@ -135,7 +135,8 @@ The same casts work without the panel: bind them under Key Bindings > AddOns > W
 (**Conjure now: Water**, ... **Conjure now: Mana Agate**), or put `/click WaterboyReimaginedManual1` in a macro
 (1 Water, 2 Water -1, 3 Food, 4 Food -1, 5 Mana Ruby, 6 Mana Citrine, 7 Mana Jade, 8 Mana Agate).
 
-**Trimming extras:** to get rid of conjured water or food you no longer need, delete one stack per press:
+**Trimming extras:** to get rid of conjured water or food you no longer need, delete one part stack per
+press:
 
 - the **Trim** button on the Loadouts tab, or `/wbr trim`;
 - the **Waterboy Trim** macro (the **Trim macro** button on the Loadouts tab or `/wbr trim macro` puts it on your
@@ -144,9 +145,10 @@ The same casts work without the panel: bind them under Key Bindings > AddOns > W
 - or the Waterboy macro itself, with **Trim extras on macro press** on (General tab, `/wbr trim on`): once the
   loadout is complete, each press trims instead of saying so.
 
-A stack goes only when all of it is beyond your current loadout (solo, party or raid, + group's trades and extra
-rounds counted), ranks the loadout doesn't use first. It never takes you below the loadout, never deletes a mana
-gem, and never runs in combat or with a trade open.
+Only a part-filled stack goes, and only when all of it is beyond your current loadout (solo, party or raid, + group's
+trades counted), ranks the loadout doesn't use first. Full stacks stay, and so does what **Make extra** made, also
+after extra mode ends. It never takes you below the loadout, never deletes a mana gem, and never runs in combat or
+with a trade open.
 
 **Making more than the loadout:** click **Make extra** on the Loadouts tab, type `/wbr extra`, or press the macro 3
 more times once the loadout is complete (it counts `Keep pressing to override 1/3`, `2/3`) and pick Temporary. The
@@ -230,7 +232,7 @@ character and the mages on this account), **Trades** (below), **Loadouts** (see 
 | `/wbr loadout` | what the macro is aiming for right now |
 | `/wbr extra` | make extra past the loadout in the same ratio, until a minute without conjuring |
 | `/wbr ledger` | water and food given, and tips for water and ports, for this session, today and the last 7 days |
-| `/wbr trim` | delete one stack of water or food beyond the loadout; `/wbr trim on` / `off`: trim on macro presses; `/wbr trim macro`: the Trim macro |
+| `/wbr trim` | delete one part stack of water or food beyond the loadout; `/wbr trim on` / `off`: trim on macro presses; `/wbr trim macro`: the Trim macro |
 | `/wbr minimap` | show or hide the minimap button |
 | `/wbr log off\|basic\|verbose` | chat logging: **off** shows only warnings and replies to your commands; **basic** adds what each trade got and what the macro casts and makes; **verbose** adds debugging detail. `/wbr log` says the current level |
 | `/wbr debug` | verbose chat logging on or off |

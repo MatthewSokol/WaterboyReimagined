@@ -1,7 +1,8 @@
 -- Waterboy Reimagined: trimming extra conjured water and food. "Extra" is what's beyond the current loadout
 -- (solo, party or raid, with + group's trades, served players and extra rounds counted), including ranks the
--- loadout doesn't use at all. Each press deletes one stack: never a stack that would take that item below
--- what the loadout keeps, never a mana gem, and only Waterboy's own conjured items. Ways to trim:
+-- loadout doesn't use at all. Each press deletes one part-filled stack: never a full one, never one that would
+-- take that item below what the loadout keeps or what Make extra made on purpose (even once extra mode ends),
+-- never a mana gem, and only Waterboy's own conjured items. Ways to trim:
 --   - the Waterboy macro, with "Trim extras on macro press" on (General tab, /wbr trim on): once the loadout is
 --     complete, a press trims instead of saying so;
 --   - the Trim button (Loadouts tab), /click WaterboyReimaginedTrim in a macro (/wbr trim macro makes one) and
@@ -29,8 +30,8 @@ local function Blocked()
     if CursorHasItem and CursorHasItem() then return "your cursor is holding something" end
 end
 
--- The stack to delete: one whose whole count is extra. Ranks the loadout doesn't use come first, then the
--- smallest stack (part stacks before full ones). Returns { bag, slot, id, count } or nil, and the group.
+-- The stack to delete: a part stack whose whole count is extra. Ranks the loadout doesn't use come first, then
+-- the smallest. Returns { bag, slot, id, count } or nil, and the group.
 function ns.TrimPlan()
     local need, group = ns.CurrentNeed()
     local best
@@ -40,8 +41,8 @@ function ns.TrimPlan()
             local id = info and info.itemID
             local item = id and ns.ITEMS[id]
             if item and item.kind ~= "gem" and not info.isLocked then
-                local keep = need[id] or 0
-                if info.stackCount <= ItemCount(id) - keep then
+                local keep = math.max(need[id] or 0, ns.ExtraKept(id))
+                if info.stackCount < ns.StackSize(id) and info.stackCount <= ItemCount(id) - keep then
                     local unused = keep == 0
                     if not best or (unused and not best.unused)
                         or (unused == best.unused and info.stackCount < best.count) then
@@ -63,7 +64,7 @@ function ns.TrimOne(quiet)
     if ns.DemoBlocked("trimming", quiet) then return false end
     local p, group = ns.TrimPlan()
     if not p then
-        if not quiet then ns.Print("Nothing to trim: no whole stack of water or food is beyond your " .. group .. " loadout.") end
+        if not quiet then ns.Print("Nothing to trim: no part stack of water or food is beyond your " .. group .. " loadout. Full stacks and what Make extra made stay.") end
         return false
     end
     C_Container.PickupContainerItem(p.bag, p.slot)
@@ -103,5 +104,5 @@ function ns.MakeTrimMacro()
         EditMacro(idx, TRIM_MACRO, nil, body)
     end
     PickupMacro(idx)
-    ns.Print("The \"" .. TRIM_MACRO .. "\" macro is on your cursor: each press deletes one extra stack of water or food.")
+    ns.Print("The \"" .. TRIM_MACRO .. "\" macro is on your cursor: each press deletes one extra part stack of water or food.")
 end

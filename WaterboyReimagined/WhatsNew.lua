@@ -13,7 +13,7 @@ ns.WhatsNew = {
         "This window: what's new after each update; /wbr whatsnew shows it again." },
     { v = "1.2.0",
         "Ledger tab: who got your water and food, and their tips, by group, guild or friend.",
-        "Trim extras: one press deletes a stack of water or food beyond your loadout.",
+        "Trim extras: one press deletes a part stack of water or food beyond your loadout.",
         "Served players drop out of group loadouts for 90 minutes." },
     { v = "1.1.0",
         "Profiles: Max level, Levelling, or your own, per character.",

@@ -166,6 +166,7 @@ local function StackSize(id)
     end
     return stackSizes[id]
 end
+ns.StackSize = StackSize
 
 -- A group member's role, for the "by character" order: "HEALER", "TANK" or "DAMAGER". Forever's group tools
 -- rarely set one, so after any role the game knows (the role picker, a raid's main tank) it guesses by class:
@@ -396,6 +397,17 @@ local function EndExtraIfIdle(quiet)
     end
 end
 
+-- What extra rounds made on purpose: { [itemID] = the bag count when the last extra conjure landed }. It outlives
+-- extra mode, so trimming keeps it (Trim.lua), and shrinks as the items are used or traded.
+local extraKept = {}
+local function ShrinkExtraKept()
+    for id, n in pairs(extraKept) do
+        local have = ItemCount(id)
+        if have < n then extraKept[id] = have > 0 and have or nil end
+    end
+end
+function ns.ExtraKept(id) return extraKept[id] or 0 end
+
 local function WatchExtraIdle()
     C_Timer.After(EXTRA_IDLE + 1, function() EndExtraIfIdle() end)
 end
@@ -600,6 +612,7 @@ local function ReportConjured(p, final)
         return
     end
     Drop(p, true)
+    if p.extra and not IsGem(p.id) then extraKept[p.id] = ItemCount(p.id) end
     if not p.macro then return end
     local need, group, _, rounds, ctx = CurrentNeed(false)
     local item = ns.ITEMS[p.id]
@@ -854,6 +867,7 @@ castFrame:SetScript("OnEvent", function(_, event, unit, guid, spellID)
         if not casts[i].succeeded and now - casts[i].at > 30 then table.remove(casts, i) end
     end
     if event == "BAG_UPDATE_DELAYED" then
+        ShrinkExtraKept()
         local seen, list = {}, {}
         for i, c in ipairs(casts) do list[i] = c end -- ReportConjured takes casts off the list
         for _, c in ipairs(list) do -- oldest finished cast of each item first
@@ -867,7 +881,7 @@ castFrame:SetScript("OnEvent", function(_, event, unit, guid, spellID)
     local c = FindCast(guid)
     if not c and (event == "UNIT_SPELLCAST_START" or event == "UNIT_SPELLCAST_SUCCEEDED") then
         c = { guid = guid, id = id, n = Yield(id) or 1, before = ItemCount(id), at = now,
-            macro = lastPress ~= nil and lastPress.id == id and now - lastPress.at < 1.5 }
+            macro = lastPress ~= nil and lastPress.id == id and now - lastPress.at < 1.5, extra = extra ~= nil }
         if c.macro then lastPress = nil end
         casts[#casts + 1] = c
     end

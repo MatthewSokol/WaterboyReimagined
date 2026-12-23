@@ -391,8 +391,8 @@ local function BuildGeneralPage()
         function() return ns.MinimapButtonShown() end, function(v) ns.SetMinimapButtonShown(v) end)
 
     Check(-240, "Trim extras on macro press",
-        "Once your loadout is complete, each Waterboy macro press deletes one stack of water or food beyond it "
-            .. "(never a mana gem). The Trim button on the Loadouts tab, its macro and /wbr trim work anyway.",
+        "Once your loadout is complete, each Waterboy macro press deletes one part stack of water or food beyond "
+            .. "it (never a full stack, a mana gem or what Make extra made). The Trim button on the Loadouts tab, its macro and /wbr trim work anyway.",
         function() return ns.TrimOnPress() end, function(v) ns.SetTrimOnPress(v) end)
 
     Label(page, "This character"):SetPoint("TOPLEFT", 14, -294)
@@ -641,8 +641,8 @@ local function BuildLoadoutsPage()
     trim:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText("Trim extras")
-        GameTooltip:AddLine("Delete one stack of conjured water or food beyond this loadout, or of a rank it doesn't "
-            .. "use. Never a mana gem, never below what the loadout keeps. Same as /wbr trim; /wbr trim macro makes "
+        GameTooltip:AddLine("Delete one part stack of conjured water or food beyond this loadout, or of a rank it "
+            .. "doesn't use. Never a full stack, a mana gem or what Make extra made, never below the loadout. Same as /wbr trim; /wbr trim macro makes "
             .. "a macro for it, and Key Bindings > AddOns has a key for it.", 1, 1, 1, true)
         GameTooltip:Show()
     end)
@@ -658,7 +658,7 @@ local function BuildLoadoutsPage()
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText("Trim macro")
         GameTooltip:AddLine("Put the \"Waterboy Trim\" macro on your cursor: drop it on a bar, and each press deletes one "
-            .. "extra stack of water or food, like the Trim button (same as /wbr trim macro).", 1, 1, 1, true)
+            .. "extra part stack of water or food, like the Trim button (same as /wbr trim macro).", 1, 1, 1, true)
         GameTooltip:Show()
     end)
     trimMacro:SetScript("OnLeave", GameTooltip_Hide)
