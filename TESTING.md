@@ -377,7 +377,7 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 <details open>
 <summary><b>2.2.60 Mana gems at level 28 (#60)</b> · open PR · P0 fix</summary>
 
-- [ ] 2.2.60.1 `[beta]` `[P1]` On your level 28 mage with no Mana Agate in the bags: press the Waterboy macro. It casts
+- [ ] 2.2.60.1 `[beta]` `[P0]` On your level 28 mage with no Mana Agate in the bags: press the Waterboy macro. It casts
       Conjure Mana Agate, and the next presses make water and food, not Agate again
 - [ ] 2.2.60.2 `[release]` `[P2]` With the Agate made, `/wbr` → Conjure now: the Agate button casts it (the game says
       you can't carry more), and the macro's tooltip shows the next water or food

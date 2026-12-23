@@ -6,6 +6,7 @@ Work to pick from. One line per item: `- [ ] P3 **Title:** what and why (source;
 
 ## Next
 
+- [ ] P0 **Mana gems block water and food (1.3.0):** at level 28 the macro keeps asking for a second Mana Agate and never makes water or food, and every gem is cast with a rank it doesn't have, so gem casts fail. Fixed in #60; waits on the in-game test (2.2.60.1), which needs the user's mage at level 28 (user, 2026-12-23; level: small)
 - [ ] P2 **Trades fit the recipient's level:** "highest water" and "2nd highest" mean the highest the person you trade can use, by default (today a lowbie can get water they can't drink yet). Trades with anyone, plus the + group's trades count in party loadouts. A fix: 1.1.1 (user, 2026-11-30; level: small)
 - [ ] P3 **Raids: summoners, not clickers:** with + group's trades in a raid, low-level warlocks (summoners) get water they can use; other low-level members (clickers on alts) get nothing, by default. Open: what counts as low level (below the mage, below the raid's usual level?), and a setting to turn it off. A feature: 1.2.0 (user, 2026-11-30; level: medium)
 
