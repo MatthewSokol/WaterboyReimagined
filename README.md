@@ -31,6 +31,9 @@ macro press at a time. Mage water and food, handed out and kept in stock, on WoW
   food onto a fake trade window.
 - **Conjure now and a minimap button:** cast your top two ranks of water and food, or any mana gem, with one
   click, and see your loadout on hover.
+- **Works with LagLens:** with [LagLens](https://www.curseforge.com/wow/addons/laglens-lag-snapshot-recorder) installed, its lag
+  snapshots show what Waterboy was doing in the seconds before (bag updates, trades, restacks), its state and its
+  tooltip time. Optional: nothing changes without it.
 
 ## How to use it
 

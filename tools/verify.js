@@ -52,6 +52,8 @@ if (!fs.existsSync(path.join(__dirname, "node_modules", "fengari"))) {
     ["conjure race", "", "smoke-race.lua"],
     ["served", "", "smoke-served.lua"],
     ["trim", "", "smoke-trim.lua"],
+    ["LagLens reports", path.join("tools", "stub-laglens.lua"), "smoke-laglens.lua"],
+    ["1.3.0 files after a /reload (no LagLens.lua)", path.join("tools", "stub-old-files.lua"), "smoke.lua"],
     ["ledger", "", "smoke-ledger.lua"],
     ["auto-trade limits", "", "smoke-autotrade.lua"],
     ["demo tour and What's new", "", "smoke-demo.lua"],
@@ -64,8 +66,8 @@ if (!fs.existsSync(path.join(__dirname, "node_modules", "fengari"))) {
     const lines = r.out.split(/\r?\n/);
     const bad = lines.filter((l) => BAD.test(l) || /^test .*: FAIL/.test(l) || l === "registered: false");
     const loaded = lines.filter((l) => l.startsWith("loaded ")).length;
-    check(name + " test", r.ok && bad.length === 0 && loaded === tocFiles.length,
-      bad.length ? bad.slice(0, 3).join(" | ") : `${loaded}/${tocFiles.length} files loaded, no errors`);
+    check(name + " test", r.ok && bad.length === 0 && loaded === tocFiles.length - (pre.includes("old-files") ? 1 : 0),
+      bad.length ? bad.slice(0, 3).join(" | ") : `${loaded}/${tocFiles.length - (pre.includes("old-files") ? 1 : 0)} files loaded, no errors`);
   }
 }
 

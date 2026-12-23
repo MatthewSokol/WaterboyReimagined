@@ -16,6 +16,12 @@
 
 local ADDON_NAME, ns = ...
 
+-- LagLens.lua's helpers do nothing until it loads: after an update and only a /reload, the game still has the old
+-- file list, so it doesn't load until a restart, and the calls in the older files must still be safe.
+local function Nothing() end
+ns.LagCount, ns.LagMark = ns.LagCount or Nothing, ns.LagMark or Nothing
+ns.LagClock, ns.LagTime = ns.LagClock or Nothing, ns.LagTime or Nothing
+
 -- Conjured items by rank, lowest first.
 local WATER = { 5350, 2288, 2136, 3772, 8077, 8078, 8079 }
 local FOOD  = { 5349, 1113, 1114, 1487, 8075, 8076, 22895 }
@@ -547,6 +553,7 @@ local function PlaceNext(queue, idx, token)
         Dbg("bag %d slot %d (%s x%d) -> trade slot %d", s.bag, s.slot, NAMES[s.id], info.stackCount, tslot)
         C_Container.PickupContainerItem(s.bag, s.slot)
         ClickTradeButton(tslot)
+        ns.LagCount("items placed")
     else
         Dbg("bag %d slot %d changed, skipped", s.bag, s.slot)
     end
@@ -606,6 +613,7 @@ end
 -- limits hold this one back (AutoTrade.lua: not in your group, or already traded this session).
 local function OnTradeShow()
     tradeToken = tradeToken + 1
+    ns.LagCount("trades")
     -- a real trade: the tour ends first, so this trade uses your real settings (Demo.lua)
     if ns.demo and ns.EndDemo then ns.EndDemo(true); Print("A trade opened, so the tour ended. /wbr demo starts it again.") end
     if not isMage then Dbg("not a mage, trade left alone"); return end

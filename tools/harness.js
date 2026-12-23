@@ -13,7 +13,10 @@ function run(src, name) {
 }
 run(fs.readFileSync(path.join(__dirname, "wowstub.lua"), "utf8"), "wowstub");
 if (sv) run(fs.readFileSync(sv, "utf8"), "SavedVariables");
-const toc = fs.readFileSync(path.join(dir, "WaterboyReimagined.toc"), "utf8").split(/\r?\n/).filter(l => l && !l.startsWith("#"));
+// HARNESS_SKIP (set by the 2nd argument's file): a file left out, as for a player who updated and only /reloaded
+lua.lua_getglobal(L, to_luastring("HARNESS_SKIP"));
+const skip = lua.lua_isstring(L, -1) ? lua.lua_tojsstring(L, -1) : null; lua.lua_pop(L, 1);
+const toc = fs.readFileSync(path.join(dir, "WaterboyReimagined.toc"), "utf8").split(/\r?\n/).filter(l => l && !l.startsWith("#") && l !== skip);
 for (const f of toc) {
   lua.lua_getglobal(L, to_luastring("LOADFILE"));
   lua.lua_pushstring(L, to_luastring(fs.readFileSync(path.join(dir, f), "utf8")));
