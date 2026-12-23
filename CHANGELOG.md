@@ -4,6 +4,8 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-23
+
 ### Fixed
 
 - **Mana gems:** a mage who knows only Mana Agate (level 28) got stuck: the macro kept asking for a second Agate
