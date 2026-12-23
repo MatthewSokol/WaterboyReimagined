@@ -5,7 +5,7 @@ happens: each change gets its own group under 2.2 when the work starts, so you c
 release when it gets too long. Claude keeps it on the Waterboy Release Checklist page, where you tick rows and
 note problems. Every in-game action here is a click or key press of yours: nothing is automated.
 
-**Waiting since 1.3.1:** 1 change, 2 rows (the page counts them for you).
+**Waiting since 1.3.2:** 0 changes, 0 rows (the page counts them for you).
 
 **Build under test:** `<commit>` (`<git describe>`), stamped `<date>`. A fix restamps it: untick stage 1, the
 smoke rows and every row the fix touches, and start again from stage 1.
@@ -375,21 +375,21 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 </details>
 
 <details open>
-<summary><b>2.2.60 Mana gems at level 28 (#60)</b> · in the 1.3.1 Beta, not yet played (P0 fix)</summary>
+<summary><b>2.2.60 Mana gems at level 28 (#60)</b> · released in 1.3.2 (P0 fix)</summary>
 
-- [ ] 2.2.60.1 `[beta]` `[P0]` On your level 28 mage with no Mana Agate in the bags: press the Waterboy macro. It casts
+- [x] 2.2.60.1 `[beta]` `[P0]` On your level 28 mage with no Mana Agate in the bags: press the Waterboy macro. It casts
       Conjure Mana Agate, and the next presses make water and food, not Agate again
-- [ ] 2.2.60.2 `[release]` `[P2]` With the Agate made, `/wbr` → Conjure now: the Agate button casts it (the game says
+- [ ] 2.2.60.2 `[backlog]` `[P3]` With the Agate made, `/wbr` → Conjure now: the Agate button casts it (the game says
       you can't carry more), and the macro's tooltip shows the next water or food
 
 </details>
 
 <details open>
-<summary><b>2.2.61 Trim keeps what Make extra made (#61)</b> · open PR</summary>
+<summary><b>2.2.61 Trim keeps what Make extra made (#61)</b> · released in 1.3.2</summary>
 
-- [ ] 2.2.61.1 `[beta]` `[P1]` With the loadout complete, **Make extra** (or `/wbr extra`) and conjure one or two extra.
+- [x] 2.2.61.1 `[beta]` `[P1]` With the loadout complete, **Make extra** (or `/wbr extra`) and conjure one or two extra.
       Wait until chat says it stopped making extra, then `/wbr trim`: nothing you made is deleted
-- [ ] 2.2.61.2 `[release]` `[P2]` A part stack of an older water or food rank: `/wbr trim` deletes it; a full stack stays
+- [ ] 2.2.61.2 `[backlog]` `[P3]` A part stack of an older water or food rank: `/wbr trim` deletes it; a full stack stays
 
 </details>
 
