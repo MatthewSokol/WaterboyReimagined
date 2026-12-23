@@ -4,6 +4,8 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-23
+
 ### Fixed
 
 - **Trim keeps what you made on purpose:** water and food from Make extra (the temporary extra rounds) is no longer
