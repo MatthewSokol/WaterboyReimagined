@@ -69,9 +69,11 @@ UnitExists = function() return true end
 UnitIsPlayer = function() return true end
 UnitIsUnit = function() return false end
 GetRealmName = function() return "Forever" end
-IsPlayerSpell = function(id) return not (STUB_KNOWN_MAX and id > STUB_KNOWN_MAX) end
-IsSpellKnown = function(id) return not (STUB_KNOWN_MAX and id > STUB_KNOWN_MAX) end
-GetSpellInfo = function() return "Conjure Water" end
+-- STUB_KNOWN = { [spellID] = true }: exactly the spells known (else every spell up to STUB_KNOWN_MAX)
+IsPlayerSpell = function(id) if STUB_KNOWN then return STUB_KNOWN[id] or false end return not (STUB_KNOWN_MAX and id > STUB_KNOWN_MAX) end
+IsSpellKnown = IsPlayerSpell
+STUB_SPELL_NAMES = { [759] = "Conjure Mana Agate", [3552] = "Conjure Mana Jade", [10053] = "Conjure Mana Citrine", [10054] = "Conjure Mana Ruby" }
+GetSpellInfo = function(id) return STUB_SPELL_NAMES[id] or "Conjure Water" end
 GetSpellSubtext = function() return nil end -- rank text not loaded yet: the addon must still name the rank
 IsInRaid = function() return false end
 IsInGroup = function() return false end

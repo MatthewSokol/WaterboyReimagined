@@ -48,6 +48,7 @@ if (!fs.existsSync(path.join(__dirname, "node_modules", "fengari"))) {
     ["test journal", "", "smoke-journal.lua"],
     ["conjure order", "", "smoke-order.lua"],
     ["mana gems", "", "smoke-gems.lua"],
+    ["mana gems at level 28", "", "smoke-gems-low.lua"],
     ["conjure race", "", "smoke-race.lua"],
     ["served", "", "smoke-served.lua"],
     ["trim", "", "smoke-trim.lua"],

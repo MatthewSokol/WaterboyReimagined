@@ -4,6 +4,12 @@ Newest first. Each release is `## [version] - date` (the format Mechanic's `chan
 
 ## [Unreleased]
 
+### Fixed
+
+- **Mana gems:** a mage who knows only Mana Agate (level 28) got stuck: the macro kept asking for a second Agate
+  and never made water or food. One of each gem is enough now. Every gem is also cast by its plain name, so
+  Conjure Mana Agate, Jade, Citrine and Ruby work from the macro and the Conjure now buttons.
+
 ## [1.3.0] - 2026-12-19
 
 ### Added

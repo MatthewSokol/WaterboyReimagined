@@ -192,6 +192,9 @@ local ROLE_ORDER = { HEALER = 1, TANK = 2, DAMAGER = 3 }
 -- Stacks per slot -> items per itemID, added into `need`.
 local function AddItems(need, slot, stacks)
     local id = ns.Resolve(slot)
+    -- One of each gem at most, even when Gem and Gem -1 are the same gem (a mage who knows only Agate): asking
+    -- for two would re-pick that gem forever, and water and food would never come.
+    if ns.ITEMS[id] and ns.ITEMS[id].kind == "gem" then need[id] = 1; return end
     need[id] = (need[id] or 0) + stacks * StackSize(id)
 end
 
@@ -323,6 +326,9 @@ local function SpellFor(id)
     local spellID = ns.SPELLS[item.kind][item.rank]
     local name = GetSpellName(spellID)
     if not name then return end
+    -- Each mana gem is its own spell with no ranks (Conjure Mana Agate, ... Ruby): its tier isn't a rank, and
+    -- "Conjure Mana Jade(Rank 2)" names no spell, so the cast would fail.
+    if item.kind == "gem" then return name end
     -- Always name the rank: a bare spell name casts the highest rank you know. The rank text can be
     -- missing before the client has loaded the spell's data, so fall back to building "Rank N" ourselves.
     local rank = (C_Spell and C_Spell.GetSpellSubtext and C_Spell.GetSpellSubtext(spellID))
