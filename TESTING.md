@@ -5,7 +5,7 @@ happens: each change gets its own group under 2.2 when the work starts, so you c
 release when it gets too long. Claude keeps it on the Waterboy Release Checklist page, where you tick rows and
 note problems. Every in-game action here is a click or key press of yours: nothing is automated.
 
-**Waiting since 1.3.1:** 0 changes, 0 rows (the page counts them for you).
+**Waiting since 1.3.1:** 1 change, 2 rows (the page counts them for you).
 
 **Build under test:** `<commit>` (`<git describe>`), stamped `<date>`. A fix restamps it: untick stage 1, the
 smoke rows and every row the fix touches, and start again from stage 1.
@@ -320,9 +320,9 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
 <details open>
 <summary><b>2.2.47 Trim extra water and food (#47)</b> · open PR</summary>
 
-- [ ] 2.2.47.1 `[release]` `[P2]` Solo with more water than the loadout keeps: **Trim** on the Loadouts tab deletes one extra
+- [ ] 2.2.47.1 `[release]` `[P2]` Solo with a part stack of water beyond the loadout: **Trim** on the Loadouts tab deletes that
       stack and chat says what; again until it says nothing's beyond the loadout `[auto validated · journal: trim]`
-- [ ] 2.2.47.2 `[release]` `[P2]` **Trim extras on macro press** on (General tab): with the loadout complete and extra water,
+- [ ] 2.2.47.2 `[release]` `[P2]` **Trim extras on macro press** on (General tab): with the loadout complete and an extra part stack,
       a Waterboy macro press deletes a stack instead of saying Loadout complete
 - [ ] 2.2.47.3 `[backlog]` `[P3]` **Trim macro** (Loadouts tab) or `/wbr trim macro`: the **Waterboy Trim** macro, one stack per press; Key Bindings > AddOns
       lists Trim, one stack per key press
@@ -381,6 +381,15 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
       Conjure Mana Agate, and the next presses make water and food, not Agate again
 - [ ] 2.2.60.2 `[release]` `[P2]` With the Agate made, `/wbr` → Conjure now: the Agate button casts it (the game says
       you can't carry more), and the macro's tooltip shows the next water or food
+
+</details>
+
+<details open>
+<summary><b>2.2.61 Trim keeps what Make extra made (#61)</b> · open PR</summary>
+
+- [ ] 2.2.61.1 `[beta]` `[P1]` With the loadout complete, **Make extra** (or `/wbr extra`) and conjure one or two extra.
+      Wait until chat says it stopped making extra, then `/wbr trim`: nothing you made is deleted
+- [ ] 2.2.61.2 `[release]` `[P2]` A part stack of an older water or food rank: `/wbr trim` deletes it; a full stack stays
 
 </details>
 
