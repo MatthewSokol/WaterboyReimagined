@@ -5,7 +5,7 @@ happens: each change gets its own group under 2.2 when the work starts, so you c
 release when it gets too long. Claude keeps it on the Waterboy Release Checklist page, where you tick rows and
 note problems. Every in-game action here is a click or key press of yours: nothing is automated.
 
-**Waiting since 1.0.0:** 25 changes, 78 rows (the page counts them for you).
+**Waiting since 1.3.0:** 1 change, 2 rows (the page counts them for you).
 
 **Build under test:** `<commit>` (`<git describe>`), stamped `<date>`. A fix restamps it: untick stage 1, the
 smoke rows and every row the fix touches, and start again from stage 1.
@@ -371,6 +371,16 @@ friend or an alt on another account). Keep BugSack and Mechanic (`/mech`) enable
       seconds after login; it doesn't show again after `/reload`
 - [ ] 2.2.57.5 `[backlog]` `[P3]` `/wbr test` (or Mechanic's Tests tab) passes "Tour: nothing is traded, conjured or
       deleted" and "What's new highlights" `auto validated`
+
+</details>
+
+<details open>
+<summary><b>2.2.60 Mana gems at level 28 (#60)</b> · open PR · P0 fix</summary>
+
+- [ ] 2.2.60.1 `[beta]` `[P1]` On your level 28 mage with no Mana Agate in the bags: press the Waterboy macro. It casts
+      Conjure Mana Agate, and the next presses make water and food, not Agate again
+- [ ] 2.2.60.2 `[release]` `[P2]` With the Agate made, `/wbr` → Conjure now: the Agate button casts it (the game says
+      you can't carry more), and the macro's tooltip shows the next water or food
 
 </details>
 
