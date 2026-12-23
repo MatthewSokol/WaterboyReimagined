@@ -12,6 +12,7 @@ Work to pick from. One line per item: `- [ ] P3 **Title:** what and why (source;
 
 - [ ] P3 **Auto-trade by who it is:** separate switches in the settings to fill trades automatically for guild members, friends, and party or raid members (anyone else: the trade panel). Next release (user, 2026-11-30; level: small)
 - [ ] P4 **Auto-trade backoff:** after a trade with someone that included water or food, don't auto-fill their trades again for a while (default about 90 minutes to 2 hours, adjustable); the trade panel still offers Add to trade. Next release (user, 2026-11-30; level: small)
+- [ ] P3 **Listing tune (CurseForge SEO audit 2026-12-21):** 142 downloads, 9th for "mage water"; every listing above it has Mage/Water/Food in its name. Plan: (1) rename the CurseForge project to the TOC title "Waterboy Reimagined (Mage Water & Food)", keeping the slug; (2) one summary everywhere, the TOC ## Notes (proposed: "Fills the trade window with the water and food each class or friend wants, and conjures your loadout one macro press at a time."); (3) TOC ## Category Other -> Inventory; (4) feature-status.js --write; (5) a "More by ViperXpyro" footer (Opportunist and related mods); (6) Wago/WoWInterface cross-posting only if the user wants it. Code parts on a branch; CurseForge parts through the approval checklist (Mod adoption organic growth session, 2026-12-22; level: small)
 
 ## Later
 
